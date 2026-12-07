@@ -355,7 +355,7 @@ export function MultipleAccountPage() {
 
   return (
     <DashboardLayout disableMonochrome>
-      <main className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8">
+      <main className="w-full px-4 py-6 sm:px-6 lg:px-8">
         <section className="mb-6">
           <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(380px,0.72fr)] xl:items-end">
             <div>
