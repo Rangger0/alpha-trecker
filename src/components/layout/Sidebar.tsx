@@ -64,6 +64,7 @@ const THEME_OPTIONS: { id: Theme; label: string }[] = [
   { id: "cream", label: "Cream" },
   { id: "matcha", label: "Matcha" },
   { id: "matcha-dark", label: "Matcha Dark" },
+  { id: "bloomberg", label: "Bloomberg" },
 ];
 
 function PreferenceButton({ active, icon: Icon, label, onClick }: PreferenceButtonProps) {
