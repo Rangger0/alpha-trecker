@@ -43,10 +43,10 @@ interface PriorityProject {
 
 const getAccentColor = (priority: PriorityLevel) => {
   switch(priority) {
-    case 'High': return 'var(--alpha-danger)';
-    case 'Medium': return 'var(--alpha-warning)';
-    case 'Low': return 'var(--alpha-signal)';
-    default: return 'var(--alpha-signal)';
+    case 'High': return 'var(--danger)';
+    case 'Medium': return 'var(--warning)';
+    case 'Low': return 'var(--accent)';
+    default: return 'var(--accent)';
   }
 };
 
@@ -199,41 +199,41 @@ export function PriorityProjectsPage() {
 
   return (
     <DashboardLayout disableMonochrome>
-      <div className="macos-root macos-page-shell">
-        <div className="macos-page-header macos-animate-up">
+      <div className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8">
+        <div className="mb-6">
           <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_420px] xl:items-end">
             <div>
-              <div className="macos-page-kicker">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
                 <Star className="h-3.5 w-3.5" />
                 Alpha Tracker priority desk
               </div>
-              <h1 className="macos-page-title">Priority Projects</h1>
-              <p className="macos-page-subtitle">
+              <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--text)]">Priority Projects</h1>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
                 Fokus ke project yang paling perlu dieksekusi: score diurutkan dari priority, deadline, status aktif, dan jumlah wallet yang tersambung.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                <span className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.18em] alpha-text-muted">
+                <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">
                   {activeCount} active lanes
                 </span>
-                <span className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.18em] alpha-text-muted">
+                <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">
                   {walletCoverage}% wallet coverage
                 </span>
               </div>
             </div>
 
-            <div className="rounded-[1.2rem] border border-alpha-border bg-[color:var(--alpha-hover-soft)] p-4">
+            <div className="rounded-[1.2rem] border border-[var(--border)] bg-[var(--surface-2)] p-4">
               <div className="flex items-center justify-between gap-3">
-                <p className="text-[10px] uppercase tracking-[0.22em] alpha-text-muted">Alpha focus score</p>
-                <Activity className="h-4 w-4 text-[color:var(--alpha-highlight)]" />
+                <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--muted)]">Alpha focus score</p>
+                <Activity className="h-4 w-4 text-[var(--accent)]" />
               </div>
-              <p className="mt-2 text-3xl font-semibold alpha-text">{averageScore}</p>
-              <div className="mt-3 h-2 overflow-hidden rounded-full border border-alpha-border bg-[color:var(--alpha-surface)]">
+              <p className="mt-2 text-3xl font-semibold text-[var(--text)]">{averageScore}</p>
+              <div className="mt-3 h-2 overflow-hidden rounded-full border border-[var(--border)] bg-[var(--surface)]">
                 <div
-                  className="h-full rounded-full bg-[color:var(--alpha-highlight)]"
+                  className="h-full rounded-full bg-[var(--accent)]"
                   style={{ width: `${Math.min(100, averageScore)}%` }}
                 />
               </div>
-              <p className="mt-2 text-[11px] alpha-text-muted">
+              <p className="mt-2 text-[11px] text-[var(--muted)]">
                 Real-time dari {priorityProjects.length} project prioritas, bukan angka demo.
               </p>
             </div>
@@ -241,46 +241,46 @@ export function PriorityProjectsPage() {
         </div>
 
         <div className="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          <div className="macos-premium-card rounded-[1rem] border border-alpha-border bg-[color:var(--alpha-surface)] px-4 py-3 flex items-center gap-3">
-            <Star className="w-5 h-5 text-[color:var(--alpha-highlight)]" />
+          <div className="card rounded-[1rem] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 flex items-center gap-3">
+            <Star className="w-5 h-5 text-[var(--accent)]" />
             <div>
-              <p className="text-xs font-mono alpha-text-muted">Priority Projects</p>
-              <p className="text-xl font-bold font-mono alpha-text">{priorityProjects.length}</p>
+              <p className="text-xs font-mono text-[var(--muted)]">Priority Projects</p>
+              <p className="text-xl font-bold font-mono text-[var(--text)]">{priorityProjects.length}</p>
             </div>
           </div>
-          <div className="macos-premium-card rounded-[1rem] border border-alpha-border bg-[color:var(--alpha-surface)] px-4 py-3 flex items-center gap-3">
-            <Wallet className="w-5 h-5 text-[color:var(--alpha-info)]" />
+          <div className="card rounded-[1rem] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 flex items-center gap-3">
+            <Wallet className="w-5 h-5 text-[var(--info)]" />
             <div>
-              <p className="text-xs font-mono alpha-text-muted">Total Wallets</p>
-              <p className="text-xl font-bold font-mono alpha-text">{totalWallets}</p>
+              <p className="text-xs font-mono text-[var(--muted)]">Total Wallets</p>
+              <p className="text-xl font-bold font-mono text-[var(--text)]">{totalWallets}</p>
             </div>
           </div>
-          <div className="macos-premium-card rounded-[1rem] border border-alpha-border bg-[color:var(--alpha-surface)] px-4 py-3 flex items-center gap-3">
-            <DatabaseZap className="w-5 h-5 text-[color:var(--alpha-warning)]" />
+          <div className="card rounded-[1rem] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 flex items-center gap-3">
+            <DatabaseZap className="w-5 h-5 text-[var(--warning)]" />
             <div>
-              <p className="text-xs font-mono alpha-text-muted">Avg Score</p>
-              <p className="text-xl font-bold font-mono alpha-text">{averageScore}</p>
+              <p className="text-xs font-mono text-[var(--muted)]">Avg Score</p>
+              <p className="text-xl font-bold font-mono text-[var(--text)]">{averageScore}</p>
             </div>
           </div>
-          <div className="macos-premium-card rounded-[1rem] border border-alpha-border bg-[color:var(--alpha-surface)] px-4 py-3 flex items-center gap-3">
-            <CheckCircle2 className="w-5 h-5 text-[color:var(--alpha-success)]" />
+          <div className="card rounded-[1rem] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 flex items-center gap-3">
+            <CheckCircle2 className="w-5 h-5 text-[var(--success)]" />
             <div>
-              <p className="text-xs font-mono alpha-text-muted">Completed</p>
-              <p className="text-xl font-bold font-mono alpha-text">{completedCount}</p>
+              <p className="text-xs font-mono text-[var(--muted)]">Completed</p>
+              <p className="text-xl font-bold font-mono text-[var(--text)]">{completedCount}</p>
             </div>
           </div>
         </div>
 
         <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="relative max-w-md group flex-1">
-            <Search className={`absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 transition-colors ${isDark ? 'text-[var(--alpha-text-muted)] group-focus-within:text-[var(--alpha-signal)]' : 'text-[var(--alpha-text-muted)] group-focus-within:text-[var(--alpha-signal)]'}`} />
+            <Search className={`absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 transition-colors ${isDark ? 'text-[var(--muted)] group-focus-within:text-[var(--accent)]' : 'text-[var(--muted)] group-focus-within:text-[var(--accent)]'}`} />
             <Input
               placeholder="Search Alpha priority..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className={`pl-10 font-mono border-2 transition-all duration-200 ${isDark 
-                ? 'bg-[var(--alpha-surface-strong)] border-[var(--alpha-border)] text-[var(--alpha-text)] focus:border-[var(--alpha-signal)]' 
-                : 'bg-[var(--alpha-surface-soft)] border-[var(--alpha-border)] text-[var(--alpha-text)] focus:border-[var(--alpha-signal)]'
+                ? 'bg-[var(--bg)] border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)]' 
+                : 'bg-[var(--surface-2)] border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)]'
               }`}
             />
           </div>
@@ -288,8 +288,8 @@ export function PriorityProjectsPage() {
           <Button
             variant="outline"
             className={`font-mono border-2 transition-all duration-200 ${isDark 
-              ? 'border-[var(--alpha-signal)] text-[var(--alpha-signal)] hover:bg-[var(--alpha-signal-soft)]' 
-              : 'border-[var(--alpha-signal)] text-[var(--alpha-signal)] hover:bg-[var(--alpha-signal-soft)]'
+              ? 'border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent-soft)]' 
+              : 'border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent-soft)]'
             }`}
             onClick={() => window.location.href = '/dashboard'}
           >
@@ -299,20 +299,20 @@ export function PriorityProjectsPage() {
         </div>
 
         {filteredProjects.length === 0 ? (
-          <div className="macos-empty-state py-16 text-center">
-            <Star className={`w-16 h-16 mx-auto mb-4 ${isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'}`} />
-            <h3 className={`font-mono font-bold mb-2 ${isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'}`}>
+          <div className="card py-16 text-center">
+            <Star className={`w-16 h-16 mx-auto mb-4 ${isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'}`} />
+            <h3 className={`font-mono font-bold mb-2 ${isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'}`}>
               No Priority Projects
             </h3>
-            <p className={`font-mono text-sm mb-4 ${isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'}`}>
+            <p className={`font-mono text-sm mb-4 ${isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'}`}>
               Mark projects as priority or set High/Medium priority level to see them here.
             </p>
             <Button
               onClick={() => window.location.href = '/dashboard'}
               className={`font-mono border-2 ${
                 isDark 
-                  ? 'bg-[var(--alpha-signal)] text-[var(--alpha-accent-contrast)] border-[var(--alpha-signal)]' 
-                  : 'bg-[var(--alpha-signal)] text-[var(--alpha-accent-contrast)] border-[var(--alpha-signal)]'
+                  ? 'bg-[var(--accent)] text-[var(--on-accent)] border-[var(--accent)]' 
+                  : 'bg-[var(--accent)] text-[var(--on-accent)] border-[var(--accent)]'
               }`}
             >
               Go to Dashboard
@@ -328,30 +328,22 @@ export function PriorityProjectsPage() {
                 <div
                   key={project.id}
                   className={`
-                    macos-premium-card macos-card-entry relative p-4 overflow-hidden group cursor-pointer
-                    transition-all duration-300 ease-out
-                    transform hover:-translate-y-1 hover:shadow-xl
+                    card relative p-4 overflow-hidden group cursor-pointer
+                    transition-all duration-200 ease-out
+                    transform 
                     ${isDark
-                      ? "bg-[var(--alpha-surface)] border-[var(--alpha-border)] hover:border-[var(--alpha-border-strong)]"
-                      : "bg-[var(--alpha-panel)] border-[var(--alpha-border)] hover:border-[var(--alpha-border-strong)]"}
+                      ? "bg-[var(--surface)] border-[var(--border)] hover:border-[var(--border-strong)]"
+                      : "bg-[var(--surface)] border-[var(--border)] hover:border-[var(--border-strong)]"}
                   `}
                   style={{ borderLeft: `3px solid ${accent}`, ['--mac-delay' as any]: `${index * 26}ms` }}
                 >
-                  {/* Glow effect */}
-                  <div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-xl"
-                    style={{
-                      background: `linear-gradient(135deg, ${accent}08 0%, transparent 50%)`
-                    }}
-                  />
-
                   {/* Remove button */}
                   <button
                     onClick={(e) => handleRemoveClick(e, project)}
                     className={`absolute top-2 right-2 z-20 p-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-200 ${
                       isDark 
-                        ? 'bg-[var(--alpha-surface-strong)] text-[var(--alpha-text-muted)] hover:text-[var(--alpha-danger)]' 
-                        : 'bg-[var(--alpha-surface-soft)] text-[var(--alpha-text-muted)] hover:text-[var(--alpha-danger)]'
+                        ? 'bg-[var(--bg)] text-[var(--muted)] hover:text-[var(--danger)]' 
+                        : 'bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--danger)]'
                     }`}
                   >
                     <X className="w-3.5 h-3.5" />
@@ -360,10 +352,10 @@ export function PriorityProjectsPage() {
                   <div className="relative flex h-full flex-col">
                     <div className="flex items-start gap-3 mb-3">
                       <div 
-                        className="w-12 h-12 rounded-xl overflow-hidden border flex-shrink-0 transition-transform duration-300 group-hover:scale-110 flex items-center justify-center"
+                        className="w-12 h-12 rounded-xl overflow-hidden border flex-shrink-0 transition-transform duration-200 flex items-center justify-center"
                         style={{
-                          background: isDark ? 'var(--alpha-surface-strong)' : 'var(--alpha-surface-soft)',
-                          borderColor: 'var(--alpha-border)',
+                          background: isDark ? 'var(--bg)' : 'var(--surface-2)',
+                          borderColor: 'var(--border)',
                         }}
                       >
                         {project.logo && !logoError[project.id] ? (
@@ -384,7 +376,7 @@ export function PriorityProjectsPage() {
                       </div>
                       
                       <div className="flex-1 min-w-0">
-                        <h3 className={`font-mono font-bold text-sm transition-colors truncate ${isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'}`}>
+                        <h3 className={`font-mono font-bold text-sm transition-colors truncate ${isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'}`}>
                           {project.name}
                         </h3>
                         <div className="flex items-center gap-2 mt-1 flex-wrap">
@@ -396,7 +388,7 @@ export function PriorityProjectsPage() {
                             {project.priority}
                           </span>
                           {project.walletCount > 0 && (
-                            <span className={`text-[10px] font-mono flex items-center gap-1 ${isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'}`}>
+                            <span className={`text-[10px] font-mono flex items-center gap-1 ${isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'}`}>
                               <Wallet className="w-2.5 h-2.5" />
                               {project.walletCount}
                             </span>
@@ -406,26 +398,26 @@ export function PriorityProjectsPage() {
                     </div>
                     
                     <div className="mb-3 grid grid-cols-3 gap-2">
-                      <div className="rounded-lg border border-alpha-border bg-[color:var(--alpha-hover-soft)] p-2">
-                        <p className="text-[9px] uppercase tracking-[0.16em] alpha-text-muted">Score</p>
-                        <p className="mt-1 text-sm font-semibold alpha-text">{project.priorityScore}</p>
+                      <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-2">
+                        <p className="text-[9px] uppercase tracking-[0.16em] text-[var(--muted)]">Score</p>
+                        <p className="mt-1 text-sm font-semibold text-[var(--text)]">{project.priorityScore}</p>
                       </div>
-                      <div className="rounded-lg border border-alpha-border bg-[color:var(--alpha-hover-soft)] p-2">
-                        <p className="text-[9px] uppercase tracking-[0.16em] alpha-text-muted">Status</p>
-                        <p className="mt-1 truncate text-sm font-semibold alpha-text">{project.completed ? 'Done' : 'Active'}</p>
+                      <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-2">
+                        <p className="text-[9px] uppercase tracking-[0.16em] text-[var(--muted)]">Status</p>
+                        <p className="mt-1 truncate text-sm font-semibold text-[var(--text)]">{project.completed ? 'Done' : 'Active'}</p>
                       </div>
-                      <div className="rounded-lg border border-alpha-border bg-[color:var(--alpha-hover-soft)] p-2">
-                        <p className="text-[9px] uppercase tracking-[0.16em] alpha-text-muted">Wallet</p>
-                        <p className="mt-1 text-sm font-semibold alpha-text">{project.walletCount}</p>
+                      <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-2">
+                        <p className="text-[9px] uppercase tracking-[0.16em] text-[var(--muted)]">Wallet</p>
+                        <p className="mt-1 text-sm font-semibold text-[var(--text)]">{project.walletCount}</p>
                       </div>
                     </div>
 
-                    <div className="mb-3 flex items-center gap-2 rounded-lg border border-alpha-border bg-[color:var(--alpha-surface)] p-2">
-                      <div className="w-1.5 h-1.5 rounded-full" style={{ background: project.completed ? 'var(--alpha-success)' : 'var(--alpha-warning)' }} />
-                      <span className="text-[10px] font-mono flex-1 alpha-text-muted">
+                    <div className="mb-3 flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-2">
+                      <div className="w-1.5 h-1.5 rounded-full" style={{ background: project.completed ? 'var(--success)' : 'var(--warning)' }} />
+                      <span className="text-[10px] font-mono flex-1 text-[var(--muted)]">
                         {project.completed ? 'Completed lane' : 'Execution lane'}
                       </span>
-                      <span className="text-[10px] font-mono flex items-center gap-1 alpha-text-muted">
+                      <span className="text-[10px] font-mono flex items-center gap-1 text-[var(--muted)]">
                         <Clock className="w-2.5 h-2.5" />
                         {formatDeadline(project.deadline)}
                       </span>
@@ -435,8 +427,8 @@ export function PriorityProjectsPage() {
                       variant="outline"
                       size="sm"
                       className={`w-full font-mono text-[10px] border transition-all duration-200 ${isDark 
-                        ? 'border-[var(--alpha-border)] text-[var(--alpha-text)] hover:bg-[var(--alpha-signal-soft)] hover:border-[var(--alpha-signal)] hover:text-[var(--alpha-signal)]' 
-                        : 'border-[var(--alpha-border)] text-[var(--alpha-text)] hover:bg-[var(--alpha-signal-soft)] hover:border-[var(--alpha-signal)] hover:text-[var(--alpha-signal)]'
+                        ? 'border-[var(--border)] text-[var(--text)] hover:bg-[var(--accent-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)]' 
+                        : 'border-[var(--border)] text-[var(--text)] hover:bg-[var(--accent-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)]'
                       }`}
                       onClick={() => handleViewDetails(project)}
                     >
@@ -447,7 +439,7 @@ export function PriorityProjectsPage() {
 
                   {/* Bottom accent line */}
                   <div 
-                    className="absolute bottom-0 left-0 h-[2px] w-0 group-hover:w-full transition-all duration-500"
+                    className="absolute bottom-0 left-0 h-[2px] w-0 group-hover:w-full transition-all duration-200"
                     style={{ background: accent }}
                   />
                 </div>

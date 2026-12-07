@@ -27,7 +27,7 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
 
   const [activeTab, setActiveTab] = useState<'criteria' | 'results'>('criteria');
 
-  const isDark = theme === 'dark';
+  const isDark = theme !== 'cream';
 
   const handleCheck = async () => {
     if (wallets.length === 0) return;
@@ -50,35 +50,35 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       <div 
-        className="absolute inset-0 bg-[color:var(--alpha-overlay)]"
+        className="absolute inset-0 bg-black/60"
         onClick={onClose}
       />
-      <div className={`relative z-10 w-full max-w-2xl max-h-[90vh] overflow-hidden rounded-lg border shadow-2xl flex flex-col ${
+      <div className={`relative z-10 w-full max-w-2xl max-h-[90vh] overflow-hidden rounded-lg border shadow-[var(--shadow-sm)] flex flex-col ${
         isDark 
-          ? 'bg-[var(--alpha-surface)] border-[var(--alpha-border)] shadow-[0_0_50px_var(--alpha-signal-glow)]' 
-          : 'bg-[var(--alpha-panel)] border-[var(--alpha-border)] shadow-[var(--alpha-shadow-strong)]'
+          ? 'bg-[var(--surface)] border-[var(--border)] shadow-[var(--shadow-sm)]' 
+          : 'bg-[var(--surface)] border-[var(--border)] shadow-[var(--shadow-sm)]'
       }`}>
         
         {/* Header */}
         <div className={`flex items-center justify-between p-4 border-b shrink-0 ${
-          isDark ? 'border-[var(--alpha-border)]' : 'border-[var(--alpha-border)]'
+          isDark ? 'border-[var(--border)]' : 'border-[var(--border)]'
         }`}>
           <div className="flex items-center gap-3">
             <div className={`w-10 h-10 rounded flex items-center justify-center border ${
               isDark 
-                ? 'bg-[var(--alpha-signal-soft)] border-[var(--alpha-signal)] text-[var(--alpha-signal)]' 
-                : 'bg-[var(--alpha-signal-soft)] border-[var(--alpha-signal)] text-[var(--alpha-signal)]'
+                ? 'bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--accent)]' 
+                : 'bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--accent)]'
             }`}>
               <Search className="w-5 h-5" />
             </div>
             <div>
               <h2 className={`font-mono font-bold ${
-                isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'
+                isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'
               }`}>
                 {isDark ? 'CHECK_ELIGIBILITY.exe' : 'Check Eligibility'}
               </h2>
               <p className={`font-mono text-xs ${
-                isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
               }`}>
                 {isDark 
                   ? `Scanning ${wallets.length} wallet(s) for airdrop criteria...`
@@ -90,8 +90,8 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
             onClick={onClose}
             className={`p-2 rounded transition-colors ${
               isDark 
-                ? 'text-[var(--alpha-text-muted)] hover:bg-[var(--alpha-hover-soft)] hover:text-[var(--alpha-text)]' 
-                : 'text-[var(--alpha-text-muted)] hover:bg-[var(--alpha-hover-soft)] hover:text-[var(--alpha-text)]'
+                ? 'text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]' 
+                : 'text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'
             }`}
           >
             <X className="w-5 h-5" />
@@ -100,18 +100,18 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
 
         {/* Tabs */}
         <div className={`flex border-b shrink-0 ${
-          isDark ? 'border-[var(--alpha-border)]' : 'border-[var(--alpha-border)]'
+          isDark ? 'border-[var(--border)]' : 'border-[var(--border)]'
         }`}>
           <button
             onClick={() => setActiveTab('criteria')}
             className={`flex-1 py-3 font-mono text-sm border-b-2 transition-colors ${
               activeTab === 'criteria'
                 ? (isDark 
-                    ? 'border-[var(--alpha-signal)] text-[var(--alpha-signal)]' 
-                    : 'border-[var(--alpha-signal)] text-[var(--alpha-signal)]')
+                    ? 'border-[var(--accent)] text-[var(--accent)]' 
+                    : 'border-[var(--accent)] text-[var(--accent)]')
                 : (isDark 
-                    ? 'border-transparent text-[var(--alpha-text-muted)] hover:text-[var(--alpha-text)]' 
-                    : 'border-transparent text-[var(--alpha-text-muted)] hover:text-[var(--alpha-text)]')
+                    ? 'border-transparent text-[var(--muted)] hover:text-[var(--text)]' 
+                    : 'border-transparent text-[var(--muted)] hover:text-[var(--text)]')
             }`}
           >
             {isDark ? 'SET_CRITERIA' : 'Set Criteria'}
@@ -121,11 +121,11 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
             className={`flex-1 py-3 font-mono text-sm border-b-2 transition-colors ${
               activeTab === 'results'
                 ? (isDark 
-                    ? 'border-[var(--alpha-signal)] text-[var(--alpha-signal)]' 
-                    : 'border-[var(--alpha-signal)] text-[var(--alpha-signal)]')
+                    ? 'border-[var(--accent)] text-[var(--accent)]' 
+                    : 'border-[var(--accent)] text-[var(--accent)]')
                 : (isDark 
-                    ? 'border-transparent text-[var(--alpha-text-muted)] hover:text-[var(--alpha-text)]' 
-                    : 'border-transparent text-[var(--alpha-text-muted)] hover:text-[var(--alpha-text)]')
+                    ? 'border-transparent text-[var(--muted)] hover:text-[var(--text)]' 
+                    : 'border-transparent text-[var(--muted)] hover:text-[var(--text)]')
             }`}
           >
             {isDark ? `RESULTS[${results.length}]` : `Results (${results.length})`}
@@ -139,20 +139,20 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
               {/* Token Criteria */}
               <div className={`p-4 rounded-lg border ${
                 isDark 
-                  ? 'bg-[var(--alpha-surface-strong)] border-[var(--alpha-border)]' 
-                  : 'bg-[var(--alpha-surface-soft)] border-[var(--alpha-border)]'
+                  ? 'bg-[var(--bg)] border-[var(--border)]' 
+                  : 'bg-[var(--surface-2)] border-[var(--border)]'
               }`}>
                 <h3 className={`font-mono text-sm font-bold mb-3 flex items-center gap-2 ${
-                  isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'
+                  isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'
                 }`}>
-                  <div className={`w-2 h-2 rounded-full ${isDark ? 'bg-[var(--alpha-signal)]' : 'bg-[var(--alpha-signal)]'}`} />
+                  <div className={`w-2 h-2 rounded-full ${isDark ? 'bg-[var(--accent)]' : 'bg-[var(--accent)]'}`} />
                   TOKEN REQUIREMENTS
                 </h3>
                 
                 <div className="space-y-3">
                   <div>
                     <label className={`block font-mono text-xs mb-1.5 ${
-                      isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                      isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
                     }`}>
                       TOKEN CONTRACT ADDRESS
                     </label>
@@ -163,15 +163,15 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
                       onChange={(e) => setCriteria({...criteria, tokenContract: e.target.value})}
                       className={`font-mono text-sm border ${
                         isDark 
-                          ? 'bg-[var(--alpha-surface)] border-[var(--alpha-border)] text-[var(--alpha-text)] placeholder:text-[var(--alpha-text-muted)] focus:border-[var(--alpha-signal)]' 
-                          : 'bg-[var(--alpha-surface)] border-[var(--alpha-border)] text-[var(--alpha-text)] placeholder:text-[var(--alpha-text-muted)] focus:border-[var(--alpha-signal)]'
+                          ? 'bg-[var(--surface)] border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--accent)]' 
+                          : 'bg-[var(--surface)] border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--accent)]'
                       }`}
                     />
                   </div>
                   
                   <div>
                     <label className={`block font-mono text-xs mb-1.5 ${
-                      isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                      isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
                     }`}>
                       MINIMUM BALANCE REQUIRED
                     </label>
@@ -182,8 +182,8 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
                       onChange={(e) => setCriteria({...criteria, minTokenBalance: parseFloat(e.target.value) || 0})}
                       className={`font-mono text-sm border ${
                         isDark 
-                          ? 'bg-[var(--alpha-surface)] border-[var(--alpha-border)] text-[var(--alpha-text)] placeholder:text-[var(--alpha-text-muted)] focus:border-[var(--alpha-signal)]' 
-                          : 'bg-[var(--alpha-surface)] border-[var(--alpha-border)] text-[var(--alpha-text)] placeholder:text-[var(--alpha-text-muted)] focus:border-[var(--alpha-signal)]'
+                          ? 'bg-[var(--surface)] border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--accent)]' 
+                          : 'bg-[var(--surface)] border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--accent)]'
                       }`}
                     />
                   </div>
@@ -193,19 +193,19 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
               {/* NFT Criteria */}
               <div className={`p-4 rounded-lg border ${
                 isDark 
-                  ? 'bg-[var(--alpha-surface-strong)] border-[var(--alpha-border)]' 
-                  : 'bg-[var(--alpha-surface-soft)] border-[var(--alpha-border)]'
+                  ? 'bg-[var(--bg)] border-[var(--border)]' 
+                  : 'bg-[var(--surface-2)] border-[var(--border)]'
               }`}>
                 <h3 className={`font-mono text-sm font-bold mb-3 flex items-center gap-2 ${
-                  isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'
+                  isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'
                 }`}>
-                  <div className={`w-2 h-2 rounded-full ${isDark ? 'bg-[var(--alpha-violet)]' : 'bg-[var(--alpha-violet)]'}`} />
+                  <div className={`w-2 h-2 rounded-full ${isDark ? 'bg-[var(--info)]' : 'bg-[var(--info)]'}`} />
                   NFT REQUIREMENTS
                 </h3>
                 
                 <div>
                   <label className={`block font-mono text-xs mb-1.5 ${
-                    isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                    isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
                   }`}>
                     REQUIRED NFT CONTRACT (OPTIONAL)
                   </label>
@@ -216,8 +216,8 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
                     onChange={(e) => setCriteria({...criteria, requiredNFT: e.target.value})}
                     className={`font-mono text-sm border ${
                         isDark 
-                          ? 'bg-[var(--alpha-surface)] border-[var(--alpha-border)] text-[var(--alpha-text)] placeholder:text-[var(--alpha-text-muted)] focus:border-[var(--alpha-signal)]' 
-                        : 'bg-[var(--alpha-surface)] border-[var(--alpha-border)] text-[var(--alpha-text)] placeholder:text-[var(--alpha-text-muted)] focus:border-[var(--alpha-signal)]'
+                          ? 'bg-[var(--surface)] border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--accent)]' 
+                        : 'bg-[var(--surface)] border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--accent)]'
                     }`}
                   />
                 </div>
@@ -226,20 +226,20 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
               {/* Activity Criteria */}
               <div className={`p-4 rounded-lg border ${
                 isDark 
-                  ? 'bg-[var(--alpha-surface-strong)] border-[var(--alpha-border)]' 
-                  : 'bg-[var(--alpha-surface-soft)] border-[var(--alpha-border)]'
+                  ? 'bg-[var(--bg)] border-[var(--border)]' 
+                  : 'bg-[var(--surface-2)] border-[var(--border)]'
               }`}>
                 <h3 className={`font-mono text-sm font-bold mb-3 flex items-center gap-2 ${
-                  isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'
+                  isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'
                 }`}>
-                  <div className={`w-2 h-2 rounded-full ${isDark ? 'bg-[var(--alpha-warning)]' : 'bg-[var(--alpha-warning)]'}`} />
+                  <div className={`w-2 h-2 rounded-full ${isDark ? 'bg-[var(--warning)]' : 'bg-[var(--warning)]'}`} />
                   ACTIVITY REQUIREMENTS
                 </h3>
                 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className={`block font-mono text-xs mb-1.5 ${
-                      isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                      isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
                     }`}>
                       MIN TRANSACTIONS
                     </label>
@@ -250,15 +250,15 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
                       onChange={(e) => setCriteria({...criteria, minTransactions: parseInt(e.target.value) || 0})}
                       className={`font-mono text-sm border ${
                         isDark 
-                          ? 'bg-[var(--alpha-surface)] border-[var(--alpha-border)] text-[var(--alpha-text)] placeholder:text-[var(--alpha-text-muted)] focus:border-[var(--alpha-signal)]' 
-                          : 'bg-[var(--alpha-surface)] border-[var(--alpha-border)] text-[var(--alpha-text)] placeholder:text-[var(--alpha-text-muted)] focus:border-[var(--alpha-signal)]'
+                          ? 'bg-[var(--surface)] border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--accent)]' 
+                          : 'bg-[var(--surface)] border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--accent)]'
                       }`}
                     />
                   </div>
                   
                   <div>
                     <label className={`block font-mono text-xs mb-1.5 ${
-                      isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                      isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
                     }`}>
                       SNAPSHOT BLOCK (OPTIONAL)
                     </label>
@@ -269,8 +269,8 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
                       onChange={(e) => setCriteria({...criteria, snapshotBlock: parseInt(e.target.value) || undefined})}
                       className={`font-mono text-sm border ${
                         isDark 
-                          ? 'bg-[var(--alpha-surface)] border-[var(--alpha-border)] text-[var(--alpha-text)] placeholder:text-[var(--alpha-text-muted)] focus:border-[var(--alpha-signal)]' 
-                          : 'bg-[var(--alpha-surface)] border-[var(--alpha-border)] text-[var(--alpha-text)] placeholder:text-[var(--alpha-text-muted)] focus:border-[var(--alpha-signal)]'
+                          ? 'bg-[var(--surface)] border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--accent)]' 
+                          : 'bg-[var(--surface)] border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--accent)]'
                       }`}
                     />
                   </div>
@@ -280,19 +280,19 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
               {/* Connected Wallets Summary */}
               <div className={`p-4 rounded-lg border ${
                 isDark 
-                  ? 'bg-[var(--alpha-signal-softest)] border-[var(--alpha-signal-border)]' 
-                  : 'bg-[var(--alpha-signal-softest)] border-[var(--alpha-signal-border)]'
+                  ? 'bg-[var(--accent-soft)] border-[var(--border-strong)]' 
+                  : 'bg-[var(--accent-soft)] border-[var(--border-strong)]'
               }`}>
                 <div className="flex items-center justify-between mb-2">
                   <h3 className={`font-mono text-sm font-bold ${
-                    isDark ? 'text-[var(--alpha-signal)]' : 'text-[var(--alpha-signal)]'
+                    isDark ? 'text-[var(--accent)]' : 'text-[var(--accent)]'
                   }`}>
                     CONNECTED WALLETS
                   </h3>
                   <Badge className={`font-mono text-xs ${
                     isDark 
-                      ? 'bg-[var(--alpha-signal)] text-[var(--alpha-accent-contrast)]' 
-                      : 'bg-[var(--alpha-signal)] text-[var(--alpha-accent-contrast)]'
+                      ? 'bg-[var(--accent)] text-[var(--on-accent)]' 
+                      : 'bg-[var(--accent)] text-[var(--on-accent)]'
                   }`}>
                     {wallets.length}
                   </Badge>
@@ -300,7 +300,7 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
                 
                 {wallets.length === 0 ? (
                   <p className={`font-mono text-xs ${
-                    isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                    isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
                   }`}>
                     {isDark 
                       ? '> WARNING: No wallets connected. Connect wallet first.'
@@ -312,7 +312,7 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
                       <div 
                         key={idx}
                         className={`flex items-center gap-2 font-mono text-xs ${
-                          isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text-muted)]'
+                          isDark ? 'text-[var(--text)]' : 'text-[var(--muted)]'
                         }`}
                       >
                         <Wallet className="w-3 h-3" />
@@ -321,8 +321,8 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
                         </span>
                         <span className={`px-1.5 py-0.5 rounded text-[10px] ${
                           isDark 
-                            ? 'bg-[var(--alpha-surface-strong)] text-[var(--alpha-text-muted)]' 
-                            : 'bg-[var(--alpha-surface-soft)] text-[var(--alpha-text-muted)]'
+                            ? 'bg-[var(--bg)] text-[var(--muted)]' 
+                            : 'bg-[var(--surface-2)] text-[var(--muted)]'
                         }`}>
                           {wallet.chain.toUpperCase()}
                         </span>
@@ -336,10 +336,10 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
             <div className="space-y-4">
               {results.length === 0 ? (
                 <div className={`text-center py-12 ${
-                  isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                  isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
                 }`}>
                   <Activity className={`w-12 h-12 mx-auto mb-4 ${
-                    isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'
+                    isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'
                   }`} />
                   <p className="font-mono text-sm">
                     {isDark 
@@ -353,44 +353,44 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
                   <div className={`grid grid-cols-3 gap-3 mb-4`}>
                     <div className={`p-3 rounded-lg border text-center ${
                       isDark 
-                        ? 'bg-[var(--alpha-signal-soft)] border-[var(--alpha-signal-border)]' 
-                        : 'bg-[var(--alpha-signal-soft)] border-[var(--alpha-signal-border)]'
+                        ? 'bg-[var(--accent-soft)] border-[var(--border-strong)]' 
+                        : 'bg-[var(--accent-soft)] border-[var(--border-strong)]'
                     }`}>
                       <p className={`text-2xl font-bold font-mono ${
-                        isDark ? 'text-[var(--alpha-signal)]' : 'text-[var(--alpha-signal)]'
+                        isDark ? 'text-[var(--accent)]' : 'text-[var(--accent)]'
                       }`}>
                         {results.filter(r => r.isEligible).length}
                       </p>
                       <p className={`font-mono text-xs ${
-                        isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                        isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
                       }`}>ELIGIBLE</p>
                     </div>
                     <div className={`p-3 rounded-lg border text-center ${
                       isDark 
-                        ? 'bg-[var(--alpha-danger-soft)] border-[var(--alpha-danger-border)]' 
-                        : 'bg-[var(--alpha-danger-soft)] border-[var(--alpha-danger-border)]'
+                        ? 'bg-[color-mix(in_srgb,_var(--danger)_12%,_transparent)] border-[color-mix(in_srgb,_var(--danger)_40%,_var(--border)_60%)]' 
+                        : 'bg-[color-mix(in_srgb,_var(--danger)_12%,_transparent)] border-[color-mix(in_srgb,_var(--danger)_40%,_var(--border)_60%)]'
                     }`}>
                       <p className={`text-2xl font-bold font-mono ${
-                        isDark ? 'text-[var(--alpha-danger)]' : 'text-[var(--alpha-danger)]'
+                        isDark ? 'text-[var(--danger)]' : 'text-[var(--danger)]'
                       }`}>
                         {results.filter(r => !r.isEligible).length}
                       </p>
                       <p className={`font-mono text-xs ${
-                        isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                        isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
                       }`}>NOT ELIGIBLE</p>
                     </div>
                     <div className={`p-3 rounded-lg border text-center ${
                       isDark 
-                        ? 'bg-[var(--alpha-signal-soft)] border-[var(--alpha-signal-border)]' 
-                        : 'bg-[var(--alpha-signal-soft)] border-[var(--alpha-signal-border)]'
+                        ? 'bg-[var(--accent-soft)] border-[var(--border-strong)]' 
+                        : 'bg-[var(--accent-soft)] border-[var(--border-strong)]'
                     }`}>
                       <p className={`text-2xl font-bold font-mono ${
-                        isDark ? 'text-[var(--alpha-signal)]' : 'text-[var(--alpha-signal)]'
+                        isDark ? 'text-[var(--accent)]' : 'text-[var(--accent)]'
                       }`}>
                         {results.length}
                       </p>
                       <p className={`font-mono text-xs ${
-                        isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                        isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
                       }`}>TOTAL CHECKED</p>
                     </div>
                   </div>
@@ -403,11 +403,11 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
                         className={`p-4 rounded-lg border ${
                           result.isEligible
                             ? (isDark 
-                                ? 'bg-[var(--alpha-signal-softest)] border-[var(--alpha-signal-border)]' 
-                                : 'bg-[var(--alpha-signal-softest)] border-[var(--alpha-signal-border)]')
+                                ? 'bg-[var(--accent-soft)] border-[var(--border-strong)]' 
+                                : 'bg-[var(--accent-soft)] border-[var(--border-strong)]')
                             : (isDark 
-                                ? 'bg-[var(--alpha-danger-softest)] border-[var(--alpha-danger-border)]' 
-                                : 'bg-[var(--alpha-danger-softest)] border-[var(--alpha-danger-border)]')
+                                ? 'bg-[color-mix(in_srgb,_var(--danger)_8%,_transparent)] border-[color-mix(in_srgb,_var(--danger)_40%,_var(--border)_60%)]' 
+                                : 'bg-[color-mix(in_srgb,_var(--danger)_8%,_transparent)] border-[color-mix(in_srgb,_var(--danger)_40%,_var(--border)_60%)]')
                         }`}
                       >
                         <div className="flex items-start justify-between mb-3">
@@ -415,24 +415,24 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
                             <div className={`w-10 h-10 rounded flex items-center justify-center ${
                               result.isEligible
                                 ? (isDark 
-                                    ? 'bg-[var(--alpha-signal-strong)] text-[var(--alpha-signal)]' 
-                                    : 'bg-[var(--alpha-signal-strong)] text-[var(--alpha-signal)]')
+                                    ? 'bg-[var(--accent-strong)] text-[var(--accent)]' 
+                                    : 'bg-[var(--accent-strong)] text-[var(--accent)]')
                                 : (isDark 
-                                    ? 'bg-[var(--alpha-danger-strong)] text-[var(--alpha-danger)]' 
-                                    : 'bg-[var(--alpha-danger-strong)] text-[var(--alpha-danger)]')
+                                    ? 'bg-[color-mix(in_srgb,_var(--danger)_18%,_transparent)] text-[var(--danger)]' 
+                                    : 'bg-[color-mix(in_srgb,_var(--danger)_18%,_transparent)] text-[var(--danger)]')
                             }`}>
                               {result.isEligible ? <CheckCircle className="w-5 h-5" /> : <XCircle className="w-5 h-5" />}
                             </div>
                             <div>
                               <p className={`font-mono text-sm font-bold ${
-                                isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'
+                                isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'
                               }`}>
                                 {result.wallet.slice(0, 6)}...{result.wallet.slice(-4)}
                               </p>
                               <Badge className={`mt-1 font-mono text-xs ${
                                 result.isEligible
-                                  ? 'bg-[var(--alpha-signal)] text-[var(--alpha-accent-contrast)]'
-                                  : 'bg-[var(--alpha-danger)] text-[var(--alpha-accent-contrast)]'
+                                  ? 'bg-[var(--accent)] text-[var(--on-accent)]'
+                                  : 'bg-[var(--danger)] text-[var(--on-accent)]'
                               }`}>
                                 {result.isEligible ? 'ELIGIBLE' : 'NOT ELIGIBLE'}
                               </Badge>
@@ -442,25 +442,25 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
 
                         {/* Check Details */}
                         <div className={`grid grid-cols-2 gap-2 text-xs font-mono ${
-                          isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                          isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
                         }`}>
                           <div className="flex items-center gap-2">
-                            <span className={result.checks.tokenBalance ? (isDark ? 'text-[var(--alpha-signal)]' : 'text-[var(--alpha-signal)]') : ''}>
+                            <span className={result.checks.tokenBalance ? (isDark ? 'text-[var(--accent)]' : 'text-[var(--accent)]') : ''}>
                               {result.checks.tokenBalance ? '✓' : '✗'} Token Balance
                             </span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <span className={result.checks.nftHoldings ? (isDark ? 'text-[var(--alpha-signal)]' : 'text-[var(--alpha-signal)]') : ''}>
+                            <span className={result.checks.nftHoldings ? (isDark ? 'text-[var(--accent)]' : 'text-[var(--accent)]') : ''}>
                               {result.checks.nftHoldings ? '✓' : '✗'} NFT Holdings
                             </span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <span className={result.checks.transactionCount ? (isDark ? 'text-[var(--alpha-signal)]' : 'text-[var(--alpha-signal)]') : ''}>
+                            <span className={result.checks.transactionCount ? (isDark ? 'text-[var(--accent)]' : 'text-[var(--accent)]') : ''}>
                               {result.checks.transactionCount ? '✓' : '✗'} Transactions
                             </span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <span className={result.checks.protocolInteractions ? (isDark ? 'text-[var(--alpha-signal)]' : 'text-[var(--alpha-signal)]') : ''}>
+                            <span className={result.checks.protocolInteractions ? (isDark ? 'text-[var(--accent)]' : 'text-[var(--accent)]') : ''}>
                               {result.checks.protocolInteractions ? '✓' : '✗'} Protocol Activity
                             </span>
                           </div>
@@ -468,34 +468,34 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
 
                         {/* Stats */}
                         <div className={`mt-3 pt-3 border-t grid grid-cols-3 gap-2 text-center ${
-                          isDark ? 'border-[var(--alpha-border)]' : 'border-[var(--alpha-border)]'
+                          isDark ? 'border-[var(--border)]' : 'border-[var(--border)]'
                         }`}>
                           <div>
                             <p className={`font-mono text-xs ${
-                              isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                              isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
                             }`}>BALANCE</p>
                             <p className={`font-mono text-sm font-bold ${
-                              isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'
+                              isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'
                             }`}>
                               {parseFloat(result.details.balance).toFixed(4)}
                             </p>
                           </div>
                           <div>
                             <p className={`font-mono text-xs ${
-                              isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                              isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
                             }`}>NFTs</p>
                             <p className={`font-mono text-sm font-bold ${
-                              isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'
+                              isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'
                             }`}>
                               {result.details.nftCount}
                             </p>
                           </div>
                           <div>
                             <p className={`font-mono text-xs ${
-                              isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                              isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
                             }`}>TX COUNT</p>
                             <p className={`font-mono text-sm font-bold ${
-                              isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'
+                              isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'
                             }`}>
                               {result.details.txCount}
                             </p>
@@ -512,7 +512,7 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
 
         {/* Footer Actions */}
         <div className={`p-4 border-t shrink-0 ${
-          isDark ? 'border-[var(--alpha-border)]' : 'border-[var(--alpha-border)]'
+          isDark ? 'border-[var(--border)]' : 'border-[var(--border)]'
         }`}>
           {activeTab === 'criteria' ? (
             <div className="flex gap-3">
@@ -521,8 +521,8 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
                 onClick={resetCriteria}
                 className={`flex-1 font-mono border-2 ${
                   isDark 
-                    ? 'border-[var(--alpha-border)] text-[var(--alpha-text-muted)] hover:bg-[var(--alpha-hover-soft)] hover:text-[var(--alpha-text)]' 
-                    : 'border-[var(--alpha-border)] text-[var(--alpha-text-muted)] hover:bg-[var(--alpha-hover-soft)] hover:text-[var(--alpha-text)]'
+                    ? 'border-[var(--border)] text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]' 
+                    : 'border-[var(--border)] text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'
                 }`}
               >
                 RESET
@@ -534,8 +534,8 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
                   wallets.length === 0 || isChecking
                     ? 'opacity-50 cursor-not-allowed'
                     : (isDark 
-                        ? 'bg-[var(--alpha-signal)] text-[var(--alpha-accent-contrast)] border-[var(--alpha-signal)] hover:bg-[var(--alpha-signal-press)] hover:shadow-[0_0_20px_var(--alpha-signal-glow)]' 
-                        : 'bg-[var(--alpha-signal)] text-[var(--alpha-accent-contrast)] border-[var(--alpha-signal)] hover:bg-[var(--alpha-signal-press)]')
+                        ? 'bg-[var(--accent)] text-[var(--on-accent)] border-[var(--accent)] hover:bg-[var(--accent-strong)] ' 
+                        : 'bg-[var(--accent)] text-[var(--on-accent)] border-[var(--accent)] hover:bg-[var(--accent-strong)]')
                 }`}
               >
                 {isChecking ? (
@@ -557,8 +557,8 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
               variant="outline"
               className={`w-full font-mono border-2 ${
                 isDark 
-                  ? 'border-[var(--alpha-signal)] text-[var(--alpha-signal)] hover:bg-[var(--alpha-signal-soft)]' 
-                  : 'border-[var(--alpha-signal)] text-[var(--alpha-signal)] hover:bg-[var(--alpha-signal-soft)]'
+                  ? 'border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent-soft)]' 
+                  : 'border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent-soft)]'
               }`}
             >
               ← BACK TO CRITERIA

@@ -39,7 +39,7 @@ import type {
 } from "@/types";
 
 const CLAIM_STATUSES: RewardClaimStatus[] = ["Pending TGE", "Claimed", "Missed"];
-const INPUT_WITH_LEADING_ICON_CLASS = "macos-input !pl-11";
+const INPUT_WITH_LEADING_ICON_CLASS = "input !pl-11";
 
 const getTodayDateInputValue = () => new Date().toISOString().slice(0, 10);
 
@@ -75,7 +75,7 @@ export function CalculatorPage() {
     formatNumber,
     translateOption,
   } = useI18n();
-  const isDark = theme === "dark";
+  const isDark = theme !== "cream";
   const { airdrops, loading: loadingAirdrops, refetch: refetchAirdrops } = useAirdrops();
   const {
     rewardMap,
@@ -309,52 +309,52 @@ export function CalculatorPage() {
           })
         : t("calculator.state.synced"),
       icon: Sparkles,
-      tone: "text-[color:var(--alpha-highlight)]",
+      tone: "text-[var(--accent)]",
     },
     {
       label: t("calculator.summary.realizedValue"),
       value: formatCurrency(amountValue),
       meta: translateOption("rewardClaimStatus", claimStatus),
       icon: Coins,
-      tone: "text-[color:var(--alpha-highlight)]",
+      tone: "text-[var(--accent)]",
     },
     {
       label: t("calculator.summary.totalCapital"),
       value: formatCompactCurrency(totalCost),
       meta: selectedReward ? t("common.updated") : t("common.noData"),
       icon: WalletCards,
-      tone: "text-[var(--alpha-signal)]",
+      tone: "text-[var(--accent)]",
     },
     {
       label: t("calculator.summary.netProfit"),
       value: formatCompactCurrency(netProfit),
       meta: `ROI ${formatPercent(roi)}`,
       icon: TrendingUp,
-      tone: netProfit >= 0 ? "text-[color:var(--alpha-highlight)]" : "text-[var(--alpha-danger)]",
+      tone: netProfit >= 0 ? "text-[var(--accent)]" : "text-[var(--danger)]",
     },
   ];
 
   return (
     <DashboardLayout disableMonochrome>
-      <div className="min-h-screen font-mono alpha-bg alpha-text">
+      <div className="min-h-screen font-mono bg-[var(--bg)] text-[var(--text)]">
         <main className="w-full px-5 py-6 sm:px-6 lg:px-7">
           <div className="mb-6 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.28em] alpha-text-muted">
-                <Calculator className="h-3.5 w-3.5 text-[color:var(--alpha-highlight)]" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.28em] text-[var(--muted)]">
+                <Calculator className="h-3.5 w-3.5 text-[var(--accent)]" />
                 {t("calculator.badge")}
               </div>
-              <h1 className="mt-3 text-[1.9rem] font-semibold tracking-tight alpha-text">{t("calculator.title")}</h1>
-              <p className="mt-1.5 max-w-3xl text-[13px] alpha-text-muted">{t("calculator.subtitle")}</p>
+              <h1 className="mt-3 text-[1.9rem] font-semibold tracking-tight text-[var(--text)]">{t("calculator.title")}</h1>
+              <p className="mt-1.5 max-w-3xl text-[13px] text-[var(--muted)]">{t("calculator.subtitle")}</p>
             </div>
 
             <div className="relative min-w-0 lg:w-[360px]">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 alpha-text-muted" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
               <Input
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder={t("calculator.searchPlaceholder")}
-                className="macos-input !pl-11 pr-4 text-sm"
+                className="input !pl-11 pr-4 text-sm"
               />
             </div>
           </div>
@@ -363,43 +363,43 @@ export function CalculatorPage() {
             {summaryCards.map((item) => (
               <div
                 key={item.label}
-                className={`macos-premium-card relative overflow-hidden border p-4 ${
-                  isDark ? "border-[var(--alpha-border)] bg-[var(--alpha-surface)]" : "border-[var(--alpha-border)] bg-[var(--alpha-panel)]"
+                className={`card relative overflow-hidden border p-4 ${
+                  isDark ? "border-[var(--border)] bg-[var(--surface)]" : "border-[var(--border)] bg-[var(--surface)]"
                 }`}
               >
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-[10px] uppercase tracking-[0.2em] alpha-text-muted">{item.label}</p>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">{item.label}</p>
                   <item.icon className={`h-4 w-4 ${item.tone}`} />
                 </div>
                 <p className={`mt-3 text-[1.55rem] font-semibold leading-tight ${item.tone}`}>{item.value}</p>
-                <p className="mt-2 text-[11px] alpha-text-muted">{item.meta}</p>
+                <p className="mt-2 text-[11px] text-[var(--muted)]">{item.meta}</p>
               </div>
             ))}
           </div>
 
           {schemaWarning ? (
-            <div className="mb-6 rounded-2xl border border-[var(--alpha-warning-border)] bg-[var(--alpha-warning-soft)] px-4 py-3 text-sm text-[var(--alpha-warning)]">
+            <div className="mb-6 rounded-2xl border border-[color-mix(in_srgb,var(--warning)_38%,var(--border)_62%)] bg-[color-mix(in_srgb,var(--warning)_12%,transparent)] px-4 py-3 text-sm text-[var(--warning)]">
               {schemaWarning}
             </div>
           ) : null}
 
           <div className="grid gap-6 xl:grid-cols-[320px_minmax(0,1fr)]">
-            <section className="rounded-[1.4rem] border border-alpha-border bg-[color:var(--alpha-surface)] p-4">
+            <section className="rounded-[1.4rem] border border-[var(--border)] bg-[var(--surface)] p-4">
               <div className="mb-4">
-                <h2 className="text-lg font-semibold alpha-text">{t("calculator.panel.projectList")}</h2>
-                <p className="mt-1 text-[12px] alpha-text-muted">{t("calculator.panel.projectListHint")}</p>
+                <h2 className="text-lg font-semibold text-[var(--text)]">{t("calculator.panel.projectList")}</h2>
+                <p className="mt-1 text-[12px] text-[var(--muted)]">{t("calculator.panel.projectListHint")}</p>
               </div>
 
               {loading ? (
-                <div className="rounded-2xl border border-dashed border-alpha-border px-4 py-8 text-center text-sm alpha-text-muted">
+                <div className="rounded-2xl border border-dashed border-[var(--border)] px-4 py-8 text-center text-sm text-[var(--muted)]">
                   {t("common.loading")}
                 </div>
               ) : !airdrops.length ? (
-                <div className="rounded-2xl border border-dashed border-alpha-border px-4 py-8 text-center text-sm alpha-text-muted">
+                <div className="rounded-2xl border border-dashed border-[var(--border)] px-4 py-8 text-center text-sm text-[var(--muted)]">
                   {t("calculator.state.noProjects")}
                 </div>
               ) : !filteredAirdrops.length ? (
-                <div className="rounded-2xl border border-dashed border-alpha-border px-4 py-8 text-center text-sm alpha-text-muted">
+                <div className="rounded-2xl border border-dashed border-[var(--border)] px-4 py-8 text-center text-sm text-[var(--muted)]">
                   {t("calculator.state.noMatch")}
                 </div>
               ) : (
@@ -417,23 +417,23 @@ export function CalculatorPage() {
                         onClick={() => setSelectedAirdropId(airdrop.id)}
                         className={`w-full rounded-[1.2rem] border p-3 text-left transition-all duration-200 ${
                           isActive
-                            ? "border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight)] text-[color:var(--alpha-accent-contrast)] shadow-[var(--alpha-shadow)]"
-                            : "border-alpha-border bg-[color:var(--alpha-hover-soft)] alpha-text hover:-translate-y-0.5 hover:bg-[color:var(--alpha-surface)]"
+                            ? "border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent)] text-[var(--on-accent)] shadow-sm"
+                            : "border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)] hover:bg-[var(--surface)]"
                         }`}
                       >
                         <div className="flex items-center gap-3">
-                          <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border border-alpha-border bg-[color:var(--alpha-surface)]">
+                          <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
                             {airdrop.projectLogo ? (
                               <img src={airdrop.projectLogo} alt={airdrop.projectName} className="h-full w-full object-cover" />
                             ) : (
-                              <span className="text-sm font-semibold alpha-text">{airdrop.projectName.slice(0, 1).toUpperCase()}</span>
+                              <span className="text-sm font-semibold text-[var(--text)]">{airdrop.projectName.slice(0, 1).toUpperCase()}</span>
                             )}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className={`truncate text-sm font-semibold ${isActive ? "text-[color:var(--alpha-accent-contrast)]" : "alpha-text"}`}>
+                            <p className={`truncate text-sm font-semibold ${isActive ? "text-[var(--on-accent)]" : "text-[var(--text)]"}`}>
                               {airdrop.projectName}
                             </p>
-                            <p className={`truncate text-[11px] ${isActive ? "text-[color:var(--alpha-accent-contrast)]/80" : "alpha-text-muted"}`}>
+                            <p className={`truncate text-[11px] ${isActive ? "text-[var(--on-accent)]/80" : "text-[var(--muted)]"}`}>
                               {t("calculator.state.projectMeta", {
                                 type: `${airdrop.projectCategory ?? "Other"} • ${airdrop.farmingStrategy ?? "Unknown"}`,
                                 status: translateOption("airdropStatus", airdrop.status),
@@ -443,19 +443,19 @@ export function CalculatorPage() {
                         </div>
 
                         <div className="mt-3 grid grid-cols-2 gap-2 text-[11px]">
-                          <div className="rounded-xl border border-alpha-border/50 bg-[color:var(--alpha-surface)]/60 p-2">
-                            <p className={`${isActive ? "text-[color:var(--alpha-accent-contrast)]/70" : "alpha-text-muted"}`}>
+                          <div className="rounded-xl border border-[var(--border)]/50 bg-[var(--surface)]/60 p-2">
+                            <p className={`${isActive ? "text-[var(--on-accent)]/70" : "text-[var(--muted)]"}`}>
                               {t("rewardVault.card.revenue")}
                             </p>
-                            <p className={`mt-1 font-semibold ${isActive ? "text-[color:var(--alpha-accent-contrast)]" : "alpha-text"}`}>
+                            <p className={`mt-1 font-semibold ${isActive ? "text-[var(--on-accent)]" : "text-[var(--text)]"}`}>
                               {reward ? formatCurrency(reward.amountUsd) : "--"}
                             </p>
                           </div>
-                          <div className="rounded-xl border border-alpha-border/50 bg-[color:var(--alpha-surface)]/60 p-2">
-                            <p className={`${isActive ? "text-[color:var(--alpha-accent-contrast)]/70" : "alpha-text-muted"}`}>
+                          <div className="rounded-xl border border-[var(--border)]/50 bg-[var(--surface)]/60 p-2">
+                            <p className={`${isActive ? "text-[var(--on-accent)]/70" : "text-[var(--muted)]"}`}>
                               {t("rewardVault.card.profit")}
                             </p>
-                            <p className={`mt-1 font-semibold ${itemProfit >= 0 ? "text-[color:var(--alpha-highlight)]" : "text-[var(--alpha-danger)]"}`}>
+                            <p className={`mt-1 font-semibold ${itemProfit >= 0 ? "text-[var(--accent)]" : "text-[var(--danger)]"}`}>
                               {reward ? formatCurrency(itemProfit) : "--"}
                             </p>
                           </div>
@@ -468,15 +468,15 @@ export function CalculatorPage() {
             </section>
 
             <div className="space-y-6">
-              <section className="rounded-[1.4rem] border border-alpha-border bg-[color:var(--alpha-surface)] p-4">
+              <section className="rounded-[1.4rem] border border-[var(--border)] bg-[var(--surface)] p-4">
                 <div className="mb-5 flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                   <div>
-                    <h2 className="text-lg font-semibold alpha-text">{t("calculator.panel.editor")}</h2>
-                    <p className="mt-1 text-[12px] alpha-text-muted">{t("calculator.panel.editorHint")}</p>
+                    <h2 className="text-lg font-semibold text-[var(--text)]">{t("calculator.panel.editor")}</h2>
+                    <p className="mt-1 text-[12px] text-[var(--muted)]">{t("calculator.panel.editorHint")}</p>
                   </div>
 
                   {selectedAirdrop ? (
-                    <Button type="button" variant="ghost" className="macos-btn macos-btn--ghost" onClick={() => setIsEditProjectOpen(true)}>
+                    <Button type="button" variant="ghost" className="btn-ghost" onClick={() => setIsEditProjectOpen(true)}>
                       <Edit3 className="mr-2 h-4 w-4" />
                       {t("calculator.action.editProject")}
                     </Button>
@@ -484,45 +484,45 @@ export function CalculatorPage() {
                 </div>
 
                 {!selectedAirdrop ? (
-                  <div className="rounded-2xl border border-dashed border-alpha-border px-4 py-10 text-center text-sm alpha-text-muted">
+                  <div className="rounded-2xl border border-dashed border-[var(--border)] px-4 py-10 text-center text-sm text-[var(--muted)]">
                     {t("calculator.summary.noProject")}
                   </div>
                 ) : (
                   <div className="space-y-6">
-                    <div className="rounded-2xl border border-alpha-border bg-[color:var(--alpha-hover-soft)] p-4">
+                    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
                       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                        <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl border border-alpha-border bg-[color:var(--alpha-surface)]">
+                        <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
                           {selectedAirdrop.projectLogo ? (
                             <img src={selectedAirdrop.projectLogo} alt={selectedAirdrop.projectName} className="h-full w-full object-cover" />
                           ) : (
-                            <span className="text-lg font-semibold alpha-text">{selectedAirdrop.projectName.slice(0, 1).toUpperCase()}</span>
+                            <span className="text-lg font-semibold text-[var(--text)]">{selectedAirdrop.projectName.slice(0, 1).toUpperCase()}</span>
                           )}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-lg font-semibold alpha-text">{selectedAirdrop.projectName}</p>
-                          <p className="mt-1 text-sm alpha-text-muted">
+                          <p className="truncate text-lg font-semibold text-[var(--text)]">{selectedAirdrop.projectName}</p>
+                          <p className="mt-1 text-sm text-[var(--muted)]">
                             {t("calculator.state.projectMeta", {
                               type: `${selectedAirdrop.projectCategory ?? "Other"} • ${selectedAirdrop.farmingStrategy ?? "Unknown"}`,
                               status: translateOption("airdropStatus", selectedAirdrop.status),
                             })}
                           </p>
-                          <p className="mt-1 text-xs alpha-text-muted">
+                          <p className="mt-1 text-xs text-[var(--muted)]">
                             {formatDate(selectedReward?.claimedAt ?? selectedReward?.tgeDate ?? selectedAirdrop.deadline ?? selectedAirdrop.updatedAt)}
                           </p>
                         </div>
                       </div>
                     </div>
 
-                    <p className="text-sm alpha-text-muted">{t("calculator.moneyHint", { currency: displayCurrencyLabel })}</p>
+                    <p className="text-sm text-[var(--muted)]">{t("calculator.moneyHint", { currency: displayCurrencyLabel })}</p>
 
                     <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
                       <div className="space-y-2">
-                        <Label htmlFor="calculator-claim-status" className="alpha-text">{t("calculator.field.claimStatus")}</Label>
+                        <Label htmlFor="calculator-claim-status" className="text-[var(--text)]">{t("calculator.field.claimStatus")}</Label>
                         <Select value={claimStatus} onValueChange={(value) => setClaimStatus(value as RewardClaimStatus)}>
-                          <SelectTrigger id="calculator-claim-status" className="macos-input">
+                          <SelectTrigger id="calculator-claim-status" className="input">
                             <SelectValue />
                           </SelectTrigger>
-                          <SelectContent className="macos-popover">
+                          <SelectContent className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
                             {CLAIM_STATUSES.map((status) => (
                               <SelectItem key={status} value={status}>
                                 {translateOption("rewardClaimStatus", status)}
@@ -533,9 +533,9 @@ export function CalculatorPage() {
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="calculator-amount" className="alpha-text">{t("calculator.field.realizedValue")}</Label>
+                        <Label htmlFor="calculator-amount" className="text-[var(--text)]">{t("calculator.field.realizedValue")}</Label>
                         <div className="relative">
-                          <Coins className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 alpha-text-muted" />
+                          <Coins className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
                           <Input
                             id="calculator-amount"
                             type="number"
@@ -549,9 +549,9 @@ export function CalculatorPage() {
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="calculator-capital" className="alpha-text">{t("calculator.field.capitalUsd")}</Label>
+                        <Label htmlFor="calculator-capital" className="text-[var(--text)]">{t("calculator.field.capitalUsd")}</Label>
                         <div className="relative">
-                          <WalletCards className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 alpha-text-muted" />
+                          <WalletCards className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
                           <Input
                             id="calculator-capital"
                             type="number"
@@ -567,9 +567,9 @@ export function CalculatorPage() {
 
                     <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr,1fr,1.1fr]">
                       <div className="space-y-2">
-                        <Label htmlFor="calculator-fee" className="alpha-text">{t("calculator.field.feeUsd")}</Label>
+                        <Label htmlFor="calculator-fee" className="text-[var(--text)]">{t("calculator.field.feeUsd")}</Label>
                         <div className="relative">
-                          <ReceiptText className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 alpha-text-muted" />
+                          <ReceiptText className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
                           <Input
                             id="calculator-fee"
                             type="number"
@@ -582,29 +582,29 @@ export function CalculatorPage() {
                         </div>
                       </div>
 
-                      <div className="rounded-2xl border border-alpha-border bg-[color:var(--alpha-hover-soft)] p-4">
-                        <p className="text-[10px] uppercase tracking-[0.22em] alpha-text-muted">{t("rewardModal.totalCost")}</p>
-                        <p className="mt-2 text-xl font-semibold alpha-text">{formatCurrency(totalCost)}</p>
-                        <p className="mt-1 text-xs alpha-text-muted">{t("rewardModal.totalCostHint")}</p>
+                      <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+                        <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--muted)]">{t("rewardModal.totalCost")}</p>
+                        <p className="mt-2 text-xl font-semibold text-[var(--text)]">{formatCurrency(totalCost)}</p>
+                        <p className="mt-1 text-xs text-[var(--muted)]">{t("rewardModal.totalCostHint")}</p>
                       </div>
 
-                      <div className="rounded-2xl border border-alpha-border bg-[color:var(--alpha-hover-soft)] p-4">
+                      <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
                         <div className="flex items-center justify-between">
-                          <p className="text-[10px] uppercase tracking-[0.22em] alpha-text-muted">{t("rewardModal.netProfit")}</p>
-                          <TrendingUp className={`h-4 w-4 ${netProfit >= 0 ? "text-[color:var(--alpha-highlight)]" : "text-[var(--alpha-danger)]"}`} />
+                          <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--muted)]">{t("rewardModal.netProfit")}</p>
+                          <TrendingUp className={`h-4 w-4 ${netProfit >= 0 ? "text-[var(--accent)]" : "text-[var(--danger)]"}`} />
                         </div>
-                        <p className={`mt-2 text-xl font-semibold ${netProfit >= 0 ? "text-[color:var(--alpha-highlight)]" : "text-[var(--alpha-danger)]"}`}>
+                        <p className={`mt-2 text-xl font-semibold ${netProfit >= 0 ? "text-[var(--accent)]" : "text-[var(--danger)]"}`}>
                           {formatCurrency(netProfit)}
                         </p>
-                        <p className="mt-1 text-xs alpha-text-muted">{t("rewardModal.roi", { value: formatPercent(roi) })}</p>
+                        <p className="mt-1 text-xs text-[var(--muted)]">{t("rewardModal.roi", { value: formatPercent(roi) })}</p>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div className="space-y-2">
-                        <Label htmlFor="calculator-tge" className="alpha-text">{t("calculator.field.tgeDate")}</Label>
+                        <Label htmlFor="calculator-tge" className="text-[var(--text)]">{t("calculator.field.tgeDate")}</Label>
                         <div className="relative">
-                          <CalendarDays className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 alpha-text-muted" />
+                          <CalendarDays className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
                           <Input
                             id="calculator-tge"
                             type="date"
@@ -616,9 +616,9 @@ export function CalculatorPage() {
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="calculator-claimed" className="alpha-text">{t("calculator.field.claimedAt")}</Label>
+                        <Label htmlFor="calculator-claimed" className="text-[var(--text)]">{t("calculator.field.claimedAt")}</Label>
                         <div className="relative">
-                          <CalendarDays className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 alpha-text-muted" />
+                          <CalendarDays className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
                           <Input
                             id="calculator-claimed"
                             type="date"
@@ -633,18 +633,18 @@ export function CalculatorPage() {
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div className="space-y-2">
-                        <Label htmlFor="calculator-token-symbol" className="alpha-text">{t("calculator.field.tokenSymbol")}</Label>
+                        <Label htmlFor="calculator-token-symbol" className="text-[var(--text)]">{t("calculator.field.tokenSymbol")}</Label>
                         <Input
                           id="calculator-token-symbol"
                           value={tokenSymbol}
                           onChange={(event) => setTokenSymbol(event.target.value.toUpperCase())}
-                          className="macos-input"
+                          className="input"
                           maxLength={16}
                         />
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="calculator-token-amount" className="alpha-text">{t("calculator.field.tokenAmount")}</Label>
+                        <Label htmlFor="calculator-token-amount" className="text-[var(--text)]">{t("calculator.field.tokenAmount")}</Label>
                         <Input
                           id="calculator-token-amount"
                           type="number"
@@ -652,25 +652,25 @@ export function CalculatorPage() {
                           step="0.0001"
                           value={tokenAmount}
                           onChange={(event) => setTokenAmount(event.target.value)}
-                          className="macos-input"
+                          className="input"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="calculator-notes" className="alpha-text">{t("calculator.field.notes")}</Label>
+                      <Label htmlFor="calculator-notes" className="text-[var(--text)]">{t("calculator.field.notes")}</Label>
                       <Textarea
                         id="calculator-notes"
                         value={notes}
                         onChange={(event) => setNotes(event.target.value)}
                         placeholder={t("calculator.field.notesPlaceholder")}
-                        className="macos-input min-h-[120px]"
+                        className="input min-h-[120px]"
                       />
                     </div>
 
-                    <div className="flex flex-col gap-3 border-t border-alpha-border pt-4 sm:flex-row sm:items-center sm:justify-between">
-                      <p className="text-sm alpha-text-muted">{t("calculator.state.synced")}</p>
-                      <Button type="button" className="macos-btn macos-btn--primary" onClick={handleSaveFinance} disabled={isSaving}>
+                    <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-4 sm:flex-row sm:items-center sm:justify-between">
+                      <p className="text-sm text-[var(--muted)]">{t("calculator.state.synced")}</p>
+                      <Button type="button" className="btn-primary" onClick={handleSaveFinance} disabled={isSaving}>
                         {isSaving ? <Save className="mr-2 h-4 w-4 animate-pulse" /> : <Save className="mr-2 h-4 w-4" />}
                         {isSaving ? t("calculator.action.saving") : t("calculator.action.saveFinance")}
                       </Button>
@@ -679,15 +679,15 @@ export function CalculatorPage() {
                 )}
               </section>
 
-              <section className="rounded-[1.4rem] border border-alpha-border bg-[color:var(--alpha-surface)] p-4">
+              <section className="rounded-[1.4rem] border border-[var(--border)] bg-[var(--surface)] p-4">
                 <div className="mb-5">
-                  <h2 className="text-lg font-semibold alpha-text">{t("calculator.panel.quickCalc")}</h2>
-                  <p className="mt-1 text-[12px] alpha-text-muted">{t("calculator.panel.quickCalcHint")}</p>
+                  <h2 className="text-lg font-semibold text-[var(--text)]">{t("calculator.panel.quickCalc")}</h2>
+                  <p className="mt-1 text-[12px] text-[var(--muted)]">{t("calculator.panel.quickCalcHint")}</p>
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-4">
                   <div className="space-y-2">
-                    <Label htmlFor="quick-token-price" className="alpha-text">{t("calculator.quick.tokenPrice")}</Label>
+                    <Label htmlFor="quick-token-price" className="text-[var(--text)]">{t("calculator.quick.tokenPrice")}</Label>
                     <Input
                       id="quick-token-price"
                       type="number"
@@ -695,12 +695,12 @@ export function CalculatorPage() {
                       step="0.0001"
                       value={tokenPrice}
                       onChange={(event) => setTokenPrice(event.target.value)}
-                      className="macos-input"
+                      className="input"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="quick-exit-percent" className="alpha-text">{t("calculator.quick.exitPercent")}</Label>
+                    <Label htmlFor="quick-exit-percent" className="text-[var(--text)]">{t("calculator.quick.exitPercent")}</Label>
                     <Input
                       id="quick-exit-percent"
                       type="number"
@@ -708,12 +708,12 @@ export function CalculatorPage() {
                       step="0.01"
                       value={exitPercent}
                       onChange={(event) => setExitPercent(event.target.value)}
-                      className="macos-input"
+                      className="input"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="quick-extra-fees" className="alpha-text">{t("calculator.quick.extraFees")}</Label>
+                    <Label htmlFor="quick-extra-fees" className="text-[var(--text)]">{t("calculator.quick.extraFees")}</Label>
                     <Input
                       id="quick-extra-fees"
                       type="number"
@@ -721,57 +721,57 @@ export function CalculatorPage() {
                       step="0.01"
                       value={extraFees}
                       onChange={(event) => setExtraFees(event.target.value)}
-                      className="macos-input"
+                      className="input"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="quick-target-profit" className="alpha-text">{t("calculator.quick.targetProfit")}</Label>
+                    <Label htmlFor="quick-target-profit" className="text-[var(--text)]">{t("calculator.quick.targetProfit")}</Label>
                     <Input
                       id="quick-target-profit"
                       type="number"
                       step="0.01"
                       value={targetProfit}
                       onChange={(event) => setTargetProfit(event.target.value)}
-                      className="macos-input"
+                      className="input"
                     />
                   </div>
                 </div>
 
                 {tokenAmountValue <= 0 ? (
-                  <div className="mt-4 rounded-2xl border border-dashed border-alpha-border px-4 py-5 text-sm alpha-text-muted">
+                  <div className="mt-4 rounded-2xl border border-dashed border-[var(--border)] px-4 py-5 text-sm text-[var(--muted)]">
                     {t("calculator.quick.noToken")}
                   </div>
                 ) : (
                   <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-5">
-                    <div className="rounded-2xl border border-alpha-border bg-[color:var(--alpha-hover-soft)] p-4">
-                      <p className="text-[10px] uppercase tracking-[0.18em] alpha-text-muted">{t("calculator.quick.estimatedGross")}</p>
-                      <p className="mt-2 text-lg font-semibold alpha-text">{formatCurrency(estimatedGrossValue)}</p>
+                    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+                      <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">{t("calculator.quick.estimatedGross")}</p>
+                      <p className="mt-2 text-lg font-semibold text-[var(--text)]">{formatCurrency(estimatedGrossValue)}</p>
                     </div>
 
-                    <div className="rounded-2xl border border-alpha-border bg-[color:var(--alpha-hover-soft)] p-4">
-                      <p className="text-[10px] uppercase tracking-[0.18em] alpha-text-muted">{t("calculator.quick.estimatedNet")}</p>
-                      <p className={`mt-2 text-lg font-semibold ${estimatedNetValue >= 0 ? "text-[color:var(--alpha-highlight)]" : "text-[var(--alpha-danger)]"}`}>
+                    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+                      <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">{t("calculator.quick.estimatedNet")}</p>
+                      <p className={`mt-2 text-lg font-semibold ${estimatedNetValue >= 0 ? "text-[var(--accent)]" : "text-[var(--danger)]"}`}>
                         {formatCurrency(estimatedNetValue)}
                       </p>
                     </div>
 
-                    <div className="rounded-2xl border border-alpha-border bg-[color:var(--alpha-hover-soft)] p-4">
-                      <p className="text-[10px] uppercase tracking-[0.18em] alpha-text-muted">{t("calculator.quick.estimatedRoi")}</p>
-                      <p className="mt-2 text-lg font-semibold alpha-text">{formatPercent(estimatedRoiValue)}</p>
+                    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+                      <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">{t("calculator.quick.estimatedRoi")}</p>
+                      <p className="mt-2 text-lg font-semibold text-[var(--text)]">{formatPercent(estimatedRoiValue)}</p>
                     </div>
 
-                    <div className="rounded-2xl border border-alpha-border bg-[color:var(--alpha-hover-soft)] p-4">
-                      <p className="text-[10px] uppercase tracking-[0.18em] alpha-text-muted">{t("calculator.quick.breakEven")}</p>
-                      <p className="mt-2 text-lg font-semibold alpha-text">
+                    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+                      <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">{t("calculator.quick.breakEven")}</p>
+                      <p className="mt-2 text-lg font-semibold text-[var(--text)]">
                         {breakEvenPrice == null ? "--" : formatCurrency(breakEvenPrice, { maximumFractionDigits: 4 })}
                       </p>
                     </div>
 
-                    <div className="rounded-2xl border border-alpha-border bg-[color:var(--alpha-hover-soft)] p-4">
-                      <p className="text-[10px] uppercase tracking-[0.18em] alpha-text-muted">{t("calculator.quick.targetValue")}</p>
-                      <p className="mt-2 text-lg font-semibold alpha-text">{formatCurrency(targetValue)}</p>
-                      <p className="mt-1 text-xs alpha-text-muted">
+                    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+                      <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">{t("calculator.quick.targetValue")}</p>
+                      <p className="mt-2 text-lg font-semibold text-[var(--text)]">{formatCurrency(targetValue)}</p>
+                      <p className="mt-1 text-xs text-[var(--muted)]">
                         {tokenSymbol ? `${formatNumber(tokenAmountValue, { maximumFractionDigits: 4 })} ${tokenSymbol}` : `${formatNumber(tokenAmountValue, { maximumFractionDigits: 4 })} token`}
                       </p>
                     </div>

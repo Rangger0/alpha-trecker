@@ -1,605 +1,106 @@
-@import '@fontsource/rajdhani/400.css';
-@import '@fontsource/rajdhani/700.css';
+@import './styles/theme.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* ===============================
-   THEME VARIABLES - FALLBACK TOKENS
-================================ */
-
-@layer base {
-
-:root {
-
-/* Alpha Tracker - neutral theme fallback */
-
-/* RGB triples for Tailwind use (r g b) */
---background: 17 19 24;
---card: 25 28 34;
---headline: 242 240 234;
---paragraph: 184 187 194;
---icon-stroke: 230 225 214;
---main: 216 211 199;
---highlight: 214 168 92;
---secondary: 20 23 28;
---tertiary: 130 138 149;
-
-/* Hex fallbacks for places using hex vars */
---background-hex: #111318;
---card-hex: #191C22;
---headline-hex: #F2F0EA;
---paragraph-hex: #B8BBC2;
---icon-stroke-hex: #E6E1D6;
---main-hex: #D8D3C7;
---highlight-hex: #D6A85C;
---secondary-hex: #14171C;
---tertiary-hex: rgba(231, 229, 220, 0.14);
-
---radius: 0.5rem;
-
-/* Compatibility: existing alpha-prefixed variables point to tokens */
---alpha-bg: var(--background-hex);
---alpha-panel: var(--card-hex);
---alpha-text: var(--headline-hex);
---alpha-text-muted: var(--paragraph-hex);
---alpha-accent: var(--main-hex);
---alpha-accent-hover: #FFFFFF;
---alpha-border: rgba(255, 255, 255, 0.16);
---alpha-surface: var(--card-hex);
-
---bg: var(--background-hex);
---sidebar: var(--secondary-hex);
---card-token: var(--card-hex);
---border-token: var(--tertiary-hex);
---text: var(--headline-hex);
---text-secondary: var(--paragraph-hex);
---accent: var(--main-hex);
-
-}
-
-/* Dark fallback - same as root for consistency */
-
-.dark {
-
-/* Alpha Tracker - monochrome chrome fallback */
-
---background: 17 19 24;
---card: 25 28 34;
---headline: 242 240 234;
---paragraph: 184 187 194;
---icon-stroke: 230 225 214;
---main: 216 211 199;
---highlight: 214 168 92;
---secondary: 20 23 28;
---tertiary: 130 138 149;
-
-/* Hex fallbacks */
---background-hex: #111318;
---card-hex: #191C22;
---headline-hex: #F2F0EA;
---paragraph-hex: #B8BBC2;
---icon-stroke-hex: #E6E1D6;
---main-hex: #D8D3C7;
---highlight-hex: #D6A85C;
---secondary-hex: #14171C;
---tertiary-hex: rgba(231, 229, 220, 0.14);
-
-/* Compatibility map */
---alpha-bg: var(--background-hex);
---alpha-panel: var(--card-hex);
---alpha-text: var(--headline-hex);
---alpha-text-muted: var(--paragraph-hex);
---alpha-accent: var(--main-hex);
---alpha-accent-hover: #FFFFFF;
---alpha-border: rgba(255, 255, 255, 0.16);
---alpha-surface: var(--card-hex);
-
---bg: var(--background-hex);
---sidebar: var(--secondary-hex);
---card-token: var(--card-hex);
---border-token: var(--tertiary-hex);
---text: var(--headline-hex);
---text-secondary: var(--paragraph-hex);
---accent: var(--main-hex);
-
-}
-
-}
-
-/* ===============================
-   UI POLISH: global card, button, table styles
-   Applied for consistent premium look (visual only)
-================================ */
-
-@layer components {
-
-  .macos-card, .macos-panel, .terminal-card, .alpha-card, .macos-popover {
-    background: var(--alpha-panel) !important;
-    border: 1px solid rgba(255,255,255,0.05) !important;
-    border-radius: 10px !important;
-    box-shadow: var(--alpha-shadow) !important;
-    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease !important;
-  }
-
-  .macos-card:hover, .macos-panel:hover, .terminal-card:hover, .alpha-card:hover {
-    border-color: var(--alpha-border-hover) !important;
-    transform: translateY(-1px) !important;
-  }
-
-  .macos-btn {
-    border-radius: 10px !important;
-  }
-
-  /* Tables */
-  table.macos-table th {
-    position: sticky;
-    top: 0;
-    background: var(--alpha-panel);
-    z-index: 10;
-    border-bottom: 1px solid var(--alpha-border);
-  }
-
-  table.macos-table td, table.macos-table th {
-    padding: 6px 8px !important;
-    vertical-align: middle;
-  }
-
-  table.macos-table tr:hover td {
-    background: color-mix(in srgb, var(--alpha-hover-soft) 60%, transparent);
-    border-color: var(--alpha-border-hover);
-  }
-
-  /* Logo marquee: subtle fade edges for premium feel */
-  .alpha-logo-marquee::before, .alpha-logo-marquee::after {
-    background: linear-gradient(90deg, var(--alpha-bg) 0%, transparent 100%);
-  }
-
-}
-
-
-/* ===============================
    GLOBAL BASE
-================================ */
+   Flat app shell — no floating window, no padding frame. #root fills the
+   viewport; theme tokens come from styles/theme.css only.
+   =============================== */
 
 @layer base {
+  * {
+    @apply border-border;
+  }
 
-* {
-  @apply border-border;
-}
-
-html {
-  scroll-behavior: smooth;
-  font-size: 15px;
-  scrollbar-gutter: stable;
-  height: 100%;
-}
-
-body {
-
-  @apply antialiased;
-
-  font-family:
-  var(--alpha-font-stack, "Rajdhani", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
-  font-weight: 400;
-  letter-spacing: 0;
-
-  overflow: hidden;
-
-  width: 100%;
-  min-height: 0;
-  height: 100%;
-
-  line-height: 1.5;
-  text-rendering: geometricPrecision;
-  overscroll-behavior-y: contain;
-
-  background: var(--color-bg, var(--alpha-bg));
-  color: var(--color-text, var(--alpha-text));
-  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
-
-}
-
-html, body, #root {
-  margin: 0;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  overflow: hidden;
-}
-
-* {
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--alpha-border) 72%, transparent) transparent;
-}
-
-*::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-*::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--alpha-border) 72%, transparent);
-  border: 2px solid transparent;
-  border-radius: 999px;
-  background-clip: padding-box;
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--alpha-border-strong) 76%, transparent);
-  border: 2px solid transparent;
-  background-clip: padding-box;
-}
-
-body::before {
-  display: none;
-}
-
-body::after {
-  display: none;
-}
-
-h1, h2, h3, h4, h5, h6, button, label, th, .font-display {
-  font-family:
-  var(--alpha-display-stack, "Rajdhani", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
-b, strong {
-  font-weight: 700;
-}
-
-#root {
-  width: 100%;
-  height: 100dvh;
-  min-height: 0;
-}
-
-/* Keep every routed surface inside one responsive floating application window. */
-#root {
-  box-sizing: border-box;
-  padding: 16px;
-  overflow-x: hidden;
-  background: var(--alpha-bg);
-}
-
-#root > * {
-  width: 100%;
-  height: calc(100dvh - 32px);
-  min-height: 0;
-  overflow: hidden;
-  border-radius: 30px;
-  contain: layout paint;
-}
-
-#root > [data-app-scroll-container] {
-  height: 100%;
-  min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-@media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
+    font-size: 15px;
+    scrollbar-gutter: stable;
+    height: 100%;
   }
 
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
+  body {
+    @apply antialiased;
 
-@media (max-width: 1023px) {
+    font-family:
+      Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0;
+
+    overflow: hidden;
+
+    width: 100%;
+    min-height: 0;
+    height: 100%;
+
+    line-height: 1.5;
+    text-rendering: geometricPrecision;
+    overscroll-behavior-y: contain;
+
+    background: var(--bg);
+    color: var(--text);
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+
+  html,
+  body,
   #root {
-    padding: 12px;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
   }
 
-  #root > * {
-    height: calc(100dvh - 24px);
+  #root {
+    width: 100%;
+    height: 100dvh;
     min-height: 0;
   }
-}
 
-@media (max-width: 640px) {
-  #root {
-    padding: 10px;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  button,
+  label,
+  th,
+  .font-display {
+    font-family:
+      Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-weight: 600;
+    letter-spacing: 0;
   }
 
-  #root > * {
-    height: calc(100dvh - 20px);
-    min-height: 0;
-    border-radius: 28px;
+  b,
+  strong {
+    font-weight: 700;
   }
-}
 
-.alpha-sidebar-panel {
-  border-radius: 22px !important;
-  background: color-mix(in srgb, var(--alpha-panel) 94%, transparent) !important;
-  box-shadow: 18px 24px 54px color-mix(in srgb, #000 32%, transparent), 0 0 0 1px color-mix(in srgb, var(--alpha-border) 75%, transparent) !important;
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  transition-property: transform, opacity, box-shadow !important;
-  transition-duration: 380ms !important;
-  transition-timing-function: cubic-bezier(.22, 1, .36, 1) !important;
-}
-
-.alpha-sidebar-panel nav {
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--alpha-highlight) 55%, transparent) transparent;
-}
-
-.alpha-dashboard-main .macos-page-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  isolation: isolate;
-  background: var(--alpha-surface-strong) !important;
-  color: var(--alpha-text) !important;
-  box-shadow: 0 10px 24px color-mix(in srgb, var(--alpha-bg) 42%, transparent) !important;
-}
-
-.alpha-dashboard-main .macos-page-header::after {
-  z-index: -1;
-}
-
-.alpha-dashboard-main .macos-page-header h1,
-.alpha-dashboard-main .macos-page-header h2,
-.alpha-dashboard-main .macos-page-header h3,
-.alpha-dashboard-main .macos-page-header p,
-.alpha-dashboard-main .macos-page-header span,
-.alpha-dashboard-main .macos-page-header label,
-.alpha-dashboard-main .macos-page-header svg {
-  color: inherit;
-}
-
-.alpha-theme.macos-app-shell .alpha-app-content-shell,
-.alpha-theme.macos-app-shell .alpha-app-content-shell > div,
-.alpha-theme.macos-app-shell .macos-page-shell {
-  color: var(--alpha-text);
-}
-
-.alpha-theme.macos-app-shell .macos-card,
-.alpha-theme.macos-app-shell .macos-panel,
-.alpha-theme.macos-app-shell .terminal-card,
-.alpha-theme.macos-app-shell .alpha-card,
-.alpha-theme.macos-app-shell [data-slot="card"] {
-  color: var(--alpha-text);
-}
-
-.alpha-theme.macos-app-shell .alpha-text,
-.alpha-theme.macos-app-shell .text-foreground {
-  color: var(--alpha-text) !important;
-}
-
-.alpha-theme.macos-app-shell .alpha-text-muted,
-.alpha-theme.macos-app-shell .text-muted-foreground {
-  color: var(--alpha-text-muted) !important;
-}
-
-body .text-\[10px\] {
-  font-size: 0.72rem;
-  line-height: 1.12rem;
-}
-
-body .text-\[11px\] {
-  font-size: 0.78rem;
-  line-height: 1.18rem;
-}
-
-body .text-\[12px\] {
-  font-size: 0.835rem;
-  line-height: 1.24rem;
-}
-
-body .text-\[13px\] {
-  font-size: 0.9rem;
-  line-height: 1.32rem;
-}
-
-body input,
-body textarea,
-body select {
-  font-size: 0.9rem;
-  line-height: 1.4;
-}
-
-}
-
-
-/* ===============================
-   TERMINAL COMPONENTS
-================================ */
-
-@layer components {
-
-.terminal-card {
-
-  @apply border rounded-lg;
-
-  background: var(--alpha-panel);
-  border-color: var(--alpha-border);
-  box-shadow: var(--alpha-shadow);
-  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
-
-}
-
-.terminal-card:hover {
-
-  border-color: var(--alpha-border);
-  box-shadow: var(--alpha-shadow);
-  transform: translateY(-2px);
-
-}
-
-
-/* SCROLLBAR */
-
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-
-  @apply rounded;
-
-  background: color-mix(in srgb, var(--alpha-text-muted) 24%, transparent);
-
-}
-
-::-webkit-scrollbar-thumb:hover {
-
-  background: color-mix(in srgb, var(--alpha-text-muted) 36%, transparent);
-
-}
-
-html:not(.dark) ::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--alpha-accent) 22%, transparent);
-}
-
-}
-
-
-/* ===============================
-   UTILITIES
-================================ */
-
-@layer utilities {
-
-.text-glow {
-  text-shadow: none;
-}
-
-.text-glow-gold {
-  text-shadow: none;
-}
-
-.border-glow {
-  box-shadow: none;
-}
-
-.hud-panel {
-  position: relative;
-  overflow: hidden;
-  background: var(--alpha-surface);
-  border: 1px solid var(--alpha-border);
-  border-radius: 14px;
-  box-shadow: var(--alpha-shadow);
-  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.hud-panel::before {
-  display: none;
-}
-
-.hud-panel::after {
-  display: none;
-}
-
-.hud-panel {
-  animation: none;
-}
-
-.hud-panel:hover {
-  transform: translateY(-2px);
-  border-color: var(--alpha-border-strong);
-  background: var(--alpha-surface-soft);
-  box-shadow: var(--alpha-shadow);
-}
-
-.hud-panel:hover::after {
-  opacity: 0;
-  transform: none;
-}
-
-@keyframes hud-panel-pulse {
-  0%, 100% {
-    box-shadow: none;
+  body input,
+  body textarea,
+  body select {
+    font-size: 0.9rem;
+    line-height: 1.4;
   }
-  50% {
-    box-shadow: none;
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
-}
-
-.hud-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  border: 1px solid var(--alpha-border);
-  background: var(--alpha-hover-soft);
-  color: var(--alpha-text-muted);
-  padding: 0.25rem 0.65rem;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  line-height: 1;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 500;
-}
-
-.hud-badge-dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 999px;
-  background: currentColor;
-}
-
-.hud-metric-badge {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.75rem 1rem;
-  border-radius: 10px;
-  border: 1px solid var(--alpha-border);
-  background: var(--alpha-surface);
-  color: var(--alpha-text);
-  min-width: 8rem;
-  text-align: center;
-  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
-  box-shadow: var(--alpha-shadow);
-}
-
-.hud-metric-badge strong {
-  display: block;
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-
-.hud-metric-badge.low {
-  color: var(--alpha-text-muted);
-  border-color: var(--alpha-border);
-}
-
-.hud-metric-badge.medium {
-  color: var(--alpha-text-muted);
-  border-color: var(--alpha-border);
-}
-
-.hud-metric-badge.high {
-  color: var(--alpha-text);
-  border-color: var(--alpha-border-strong);
-}
-
-.w-full-screen {
-  width: 100vw;
-  max-width: 100%;
-}
-
 }

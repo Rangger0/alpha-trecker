@@ -43,20 +43,20 @@ const STATUS_COPY: Record<
   pending: {
     label: "Pending",
     chipClassName:
-      "border-[color:color-mix(in_srgb,var(--alpha-warning)_24%,transparent)] bg-[color:color-mix(in_srgb,var(--alpha-warning)_12%,transparent)] text-[color:var(--alpha-highlight)]",
+      "border-[color:color-mix(in_srgb,var(--warning)_24%,transparent)] bg-[color:color-mix(in_srgb,var(--warning)_12%,transparent)] text-[var(--accent)]",
     dotClassName: "bg-gold",
   },
   notified: {
     label: "Notified",
     chipClassName:
-      "border-[color:color-mix(in_srgb,var(--alpha-signal)_28%,transparent)] bg-[color:color-mix(in_srgb,var(--alpha-signal)_12%,transparent)] text-[color:var(--alpha-signal)]",
-    dotClassName: "bg-[color:var(--alpha-signal)]",
+      "border-[color:color-mix(in_srgb,var(--accent)_28%,transparent)] bg-[color:color-mix(in_srgb,var(--accent)_12%,transparent)] text-[var(--accent)]",
+    dotClassName: "bg-[var(--accent)]",
   },
   notification_failed: {
     label: "Failed",
     chipClassName:
-      "border-[color:color-mix(in_srgb,var(--alpha-danger)_24%,transparent)] bg-[color:color-mix(in_srgb,var(--alpha-danger)_12%,transparent)] text-[color:var(--alpha-danger)]",
-    dotClassName: "bg-[color:var(--alpha-danger)]",
+      "border-[color:color-mix(in_srgb,var(--danger)_24%,transparent)] bg-[color:color-mix(in_srgb,var(--danger)_12%,transparent)] text-[var(--danger)]",
+    dotClassName: "bg-[var(--danger)]",
   },
 };
 
@@ -235,17 +235,17 @@ export function FeedbackInboxPage() {
 
   return (
     <DashboardLayout>
-      <div className="macos-root macos-page-shell">
-        <div className="macos-page-header">
+      <div className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8">
+        <div className="mb-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div className="space-y-3">
-              <div className="macos-page-kicker">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
                 <LockKeyhole className="h-3.5 w-3.5" />
                 Private Operator Console
               </div>
               <div>
-                <h1 className="macos-page-title">Feedback Inbox</h1>
-                <p className="macos-page-subtitle">
+                <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--text)]">Feedback Inbox</h1>
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
                   Inbox premium untuk review bug, ide fitur, dan sinyal aneh dari user. Jalur baca
                   dibatasi khusus owner lewat edge function.
                 </p>
@@ -253,14 +253,14 @@ export function FeedbackInboxPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)] px-3 py-2 text-[11px] font-mono uppercase tracking-[0.22em] alpha-text-muted">
-                <ShieldCheck className="h-3.5 w-3.5 text-[color:var(--alpha-signal)]" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-[11px] font-mono uppercase tracking-[0.22em] text-[var(--muted)]">
+                <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent)]" />
                 {ownerEmail || session?.user?.email || "Owner check"}
               </div>
               <Button
                 type="button"
                 variant="outline"
-                className="h-10 rounded-[1rem] border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)] alpha-text"
+                className="h-10 rounded-[1rem] border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)]"
                 onClick={() => {
                   void loadInbox();
                 }}
@@ -274,27 +274,27 @@ export function FeedbackInboxPage() {
         </div>
 
         {accessDenied ? (
-          <div className="macos-premium-card p-6 sm:p-8">
+          <div className="card p-6 sm:p-8">
             <div className="flex items-start gap-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-[1.4rem] border border-[color:color-mix(in_srgb,var(--alpha-danger)_22%,transparent)] bg-[color:color-mix(in_srgb,var(--alpha-danger)_10%,transparent)]">
-                <LockKeyhole className="h-6 w-6 text-[color:var(--alpha-danger)]" />
+              <div className="flex h-14 w-14 items-center justify-center rounded-[1.4rem] border border-[color:color-mix(in_srgb,var(--danger)_22%,transparent)] bg-[color:color-mix(in_srgb,var(--danger)_10%,transparent)]">
+                <LockKeyhole className="h-6 w-6 text-[var(--danger)]" />
               </div>
               <div className="space-y-3">
-                <p className="text-[11px] font-mono uppercase tracking-[0.24em] alpha-text-muted">
+                <p className="text-[11px] font-mono uppercase tracking-[0.24em] text-[var(--muted)]">
                   Owner Only
                 </p>
-                <h2 className="text-2xl font-semibold alpha-text">Akses inbox ditolak</h2>
-                <p className="max-w-2xl text-sm leading-7 alpha-text-muted">
+                <h2 className="text-2xl font-semibold text-[var(--text)]">Akses inbox ditolak</h2>
+                <p className="max-w-2xl text-sm leading-7 text-[var(--muted)]">
                   Data feedback cuma dibuka untuk owner yang sudah di-allow di backend function.
-                  Login kamu saat ini: <span className="font-semibold alpha-text">{session?.user?.email || "-"}</span>.
+                  Login kamu saat ini: <span className="font-semibold text-[var(--text)]">{session?.user?.email || "-"}</span>.
                 </p>
-                <p className="text-xs leading-6 alpha-text-muted">
+                <p className="text-xs leading-6 text-[var(--muted)]">
                   Kalau email login owner kamu berbeda, set secret
-                  <span className="font-semibold alpha-text"> FEEDBACK_INBOX_OWNER_EMAILS</span> di Supabase
+                  <span className="font-semibold text-[var(--text)]"> FEEDBACK_INBOX_OWNER_EMAILS</span> di Supabase
                   atau update daftar owner di frontend untuk menampilkan menu ini.
                 </p>
                 {error ? (
-                  <div className="rounded-[1rem] border border-[color:color-mix(in_srgb,var(--alpha-danger)_22%,transparent)] bg-[color:color-mix(in_srgb,var(--alpha-danger)_8%,transparent)] px-4 py-3 text-xs leading-6 alpha-text-muted">
+                  <div className="rounded-[1rem] border border-[color:color-mix(in_srgb,var(--danger)_22%,transparent)] bg-[color:color-mix(in_srgb,var(--danger)_8%,transparent)] px-4 py-3 text-xs leading-6 text-[var(--muted)]">
                     {error}
                   </div>
                 ) : null}
@@ -312,20 +312,20 @@ export function FeedbackInboxPage() {
                 return (
                   <div
                     key={card.key}
-                    className="macos-premium-card p-5"
+                    className="card p-5"
                     style={{ animationDelay: `${index * 60}ms` }}
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <p className="text-[11px] font-mono uppercase tracking-[0.22em] alpha-text-muted">
+                        <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[var(--muted)]">
                           {card.label}
                         </p>
-                        <p className="mt-3 text-[2rem] font-semibold leading-none alpha-text">
+                        <p className="mt-3 text-[2rem] font-semibold leading-none text-[var(--text)]">
                           {card.value}
                         </p>
                       </div>
-                      <div className="flex h-11 w-11 items-center justify-center rounded-[1rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)]">
-                        <Icon className="h-5 w-5 text-[color:var(--alpha-highlight)]" />
+                      <div className="flex h-11 w-11 items-center justify-center rounded-[1rem] border border-[var(--border)] bg-[var(--surface-2)]">
+                        <Icon className="h-5 w-5 text-[var(--accent)]" />
                       </div>
                     </div>
                   </div>
@@ -335,20 +335,20 @@ export function FeedbackInboxPage() {
 
             <div className="mb-5 grid gap-3 lg:grid-cols-[1fr_180px]">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 alpha-text-muted" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
                 <Input
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
                   placeholder="Cari route, email, kontak, isi pesan, atau id..."
-                  className="h-11 rounded-[1rem] border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)] pl-10"
+                  className="h-11 rounded-[1rem] border-[var(--border)] bg-[var(--surface-2)] pl-10"
                 />
               </div>
 
               <Select value={statusFilter} onValueChange={(value) => setStatusFilter(value as StatusFilter)}>
-                <SelectTrigger className="h-11 w-full rounded-[1rem] border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)] px-3 alpha-text">
+                <SelectTrigger className="h-11 w-full rounded-[1rem] border-[var(--border)] bg-[var(--surface-2)] px-3 text-[var(--text)]">
                   <SelectValue placeholder="Filter status" />
                 </SelectTrigger>
-                <SelectContent className="rounded-[1rem] border-[color:var(--alpha-border)] bg-[color:var(--alpha-panel)]">
+                <SelectContent className="rounded-[1rem] border-[var(--border)] bg-[var(--surface)]">
                   <SelectItem value="all">Semua status</SelectItem>
                   <SelectItem value="notified">Notified</SelectItem>
                   <SelectItem value="notification_failed">Failed</SelectItem>
@@ -358,19 +358,19 @@ export function FeedbackInboxPage() {
             </div>
 
             <div className="grid items-stretch gap-5 xl:grid-cols-2">
-              <section className="macos-premium-card flex min-h-[560px] flex-col overflow-hidden">
-                <div className="flex min-h-[88px] items-center border-b border-[color:var(--alpha-border)] px-5 py-4">
+              <section className="card flex min-h-[560px] flex-col overflow-hidden">
+                <div className="flex min-h-[88px] items-center border-b border-[var(--border)] px-5 py-4">
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <p className="text-[11px] font-mono uppercase tracking-[0.22em] alpha-text-muted">
+                      <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[var(--muted)]">
                         Feed
                       </p>
-                      <p className="mt-1 text-sm alpha-text-muted">
+                      <p className="mt-1 text-sm text-[var(--muted)]">
                         {loading ? "Loading inbox..." : `${filteredItems.length} item cocok dengan filter.`}
                       </p>
                     </div>
-                    <div className="inline-flex items-center gap-2 rounded-full border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.22em] alpha-text-muted">
-                      <Mail className="h-3.5 w-3.5 text-[color:var(--alpha-highlight)]" />
+                    <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-[var(--muted)]">
+                      <Mail className="h-3.5 w-3.5 text-[var(--accent)]" />
                       owner only
                     </div>
                   </div>
@@ -378,13 +378,13 @@ export function FeedbackInboxPage() {
 
                 <div className="flex min-h-0 flex-1 flex-col p-3">
                   {error && !loading ? (
-                    <div className="rounded-[1.4rem] border border-[color:color-mix(in_srgb,var(--alpha-danger)_24%,transparent)] bg-[color:color-mix(in_srgb,var(--alpha-danger)_8%,transparent)] p-4 text-sm alpha-text-muted">
+                    <div className="rounded-[1.4rem] border border-[color:color-mix(in_srgb,var(--danger)_24%,transparent)] bg-[color:color-mix(in_srgb,var(--danger)_8%,transparent)] p-4 text-sm text-[var(--muted)]">
                       {error}
                     </div>
                   ) : null}
 
                   {!loading && !filteredItems.length ? (
-                    <div className="mt-3 rounded-[1.4rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)] px-4 py-6 text-sm alpha-text-muted">
+                    <div className="mt-3 rounded-[1.4rem] border border-[var(--border)] bg-[var(--surface-2)] px-4 py-6 text-sm text-[var(--muted)]">
                       Belum ada feedback yang cocok dengan filter sekarang.
                     </div>
                   ) : null}
@@ -400,16 +400,16 @@ export function FeedbackInboxPage() {
                           type="button"
                           onClick={() => setSelectedId(item.id)}
                           className={cn(
-                            "w-full rounded-[1.45rem] border px-4 py-4 text-left transition-[transform,border-color,background-color,box-shadow] duration-200 hover:-translate-y-0.5",
+                            "w-full rounded-[1.45rem] border px-4 py-4 text-left transition-[transform,border-color,background-color,box-shadow] duration-200",
                             isActive
-                              ? "border-[color:var(--alpha-highlight-border)] bg-[color:color-mix(in_srgb,var(--alpha-highlight)_10%,var(--alpha-surface-soft))] shadow-[var(--alpha-shadow)]"
-                              : "border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)]",
+                              ? "border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[color:color-mix(in_srgb,var(--accent)_10%,var(--surface-2))] shadow-sm"
+                              : "border-[var(--border)] bg-[var(--surface-2)]",
                           )}
                         >
                           <div className="flex items-start justify-between gap-3">
                             <div className="space-y-2">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-sm font-semibold alpha-text">
+                                <span className="text-sm font-semibold text-[var(--text)]">
                                   {item.userEmail || item.contact || "Guest / anonymous"}
                                 </span>
                                 <span
@@ -422,20 +422,20 @@ export function FeedbackInboxPage() {
                                   {statusMeta.label}
                                 </span>
                               </div>
-                              <p className="font-mono text-[11px] uppercase tracking-[0.18em] alpha-text-muted">
+                              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--muted)]">
                                 {item.route}
                               </p>
                             </div>
-                            <p className="text-[11px] font-mono alpha-text-muted">
+                            <p className="text-[11px] font-mono text-[var(--muted)]">
                               {formatRelative(item.createdAt)}
                             </p>
                           </div>
 
-                          <p className="mt-3 line-clamp-3 text-sm leading-7 alpha-text-muted">
+                          <p className="mt-3 line-clamp-3 text-sm leading-7 text-[var(--muted)]">
                             {item.message}
                           </p>
 
-                          <div className="mt-4 flex flex-wrap items-center gap-3 text-[11px] font-mono alpha-text-muted">
+                          <div className="mt-4 flex flex-wrap items-center gap-3 text-[11px] font-mono text-[var(--muted)]">
                             <span>ID {item.id.slice(0, 8)}</span>
                             <span>Attempt {item.notificationAttempts}</span>
                             {item.contact ? <span>{item.contact}</span> : null}
@@ -447,13 +447,13 @@ export function FeedbackInboxPage() {
                 </div>
               </section>
 
-              <section className="macos-premium-card flex min-h-[560px] flex-col overflow-hidden">
-                <div className="flex min-h-[88px] items-center border-b border-[color:var(--alpha-border)] px-5 py-4">
+              <section className="card flex min-h-[560px] flex-col overflow-hidden">
+                <div className="flex min-h-[88px] items-center border-b border-[var(--border)] px-5 py-4">
                   <div>
-                    <p className="text-[11px] font-mono uppercase tracking-[0.22em] alpha-text-muted">
+                    <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[var(--muted)]">
                       Detail
                     </p>
-                    <p className="mt-1 text-sm alpha-text-muted">
+                    <p className="mt-1 text-sm text-[var(--muted)]">
                       Message preview khusus operator. Cocok buat review cepat tanpa buka database.
                     </p>
                   </div>
@@ -464,10 +464,10 @@ export function FeedbackInboxPage() {
                     <div className="space-y-5">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
-                          <p className="text-xs font-mono uppercase tracking-[0.22em] alpha-text-muted">
+                          <p className="text-xs font-mono uppercase tracking-[0.22em] text-[var(--muted)]">
                             Reporter
                           </p>
-                          <h2 className="mt-2 text-2xl font-semibold alpha-text">
+                          <h2 className="mt-2 text-2xl font-semibold text-[var(--text)]">
                             {selectedItem.userEmail || selectedItem.contact || "Guest / anonymous"}
                           </h2>
                         </div>
@@ -483,26 +483,26 @@ export function FeedbackInboxPage() {
                       </div>
 
                       <div className="grid gap-3 sm:grid-cols-2">
-                        <div className="rounded-[1.2rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)] p-3.5">
-                          <p className="text-[10px] font-mono uppercase tracking-[0.22em] alpha-text-muted">
+                        <div className="rounded-[1.2rem] border border-[var(--border)] bg-[var(--surface-2)] p-3.5">
+                          <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-[var(--muted)]">
                             Created
                           </p>
-                          <p className="mt-2 text-sm alpha-text">{formatTimestamp(selectedItem.createdAt)}</p>
+                          <p className="mt-2 text-sm text-[var(--text)]">{formatTimestamp(selectedItem.createdAt)}</p>
                         </div>
-                        <div className="rounded-[1.2rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)] p-3.5">
-                          <p className="text-[10px] font-mono uppercase tracking-[0.22em] alpha-text-muted">
+                        <div className="rounded-[1.2rem] border border-[var(--border)] bg-[var(--surface-2)] p-3.5">
+                          <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-[var(--muted)]">
                             Notified
                           </p>
-                          <p className="mt-2 text-sm alpha-text">
+                          <p className="mt-2 text-sm text-[var(--text)]">
                             {selectedItem.notifiedAt ? formatTimestamp(selectedItem.notifiedAt) : "Belum ada"}
                           </p>
                         </div>
                       </div>
 
                       <div className="space-y-3">
-                        <div className="rounded-[1.2rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)] p-4">
+                        <div className="rounded-[1.2rem] border border-[var(--border)] bg-[var(--surface-2)] p-4">
                           <div className="flex items-center justify-between gap-3">
-                            <p className="text-[10px] font-mono uppercase tracking-[0.22em] alpha-text-muted">
+                            <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-[var(--muted)]">
                               Route
                             </p>
                             <Button
@@ -517,12 +517,12 @@ export function FeedbackInboxPage() {
                               <Copy className="h-4 w-4" />
                             </Button>
                           </div>
-                          <p className="mt-3 break-all text-sm alpha-text">{selectedItem.route}</p>
+                          <p className="mt-3 break-all text-sm text-[var(--text)]">{selectedItem.route}</p>
                         </div>
 
-                        <div className="rounded-[1.2rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)] p-4">
+                        <div className="rounded-[1.2rem] border border-[var(--border)] bg-[var(--surface-2)] p-4">
                           <div className="flex items-center justify-between gap-3">
-                            <p className="text-[10px] font-mono uppercase tracking-[0.22em] alpha-text-muted">
+                            <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-[var(--muted)]">
                               URL
                             </p>
                             <div className="flex items-center gap-2">
@@ -550,48 +550,48 @@ export function FeedbackInboxPage() {
                               </Button>
                             </div>
                           </div>
-                          <p className="mt-3 break-all text-sm alpha-text">{selectedItem.pageUrl}</p>
+                          <p className="mt-3 break-all text-sm text-[var(--text)]">{selectedItem.pageUrl}</p>
                         </div>
 
-                        <div className="rounded-[1.2rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)] p-4">
-                          <p className="text-[10px] font-mono uppercase tracking-[0.22em] alpha-text-muted">
+                        <div className="rounded-[1.2rem] border border-[var(--border)] bg-[var(--surface-2)] p-4">
+                          <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-[var(--muted)]">
                             Message
                           </p>
-                          <p className="mt-3 whitespace-pre-wrap text-sm leading-7 alpha-text">
+                          <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-[var(--text)]">
                             {selectedItem.message}
                           </p>
                         </div>
                       </div>
 
                       <div className="grid gap-3 sm:grid-cols-2">
-                        <div className="rounded-[1.2rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)] p-4">
-                          <p className="text-[10px] font-mono uppercase tracking-[0.22em] alpha-text-muted">
+                        <div className="rounded-[1.2rem] border border-[var(--border)] bg-[var(--surface-2)] p-4">
+                          <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-[var(--muted)]">
                             Contact
                           </p>
-                          <div className="mt-3 flex items-center gap-2 text-sm alpha-text">
-                            <UserRound className="h-4 w-4 alpha-text-muted" />
+                          <div className="mt-3 flex items-center gap-2 text-sm text-[var(--text)]">
+                            <UserRound className="h-4 w-4 text-[var(--muted)]" />
                             {selectedItem.contact || "-"}
                           </div>
                         </div>
 
-                        <div className="rounded-[1.2rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)] p-4">
-                          <p className="text-[10px] font-mono uppercase tracking-[0.22em] alpha-text-muted">
+                        <div className="rounded-[1.2rem] border border-[var(--border)] bg-[var(--surface-2)] p-4">
+                          <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-[var(--muted)]">
                             Reporter email
                           </p>
-                          <div className="mt-3 flex items-center gap-2 text-sm alpha-text">
-                            <Mail className="h-4 w-4 alpha-text-muted" />
+                          <div className="mt-3 flex items-center gap-2 text-sm text-[var(--text)]">
+                            <Mail className="h-4 w-4 text-[var(--muted)]" />
                             {selectedItem.userEmail || "-"}
                           </div>
                         </div>
                       </div>
 
                       {selectedItem.notificationError ? (
-                        <div className="rounded-[1.2rem] border border-[color:color-mix(in_srgb,var(--alpha-danger)_26%,transparent)] bg-[color:color-mix(in_srgb,var(--alpha-danger)_9%,transparent)] p-4">
-                          <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.22em] text-[color:var(--alpha-danger)]">
+                        <div className="rounded-[1.2rem] border border-[color:color-mix(in_srgb,var(--danger)_26%,transparent)] bg-[color:color-mix(in_srgb,var(--danger)_9%,transparent)] p-4">
+                          <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.22em] text-[var(--danger)]">
                             <AlertTriangle className="h-4 w-4" />
                             Notification error
                           </div>
-                          <p className="mt-3 break-all text-sm leading-7 alpha-text">
+                          <p className="mt-3 break-all text-sm leading-7 text-[var(--text)]">
                             {selectedItem.notificationError}
                           </p>
                         </div>
@@ -599,7 +599,7 @@ export function FeedbackInboxPage() {
                     </div>
                   ) : (
                     <div className="flex h-full min-h-[420px] items-center">
-                      <div className="w-full rounded-[1.4rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)] p-5 text-sm alpha-text-muted">
+                      <div className="w-full rounded-[1.4rem] border border-[var(--border)] bg-[var(--surface-2)] p-5 text-sm text-[var(--muted)]">
                         Pilih satu feedback di sisi kiri untuk lihat detail lengkapnya.
                       </div>
                     </div>
@@ -611,9 +611,9 @@ export function FeedbackInboxPage() {
         ) : null}
 
         {!accessDenied && !loading && !isFeedbackInboxOwner(session?.user?.email) ? (
-          <p className="mt-4 text-xs alpha-text-muted">
+          <p className="mt-4 text-xs text-[var(--muted)]">
             Menu ini tetap dijaga oleh backend. Kalau mau sidebar khusus owner juga konsisten, set
-            <span className="font-semibold alpha-text"> VITE_FEEDBACK_INBOX_OWNER_EMAILS</span> dengan email login owner kamu.
+            <span className="font-semibold text-[var(--text)]"> VITE_FEEDBACK_INBOX_OWNER_EMAILS</span> dengan email login owner kamu.
           </p>
         ) : null}
       </div>

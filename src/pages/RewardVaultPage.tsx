@@ -81,14 +81,14 @@ type MacCardStyle = CSSProperties & {
 
 function RewardPerformancePanelFallback() {
   return (
-    <div className="mb-6 overflow-hidden rounded-[1.15rem] border border-alpha-border bg-[color:var(--alpha-surface)] p-4">
-      <div className="mb-3 h-4 w-40 rounded-full bg-[color:var(--alpha-hover-soft)]" />
+    <div className="mb-6 overflow-hidden rounded-[1.15rem] border border-[var(--border)] bg-[var(--surface)] p-4">
+      <div className="mb-3 h-4 w-40 rounded-full bg-[var(--surface-2)]" />
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="h-24 rounded-[1rem] bg-[color:var(--alpha-hover-soft)]" />
-        <div className="h-24 rounded-[1rem] bg-[color:var(--alpha-hover-soft)]" />
-        <div className="h-24 rounded-[1rem] bg-[color:var(--alpha-hover-soft)]" />
+        <div className="h-24 rounded-[1rem] bg-[var(--surface-2)]" />
+        <div className="h-24 rounded-[1rem] bg-[var(--surface-2)]" />
+        <div className="h-24 rounded-[1rem] bg-[var(--surface-2)]" />
       </div>
-      <div className="mt-4 h-48 rounded-[1rem] bg-[color:var(--alpha-hover-soft)]" />
+      <div className="mt-4 h-48 rounded-[1rem] bg-[var(--surface-2)]" />
     </div>
   );
 }
@@ -96,7 +96,7 @@ function RewardPerformancePanelFallback() {
 export function RewardVaultPage() {
   const { theme } = useTheme();
   const { t, formatCompactCurrency, formatCurrency, formatDate, formatNumber, translateOption } = useI18n();
-  const isDark = theme === "dark";
+  const isDark = theme !== "cream";
   const { airdrops, loading: loadingAirdrops, refetch: refetchAirdrops } = useAirdrops();
   const {
     rewards,
@@ -255,10 +255,10 @@ export function RewardVaultPage() {
   };
 
   const summaryCards = [
-    { label: t("rewardVault.realizedRevenue"), value: formatCompactCurrency(totalEarned), icon: Coins, tone: "text-[color:var(--alpha-highlight)]", accent: "var(--alpha-warning)" },
-    { label: t("rewardVault.capitalDeployed"), value: formatCompactCurrency(totalCapital), icon: Gem, tone: "text-[color:var(--alpha-highlight)]", accent: "var(--alpha-highlight)" },
-    { label: t("rewardVault.netProfit"), value: formatCompactCurrency(netProfit), icon: CheckCircle2, tone: netProfit >= 0 ? "text-[color:var(--alpha-highlight)]" : "text-[var(--alpha-danger)]", accent: netProfit >= 0 ? "var(--alpha-warning)" : "var(--alpha-danger)" },
-    { label: t("rewardVault.pendingTge"), value: String(pendingCount).padStart(2, "0"), icon: Hourglass, tone: "text-[color:var(--alpha-highlight)]", accent: "var(--alpha-highlight)" },
+    { label: t("rewardVault.realizedRevenue"), value: formatCompactCurrency(totalEarned), icon: Coins, tone: "text-[var(--accent)]", accent: "var(--warning)" },
+    { label: t("rewardVault.capitalDeployed"), value: formatCompactCurrency(totalCapital), icon: Gem, tone: "text-[var(--accent)]", accent: "var(--accent)" },
+    { label: t("rewardVault.netProfit"), value: formatCompactCurrency(netProfit), icon: CheckCircle2, tone: netProfit >= 0 ? "text-[var(--accent)]" : "text-[var(--danger)]", accent: netProfit >= 0 ? "var(--warning)" : "var(--danger)" },
+    { label: t("rewardVault.pendingTge"), value: String(pendingCount).padStart(2, "0"), icon: Hourglass, tone: "text-[var(--accent)]", accent: "var(--accent)" },
   ];
 
   const financePills = [
@@ -271,33 +271,33 @@ export function RewardVaultPage() {
 
   return (
     <DashboardLayout disableMonochrome>
-      <div className="min-h-screen font-mono alpha-bg alpha-text">
+      <div className="min-h-screen font-mono bg-[var(--bg)] text-[var(--text)]">
         <main className="w-full px-5 py-6 sm:px-6 lg:px-7">
           <div className="mb-6 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.28em] alpha-text-muted">
-                <Sparkles className="h-3.5 w-3.5 text-[color:var(--alpha-highlight)]" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.28em] text-[var(--muted)]">
+                <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" />
                 {t("rewardVault.badge")}
               </div>
-              <h1 className="mt-3 text-[1.9rem] font-semibold tracking-tight alpha-text">{t("rewardVault.title")}</h1>
+              <h1 className="mt-3 text-[1.9rem] font-semibold tracking-tight text-[var(--text)]">{t("rewardVault.title")}</h1>
             </div>
 
             <div className="flex w-full min-w-0 flex-col gap-2.5 sm:flex-row lg:max-w-[520px]">
               <div className="relative min-w-0 flex-1">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 alpha-text-muted" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
                 <Input
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
                   placeholder={t("rewardVault.searchPlaceholder")}
-                  className="macos-input !pl-11 pr-4 text-sm"
+                  className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)] !pl-11 pr-4 text-sm"
                 />
               </div>
 
               <Select value={claimFilter} onValueChange={(value) => setClaimFilter(value as RewardClaimStatus | "all" | "untracked")}>
-                <SelectTrigger className="w-full text-sm sm:w-[170px] macos-input">
+                <SelectTrigger className="w-full text-sm sm:w-[170px] border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="macos-popover">
+                <SelectContent className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
                   <SelectItem value="all">{t("rewardVault.filter.all")}</SelectItem>
                   <SelectItem value="Claimed">{translateOption("rewardClaimStatus", "Claimed")}</SelectItem>
                   <SelectItem value="Pending TGE">{translateOption("rewardClaimStatus", "Pending TGE")}</SelectItem>
@@ -309,7 +309,7 @@ export function RewardVaultPage() {
           </div>
 
           {showSchemaBanner ? (
-            <div className="mb-6 rounded-2xl border border-[var(--alpha-danger-border)] bg-[var(--alpha-danger-soft)] px-4 py-3 text-sm text-[var(--alpha-danger)]">
+            <div className="mb-6 rounded-2xl border border-[color-mix(in_srgb,_var(--danger)_40%,_var(--border)_60%)] bg-[color-mix(in_srgb,_var(--danger)_12%,_transparent)] px-4 py-3 text-sm text-[var(--danger)]">
               {schemaWarning ?? REWARD_FINANCE_SCHEMA_WARNING}
             </div>
           ) : null}
@@ -318,17 +318,13 @@ export function RewardVaultPage() {
             {summaryCards.map((item, index) => (
               <div
                 key={item.label}
-                className={`macos-premium-card macos-card-entry relative overflow-hidden p-4 group ${
-                  isDark ? "bg-[var(--alpha-surface)] border-[var(--alpha-border)]" : "bg-[var(--alpha-panel)] border-[var(--alpha-border)]"
+                className={`card relative overflow-hidden p-4 group ${
+                  isDark ? "bg-[var(--surface)] border-[var(--border)]" : "bg-[var(--surface)] border-[var(--border)]"
                 }`}
                 style={{ borderLeft: `3px solid ${item.accent}`, "--mac-delay": `${index * 48}ms` } as MacCardStyle}
               >
-                <div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-lg"
-                  style={{ background: `linear-gradient(135deg, ${item.accent}08 0%, transparent 50%)` }}
-                />
                 <div className="relative z-10 flex items-center justify-between gap-3">
-                  <p className="text-[10px] uppercase tracking-[0.2em] alpha-text-muted">{item.label}</p>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">{item.label}</p>
                   <item.icon className={`h-4 w-4 ${item.tone}`} />
                 </div>
                 <p className={`mt-3 text-[1.8rem] font-semibold leading-none ${item.tone}`}>{item.value}</p>
@@ -340,10 +336,10 @@ export function RewardVaultPage() {
             {financePills.map((pill) => (
               <div
                 key={pill.label}
-                className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-1.5 text-[11px]"
+                className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-[11px]"
               >
-                <span className="uppercase tracking-[0.2em] alpha-text-muted">{pill.label}</span>
-                <span className="ml-2 font-semibold alpha-text">{pill.value}</span>
+                <span className="uppercase tracking-[0.2em] text-[var(--muted)]">{pill.label}</span>
+                <span className="ml-2 font-semibold text-[var(--text)]">{pill.value}</span>
               </div>
             ))}
           </div>
@@ -362,30 +358,30 @@ export function RewardVaultPage() {
           <div className="bg-transparent">
             <div className="mb-5 flex items-center justify-between px-1">
               <div>
-                <h2 className="text-lg font-semibold alpha-text">{t("rewardVault.trackedPayouts")}</h2>
-                <p className="mt-1 text-[13px] alpha-text-muted">
+                <h2 className="text-lg font-semibold text-[var(--text)]">{t("rewardVault.trackedPayouts")}</h2>
+                <p className="mt-1 text-[13px] text-[var(--muted)]">
                   {t("rewardVault.trackedCount", { count: filteredRows.length })}
                 </p>
               </div>
             </div>
 
             {loading ? (
-              <div className="px-5 py-12 text-center text-sm alpha-text-muted">{t("rewardVault.loading")}</div>
+              <div className="px-5 py-12 text-center text-sm text-[var(--muted)]">{t("rewardVault.loading")}</div>
             ) : filteredRows.length === 0 ? (
               <div className="px-5 py-12 text-center">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-dashed border-alpha-border bg-[color:var(--alpha-hover-soft)] text-[color:var(--alpha-highlight)]">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface-2)] text-[var(--accent)]">
                   <Gem className="h-6 w-6" />
                 </div>
-                <p className="mt-4 text-lg font-medium alpha-text">{t("rewardVault.emptyTitle")}</p>
-                <p className="mt-2 text-sm alpha-text-muted">{t("rewardVault.emptyDescription")}</p>
+                <p className="mt-4 text-lg font-medium text-[var(--text)]">{t("rewardVault.emptyTitle")}</p>
+                <p className="mt-2 text-sm text-[var(--muted)]">{t("rewardVault.emptyDescription")}</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-5">
                 {filteredRows.map(({ airdrop, reward }, index) => {
-                  let statusColor = "var(--alpha-text-muted)";
-                  if (reward?.claimStatus === "Claimed") statusColor = "var(--alpha-warning)";
-                  else if (reward?.claimStatus === "Pending TGE") statusColor = "var(--alpha-highlight)";
-                  else if (reward?.claimStatus === "Missed") statusColor = "var(--alpha-danger)";
+                  let statusColor = "var(--muted)";
+                  if (reward?.claimStatus === "Claimed") statusColor = "var(--warning)";
+                  else if (reward?.claimStatus === "Pending TGE") statusColor = "var(--accent)";
+                  else if (reward?.claimStatus === "Missed") statusColor = "var(--danger)";
                   const capital = getRewardCost(reward);
                   const profit = getRewardProfit(reward);
                   const roi = getRewardRoi(reward);
@@ -395,69 +391,64 @@ export function RewardVaultPage() {
                     <div
                       key={airdrop.id}
                       onClick={() => setSelectedAirdrop(airdrop)}
-                      className={`macos-premium-card macos-card-entry relative overflow-hidden p-4 group cursor-pointer transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg ${
-                        isDark ? "bg-[var(--alpha-surface)] border-[var(--alpha-border)]" : "bg-[var(--alpha-panel)] border-[var(--alpha-border)]"
+                      className={`card relative overflow-hidden p-4 group cursor-pointer transition-all duration-200  ${
+                        isDark ? "bg-[var(--surface)] border-[var(--border)]" : "bg-[var(--surface)] border-[var(--border)]"
                       }`}
                       style={{ borderLeft: `3px solid ${statusColor}`, "--mac-delay": `${index * 26}ms` } as MacCardStyle}
                     >
-                      <div
-                        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-lg"
-                        style={{ background: `linear-gradient(135deg, ${statusColor}08 0%, transparent 50%)` }}
-                      />
-
                       <div className="mb-3 flex items-start justify-between gap-3">
                         <div className="flex min-w-0 items-center gap-2.5">
-                          <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg border border-alpha-border bg-[color:var(--alpha-surface)]">
+                          <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]">
                             {airdrop.projectLogo ? (
                               <img src={airdrop.projectLogo} alt={airdrop.projectName} className="h-full w-full object-cover" />
                             ) : (
-                              <span className="text-xs font-semibold alpha-text">{airdrop.projectName.slice(0, 1).toUpperCase()}</span>
+                              <span className="text-xs font-semibold text-[var(--text)]">{airdrop.projectName.slice(0, 1).toUpperCase()}</span>
                             )}
                           </div>
                           <div className="min-w-0">
-                            <p className="truncate pr-2 text-[13px] font-semibold alpha-text">{airdrop.projectName}</p>
-                            <p className="truncate text-[10px] alpha-text-muted">
+                            <p className="truncate pr-2 text-[13px] font-semibold text-[var(--text)]">{airdrop.projectName}</p>
+                            <p className="truncate text-[10px] text-[var(--muted)]">
                               {airdrop.projectCategory ?? "Other"} • {airdrop.farmingStrategy ?? "Unknown"}
                             </p>
                           </div>
                         </div>
-                        <ArrowUpRight className="h-4 w-4 shrink-0 opacity-0 transition-all duration-300 text-alpha-muted group-hover:opacity-100" />
+                        <ArrowUpRight className="h-4 w-4 shrink-0 opacity-0 transition-all duration-200 text-[var(--muted)] group-hover:opacity-100" />
                       </div>
 
                       <div className="mb-2.5 grid grid-cols-2 gap-2 text-xs">
-                        <div className="rounded border border-alpha-border/50 bg-[color:var(--alpha-hover-soft)] p-2">
-                          <p className="text-[10px] uppercase alpha-text-muted">{t("rewardVault.card.status")}</p>
+                        <div className="rounded border border-[var(--border)] bg-[var(--surface-2)] p-2">
+                          <p className="text-[10px] uppercase text-[var(--muted)]">{t("rewardVault.card.status")}</p>
                           <p className="font-medium mt-1 truncate" style={{ color: statusColor }}>
                             {reward ? translateOption("rewardClaimStatus", reward.claimStatus) : t("rewardVault.card.untracked")}
                           </p>
                         </div>
-                        <div className="rounded border border-alpha-border/50 bg-[color:var(--alpha-hover-soft)] p-2">
-                          <p className="text-[10px] uppercase alpha-text-muted">{t("rewardVault.card.revenue")}</p>
-                          <p className={`font-medium mt-1 ${reward ? "text-[color:var(--alpha-highlight)]" : "alpha-text-muted"}`}>{reward ? formatCurrency(reward.amountUsd) : "-"}</p>
+                        <div className="rounded border border-[var(--border)] bg-[var(--surface-2)] p-2">
+                          <p className="text-[10px] uppercase text-[var(--muted)]">{t("rewardVault.card.revenue")}</p>
+                          <p className={`font-medium mt-1 ${reward ? "text-[var(--accent)]" : "text-[var(--muted)]"}`}>{reward ? formatCurrency(reward.amountUsd) : "-"}</p>
                         </div>
-                        <div className="rounded border border-alpha-border/50 bg-[color:var(--alpha-hover-soft)] p-2">
-                          <p className="text-[10px] uppercase alpha-text-muted">{t("rewardVault.card.capital")}</p>
-                          <p className="font-medium mt-1 alpha-text">{reward ? formatCurrency(capital) : "-"}</p>
+                        <div className="rounded border border-[var(--border)] bg-[var(--surface-2)] p-2">
+                          <p className="text-[10px] uppercase text-[var(--muted)]">{t("rewardVault.card.capital")}</p>
+                          <p className="font-medium mt-1 text-[var(--text)]">{reward ? formatCurrency(capital) : "-"}</p>
                         </div>
-                        <div className="rounded border border-alpha-border/50 bg-[color:var(--alpha-hover-soft)] p-2">
-                          <p className="text-[10px] uppercase alpha-text-muted">{t("rewardVault.card.profit")}</p>
-                          <p className={`font-medium mt-1 ${reward ? (profit >= 0 ? "text-[color:var(--alpha-highlight)]" : "text-[var(--alpha-danger)]") : "alpha-text-muted"}`}>
+                        <div className="rounded border border-[var(--border)] bg-[var(--surface-2)] p-2">
+                          <p className="text-[10px] uppercase text-[var(--muted)]">{t("rewardVault.card.profit")}</p>
+                          <p className={`font-medium mt-1 ${reward ? (profit >= 0 ? "text-[var(--accent)]" : "text-[var(--danger)]") : "text-[var(--muted)]"}`}>
                             {reward ? formatCurrency(profit) : "-"}
                           </p>
                         </div>
                       </div>
 
                       {reward ? (
-                        <div className="mb-2.5 rounded-xl border border-alpha-border/50 bg-[color:var(--alpha-hover-soft)] px-3 py-2 text-xs">
+                        <div className="mb-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="min-w-0">
-                              <p className="text-[10px] uppercase tracking-[0.18em] alpha-text-muted">{t("rewardVault.card.tokenReward")}</p>
-                              <p className={`mt-1 truncate font-medium ${tokenDisplay ? "alpha-text" : "alpha-text-muted"}`}>
+                              <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">{t("rewardVault.card.tokenReward")}</p>
+                              <p className={`mt-1 truncate font-medium ${tokenDisplay ? "text-[var(--text)]" : "text-[var(--muted)]"}`}>
                                 {tokenDisplay || t("rewardModal.tokenEmpty")}
                               </p>
                             </div>
                             {reward.tokenSymbol ? (
-                              <span className="rounded-full border border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)] px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-[color:var(--alpha-highlight)]">
+                              <span className="rounded-full border border-[var(--border-strong)] bg-[var(--accent-soft)] px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--accent)]">
                                 {reward.tokenSymbol}
                               </span>
                             ) : null}
@@ -465,7 +456,7 @@ export function RewardVaultPage() {
                         </div>
                       ) : null}
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-alpha-border/50 pt-2 text-[10px] alpha-text-muted">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-2 text-[10px] text-[var(--muted)]">
                         <div className="flex items-center gap-1">
                           <CalendarDays className="w-3 h-3" />
                           <span>{formatDate(reward?.tgeDate ?? airdrop.deadline)}</span>

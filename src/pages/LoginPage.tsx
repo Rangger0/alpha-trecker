@@ -2,10 +2,6 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AlertCircle, ArrowRight, CheckCircle2, Eye, EyeOff, Loader2, Lock, Mail } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 
 export function LoginPage() {
   const [email, setEmail] = useState('');
@@ -61,34 +57,35 @@ export function LoginPage() {
   };
 
   return (
-    <div className="alpha-auth-card">
-      <div className="alpha-auth-card-header">
+    <div>
+      <div className="auth-card-header">
         <p>Welcome back</p>
         <h2>Access your Alpha workspace</h2>
         <span>Review projects, wallets, and opportunity signals from one focused research desk.</span>
       </div>
 
       {error ? (
-        <Alert variant="destructive" className="alpha-auth-alert alpha-auth-alert--error">
+        <div className="auth-alert auth-alert--error" role="alert" style={{ marginBottom: '1rem' }}>
           <AlertCircle className="h-4 w-4" />
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
+          <span>{error}</span>
+        </div>
       ) : null}
 
       {success ? (
-        <Alert className="alpha-auth-alert alpha-auth-alert--success">
+        <div className="auth-alert auth-alert--success" role="status" style={{ marginBottom: '1rem' }}>
           <CheckCircle2 className="h-4 w-4" />
-          <AlertDescription>{success}</AlertDescription>
-        </Alert>
+          <span>{success}</span>
+        </div>
       ) : null}
 
-      <form onSubmit={handleSubmit} className="alpha-auth-form">
-        <div className="alpha-auth-field-group">
-          <Label htmlFor="login-email">Email</Label>
-          <div className="alpha-auth-input-wrap">
+      <form onSubmit={handleSubmit} className="auth-form">
+        <div className="auth-field-group">
+          <label htmlFor="login-email">Email</label>
+          <div className="auth-input-wrap">
             <Mail className="h-4 w-4" />
-            <Input
+            <input
               id="login-email"
+              className="input"
               type="email"
               placeholder="you@domain.com"
               value={email}
@@ -99,12 +96,13 @@ export function LoginPage() {
           </div>
         </div>
 
-        <div className="alpha-auth-field-group">
-          <Label htmlFor="login-password">Password</Label>
-          <div className="alpha-auth-input-wrap">
+        <div className="auth-field-group">
+          <label htmlFor="login-password">Password</label>
+          <div className="auth-input-wrap">
             <Lock className="h-4 w-4" />
-            <Input
+            <input
               id="login-password"
+              className="input"
               type={showPassword ? 'text' : 'password'}
               placeholder="Enter password"
               value={password}
@@ -114,6 +112,7 @@ export function LoginPage() {
             />
             <button
               type="button"
+              className="auth-input-toggle"
               onClick={() => setShowPassword((value) => !value)}
               disabled={isBusy}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
@@ -123,7 +122,7 @@ export function LoginPage() {
           </div>
         </div>
 
-        <Button type="submit" className="alpha-auth-submit" disabled={isBusy}>
+        <button type="submit" className="btn-primary auth-submit" disabled={isBusy}>
           {isLoading ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -135,10 +134,10 @@ export function LoginPage() {
               <ArrowRight className="h-4 w-4" />
             </>
           )}
-        </Button>
+        </button>
       </form>
 
-      <p className="alpha-auth-footer-copy">
+      <p className="auth-footer-copy">
         New researcher?{' '}
         <Link to="/register" state={{ authTransition: 'left' }}>
           Create Account

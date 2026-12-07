@@ -130,21 +130,21 @@ export function ProjectTableContainer({
       />
 
       {filteredAirdrops.length === 0 ? (
-        <div className="macos-card rounded-[1.1rem] p-12 text-center anim-fade shadow-none">
-          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full border border-alpha-border opacity-50">
-            <SearchIcon className="h-10 w-10 alpha-text-muted" />
+        <div className="card glossy rounded-[1.1rem] p-12 text-center anim-fade shadow-none">
+          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full border border-[var(--border)] opacity-50">
+            <SearchIcon className="h-10 w-10 text-[var(--muted)]" />
           </div>
-          <h3 className="mb-2 font-mono text-xl font-bold alpha-text">
+          <h3 className="mb-2 font-mono text-xl font-bold text-[var(--text)]">
             {isDark ? '> NO_DATA_FOUND' : 'No projects found'}
           </h3>
-          <p className="mb-6 font-mono text-sm alpha-text-muted">
+          <p className="mb-6 font-mono text-sm text-[var(--muted)]">
             {isDark
               ? 'Initialize new project tracking...'
               : 'Try adjusting your filters'}
           </p>
           <Button
             onClick={onAddNew}
-            className="font-mono macos-btn macos-btn--primary text-[color:var(--alpha-accent-contrast)]"
+            className="font-mono btn-primary text-[var(--on-accent)]"
           >
             {isDark ? 'INIT_PROJECT()' : 'Add Your First Project'}
           </Button>

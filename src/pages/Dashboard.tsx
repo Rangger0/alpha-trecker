@@ -1,5 +1,4 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent } from "react";
-import { motion } from "framer-motion";
 import { useAuth } from "@/contexts/AuthContext";
 import { useI18n } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
@@ -59,14 +58,14 @@ const ANIM_STYLE = `
 /* ---------- helpers ---------- */
 function RewardPerformancePanelFallback() {
   return (
-    <div className="overflow-hidden rounded-[1.15rem] border border-alpha-border bg-[color:var(--alpha-surface)] p-4">
-      <div className="mb-3 h-4 w-40 rounded-full bg-[color:var(--alpha-hover-soft)]" />
+    <div className="overflow-hidden rounded-[1.15rem] border border-[var(--border)] bg-[var(--surface)] p-4">
+      <div className="mb-3 h-4 w-40 rounded-full bg-[var(--surface-2)]" />
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="h-24 rounded-[1rem] bg-[color:var(--alpha-hover-soft)]" />
-        <div className="h-24 rounded-[1rem] bg-[color:var(--alpha-hover-soft)]" />
-        <div className="h-24 rounded-[1rem] bg-[color:var(--alpha-hover-soft)]" />
+        <div className="h-24 rounded-[1rem] bg-[var(--surface-2)]" />
+        <div className="h-24 rounded-[1rem] bg-[var(--surface-2)]" />
+        <div className="h-24 rounded-[1rem] bg-[var(--surface-2)]" />
       </div>
-      <div className="mt-4 h-48 rounded-[1rem] bg-[color:var(--alpha-hover-soft)]" />
+      <div className="mt-4 h-48 rounded-[1rem] bg-[var(--surface-2)]" />
     </div>
   );
 }
@@ -75,15 +74,15 @@ function DashboardPanelFallback({ className = "" }: { className?: string }) {
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-[1.15rem] border border-alpha-border bg-[color:var(--alpha-hover-soft)] p-4",
+        "overflow-hidden rounded-[1.15rem] border border-[var(--border)] bg-[var(--surface-2)] p-4",
         className
       )}
     >
-      <div className="mb-3 h-4 w-28 rounded-full bg-[color:var(--alpha-border)]" />
+      <div className="mb-3 h-4 w-28 rounded-full bg-[var(--border)]" />
       <div className="space-y-2">
-        <div className="h-14 rounded-[0.95rem] bg-[color:var(--alpha-surface)]" />
-        <div className="h-14 rounded-[0.95rem] bg-[color:var(--alpha-surface)]" />
-        <div className="h-14 rounded-[0.95rem] bg-[color:var(--alpha-surface)]" />
+        <div className="h-14 rounded-[0.95rem] bg-[var(--surface)]" />
+        <div className="h-14 rounded-[0.95rem] bg-[var(--surface)]" />
+        <div className="h-14 rounded-[0.95rem] bg-[var(--surface)]" />
       </div>
     </div>
   );
@@ -332,18 +331,18 @@ function DashboardHero({
           label: 'Funding Found',
           value: fundingRaised > 0 ? formatWholeUsd(fundingRaised) : '--',
           badge: fundingFilledCount > 0 ? `${fundingFilledCount} synced` : 'empty',
-          badgeClass: 'text-[color:var(--alpha-highlight)] border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)]',
+          badgeClass: 'text-[var(--accent)] border-[var(--border-strong)] bg-[var(--accent-soft)]',
           progress: fundingProgress,
-          progressColor: 'color-mix(in srgb, var(--highlight-hex) 62%, transparent)',
+          progressColor: 'color-mix(in srgb, var(--accent) 62%, transparent)',
           meta: fundingFilledCount > 0 ? `${fundingFilledCount}/${totalProjects} project punya funding` : 'Belum ada funding tersimpan',
         },
         {
           label: 'Waitlist Found',
           value: waitlistFilledCount > 0 ? waitlistTotalUsers : '--',
           badge: waitlistFilledCount > 0 ? `${waitlistFilledCount} synced` : 'empty',
-          badgeClass: waitlistFilledCount > 0 ? 'border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)] text-[color:var(--alpha-highlight)]' : 'border-[color:var(--alpha-secondary-border)] bg-[color:var(--alpha-secondary-soft)] text-[color:var(--alpha-text-muted)]',
+          badgeClass: waitlistFilledCount > 0 ? 'border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent)]' : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]',
           progress: waitlistProgress,
-          progressColor: 'color-mix(in srgb, var(--highlight-hex) 62%, transparent)',
+          progressColor: 'color-mix(in srgb, var(--accent) 62%, transparent)',
           meta: waitlistFilledCount > 0 ? `${waitlistFilledCount}/${totalProjects} project punya waitlist` : 'Belum ada waitlist tersimpan',
         },
         {
@@ -352,26 +351,26 @@ function DashboardHero({
           badge: potentialTier,
           badgeClass:
             potentialTier === 'High'
-              ? 'border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)] text-[color:var(--alpha-highlight)]'
+              ? 'border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent)]'
               : potentialTier === 'Tracked'
-                ? 'border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)] text-[color:var(--alpha-highlight)]'
-                : 'border-[color:var(--alpha-secondary-border)] bg-[color:var(--alpha-secondary-soft)] text-[color:var(--alpha-text-muted)]',
+                ? 'border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]',
           progress: potentialProgress,
           progressColor:
             potentialTier === 'High'
-              ? 'color-mix(in srgb, var(--highlight-hex) 62%, transparent)'
+              ? 'color-mix(in srgb, var(--accent) 62%, transparent)'
               : potentialTier === 'Tracked'
-                ? 'color-mix(in srgb, var(--highlight-hex) 62%, transparent)'
-                : 'color-mix(in srgb, var(--paragraph-hex) 55%, transparent)',
+                ? 'color-mix(in srgb, var(--accent) 62%, transparent)'
+                : 'color-mix(in srgb, var(--muted) 55%, transparent)',
           meta: potentialProjects.length > 0 ? `${highPotentialCount} high potential` : 'Belum ada potential tersimpan',
         },
         {
           label: 'Data Sync',
           value: `${syncProgress}%`,
           badge: syncedFieldsCount > 0 ? `${syncedFieldsCount} fields` : 'empty',
-          badgeClass: syncedFieldsCount > 0 ? 'border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)] text-[color:var(--alpha-highlight)]' : 'border-[color:var(--alpha-secondary-border)] bg-[color:var(--alpha-secondary-soft)] text-[color:var(--alpha-text-muted)]',
+          badgeClass: syncedFieldsCount > 0 ? 'border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent)]' : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]',
           progress: syncProgress,
-          progressColor: 'color-mix(in srgb, var(--highlight-hex) 62%, transparent)',
+          progressColor: 'color-mix(in srgb, var(--accent) 62%, transparent)',
           meta: totalProjects > 0 ? 'Funding, waitlist, potential tersinkron' : 'Belum ada project',
         },
       ];
@@ -380,32 +379,29 @@ function DashboardHero({
   );
 
   return (
-    <motion.section
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.22, ease: "easeOut" }}
-      className="macos-card hud-panel anim-fade p-4 shadow-none sm:p-5"
+    <section
+      className="card glossy anim-fade p-4 shadow-none sm:p-5"
     >
       <div className="grid gap-3 xl:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.72fr)_minmax(0,1fr)] xl:items-stretch">
-        <div className="flex h-full min-h-[176px] flex-col justify-between rounded-[1rem] border border-alpha-border bg-[color:var(--alpha-hover-soft)] p-4">
+        <div className="flex h-full min-h-[176px] flex-col justify-between rounded-[1rem] border border-[var(--border)] bg-[var(--surface-2)] p-4">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-alpha-border bg-[color:var(--alpha-surface)] px-3 py-1 text-[10px] uppercase tracking-[0.18em] alpha-text-muted">
-              <Sparkles className="h-3.5 w-3.5 text-[color:var(--alpha-highlight)]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">
+              <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" />
               Synced Alpha Tracker
             </div>
-            <h1 className="mt-3 text-[2.25rem] font-semibold leading-none tracking-[-0.04em] alpha-text sm:text-[2.8rem]">
+            <h1 className="mt-3 text-[2.25rem] font-semibold leading-none tracking-[-0.04em] text-[var(--text)] sm:text-[2.8rem]">
               Dashboard
             </h1>
-            <p className="mt-2 max-w-2xl text-[13px] leading-6 alpha-text-muted">
+            <p className="mt-2 max-w-2xl text-[13px] leading-6 text-[var(--muted)]">
               Overview workspace dan daftar project dalam satu dashboard: pantau status, prioritas, deadline, funding, dan reward flow.
             </p>
           </div>
 
           <div className="mt-3 flex flex-wrap gap-2">
-            <span className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.16em] alpha-text-muted">
+            <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">
               {nextUpcoming?.airdrop.projectName ?? "No active lane"}
             </span>
-            <span className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.16em] alpha-text-muted">
+            <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">
               {nextUpcoming ? formatCalendarDate(nextUpcoming.date) : "No due date"}
             </span>
           </div>
@@ -419,32 +415,32 @@ function DashboardHero({
         {heroStats.map((card, index) => (
           <div
             key={card.label}
-            className="hud-panel min-h-[116px] rounded-[1rem] border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3.5 py-3"
+            className="min-h-[116px] rounded-[1rem] border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-3"
             style={{ animationDelay: `${index * 40}ms` }}
           >
-            <p className="text-[10px] uppercase tracking-[0.18em] alpha-text-muted">{card.label}</p>
+            <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">{card.label}</p>
             {'progress' in card ? (
               <>
                 <div className="mt-2 flex items-center justify-between gap-3">
-                  <p className="text-[1.45rem] font-semibold tracking-tight alpha-text">{card.value}</p>
+                  <p className="text-[1.45rem] font-semibold tracking-tight text-[var(--text)]">{card.value}</p>
                   <span
                     className={`rounded-full border px-2 py-0.5 text-[9px] font-mono uppercase tracking-[0.12em] ${card.badgeClass}`}
                   >
                     {card.badge}
                   </span>
                 </div>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[color:var(--alpha-hover-soft)] border border-alpha-border/40">
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--surface-2)] border border-[var(--border)]">
                   <div
                     className="h-full rounded-full"
                     style={{ width: `${card.progress}%`, background: card.progressColor }}
                   />
                 </div>
-                <p className="mt-1 text-[11px] alpha-text-muted">{card.meta}</p>
+                <p className="mt-1 text-[11px] text-[var(--muted)]">{card.meta}</p>
               </>
             ) : (
               <>
-                <p className="mt-2 text-[1.45rem] font-semibold tracking-tight alpha-text">{card.value}</p>
-                <p className="mt-1 text-[11px] alpha-text-muted">{card.meta}</p>
+                <p className="mt-2 text-[1.45rem] font-semibold tracking-tight text-[var(--text)]">{card.value}</p>
+                <p className="mt-1 text-[11px] text-[var(--muted)]">{card.meta}</p>
               </>
             )}
           </div>
@@ -454,40 +450,40 @@ function DashboardHero({
           tabIndex={0}
           onClick={focusUsdInput}
           onKeyDown={handleUsdCardKeyDown}
-          className="hud-panel dashboard-usd-card min-h-[116px] cursor-text rounded-[1rem] border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3.5 py-3"
+          className="min-h-[116px] cursor-text rounded-[1rem] border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-3"
           style={{ animationDelay: `${heroStats.length * 40}ms` }}
         >
           <div className="flex items-center justify-between gap-3">
-            <p className="text-[10px] uppercase tracking-[0.18em] alpha-text-muted">USD to IDR</p>
-            <span className="rounded-full border border-alpha-border bg-[color:var(--alpha-surface)] px-2 py-0.5 text-[9px] uppercase tracking-[0.12em] alpha-text-muted">
+            <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">USD to IDR</p>
+            <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[9px] uppercase tracking-[0.12em] text-[var(--muted)]">
               Live
             </span>
           </div>
 
-          <label className="mt-2 flex h-9 items-center gap-2 rounded-[0.8rem] border border-alpha-border bg-[color:var(--alpha-surface)] px-2.5">
-            <span className="text-[11px] font-semibold alpha-text-muted">USD</span>
+          <label className="mt-2 flex h-9 items-center gap-2 rounded-[0.8rem] border border-[var(--border)] bg-[var(--surface)] px-2.5">
+            <span className="text-[11px] font-semibold text-[var(--muted)]">USD</span>
             <input
               ref={usdInputRef}
               inputMode="decimal"
               value={usdAmount}
               onChange={handleUsdAmountChange}
               onFocus={(event) => event.currentTarget.select()}
-              className="min-w-0 flex-1 border-0 bg-transparent p-0 text-right text-[14px] font-semibold tabular-nums alpha-text outline-none"
+              className="min-w-0 flex-1 border-0 bg-transparent p-0 text-right text-[14px] font-semibold tabular-nums text-[var(--text)] outline-none"
               aria-label="USD amount"
             />
           </label>
 
-          <p className="mt-2 text-[1.45rem] font-semibold tracking-tight alpha-text">
+          <p className="mt-2 text-[1.45rem] font-semibold tracking-tight text-[var(--text)]">
             {currencyRateLoading && !currencyRate ? 'Loading' : formatIdrAmount(convertedIdr)}
           </p>
-          <p className="mt-1 text-[11px] alpha-text-muted">
+          <p className="mt-1 text-[11px] text-[var(--muted)]">
             {currencyLastUpdated
               ? `${formatIdrAmount(currencyRate?.usdToIdr)} per USD, update ${currencyLastUpdated.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}`
               : 'Rate belum siap'}
           </p>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }
 
@@ -495,11 +491,11 @@ function DashboardHero({
 function PriceTracker({ isDark }: { isDark: boolean }) {
   const { prices, loading, error, lastUpdatedAt } = usePrices(['bitcoin', 'ethereum', 'solana', 'cardano', 'polkadot']);
   const coins = [
-    { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin', accent: 'var(--alpha-highlight)' },
-    { id: 'ethereum', symbol: 'ETH', name: 'Ethereum', accent: 'var(--alpha-info)' },
-    { id: 'solana', symbol: 'SOL', name: 'Solana', accent: 'var(--alpha-info)' },
-    { id: 'cardano', symbol: 'ADA', name: 'Cardano', accent: 'var(--alpha-info)' },
-    { id: 'polkadot', symbol: 'DOT', name: 'Polkadot', accent: 'var(--alpha-highlight)' },
+    { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin', accent: 'var(--accent)' },
+    { id: 'ethereum', symbol: 'ETH', name: 'Ethereum', accent: 'var(--info)' },
+    { id: 'solana', symbol: 'SOL', name: 'Solana', accent: 'var(--info)' },
+    { id: 'cardano', symbol: 'ADA', name: 'Cardano', accent: 'var(--info)' },
+    { id: 'polkadot', symbol: 'DOT', name: 'Polkadot', accent: 'var(--accent)' },
   ];
   const lastUpdatedLabel = lastUpdatedAt
     ? lastUpdatedAt.toLocaleTimeString('en-US', {
@@ -507,30 +503,29 @@ function PriceTracker({ isDark }: { isDark: boolean }) {
         minute: '2-digit',
       })
     : 'Feed standby';
-  const surfaceClass = isDark ? 'bg-[var(--alpha-surface)]' : 'bg-[var(--alpha-surface)]';
-  const priceTextColor = 'var(--alpha-text)';
-  const metaTextColor = 'var(--alpha-text-muted)';
+  const surfaceClass = isDark ? 'bg-[var(--surface)]' : 'bg-[var(--surface)]';
+  const priceTextColor = 'var(--text)';
+  const metaTextColor = 'var(--muted)';
 
   return (
-    <section className={`hud-panel relative overflow-hidden rounded-[1.1rem] border p-3 shadow-none h-full ${isDark ? 'border-alpha-border bg-[color:var(--alpha-hover-soft)]' : 'border-alpha-border bg-[color:var(--alpha-hover-soft)]'}`}>
-      <span className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,color-mix(in srgb, var(--main-hex) 16%, transparent),transparent_52%)] opacity-50" />
+    <section className={`relative overflow-hidden rounded-[1.1rem] border p-3 shadow-none h-full ${isDark ? 'border-[var(--border)] bg-[var(--surface-2)]' : 'border-[var(--border)] bg-[var(--surface-2)]'}`}>
       <div className="relative h-full flex flex-col">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-[0.8rem] border border-alpha-border bg-[color:var(--alpha-surface)] text-[color:var(--alpha-highlight)]">
+            <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-[0.8rem] border border-[var(--border)] bg-[var(--surface)] text-[var(--accent)]">
               <TrendingUpIcon className="h-3 w-3" />
             </div>
             <div>
-              <p className="text-[9px] uppercase tracking-[0.2em] alpha-text-muted">Market</p>
-              <h3 className="text-[12px] font-semibold leading-none alpha-text">Live prices</h3>
+              <p className="text-[9px] uppercase tracking-[0.2em] text-[var(--muted)]">Market</p>
+              <h3 className="text-[12px] font-semibold leading-none text-[var(--text)]">Live prices</h3>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="rounded-full border border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)] px-1.5 py-0.5 text-[8px] uppercase tracking-[0.18em] text-[color:var(--alpha-highlight)] flex-shrink-0">
+            <span className="rounded-full border border-[var(--border-strong)] bg-[var(--accent-soft)] px-1.5 py-0.5 text-[8px] uppercase tracking-[0.18em] text-[var(--accent)] flex-shrink-0">
               {coins.length} assets
             </span>
-            <p className="text-[8px] alpha-text-muted flex-shrink-0">
+            <p className="text-[8px] text-[var(--muted)] flex-shrink-0">
               {loading ? 'Loading' : lastUpdatedLabel}
             </p>
           </div>
@@ -539,9 +534,9 @@ function PriceTracker({ isDark }: { isDark: boolean }) {
         {loading ? (
           <div className="mt-2 flex-1 grid grid-cols-5 gap-1.5">
             {coins.map((coin) => (
-              <div key={coin.id} className="min-w-0 rounded-lg border border-alpha-border bg-[color:var(--alpha-surface)] px-2 py-2">
-                <div className="h-2 w-8 rounded-full bg-[color:var(--alpha-border)]" />
-                <div className="mt-2 h-4 w-10 rounded-full bg-[color:var(--alpha-border)]" />
+              <div key={coin.id} className="min-w-0 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2 py-2">
+                <div className="h-2 w-8 rounded-full bg-[var(--border)]" />
+                <div className="mt-2 h-4 w-10 rounded-full bg-[var(--border)]" />
               </div>
             ))}
           </div>
@@ -556,14 +551,10 @@ function PriceTracker({ isDark }: { isDark: boolean }) {
               return (
                 <div
                   key={coin.id}
-                  className={`relative min-w-0 overflow-hidden rounded-lg border px-2 py-2 ${surfaceClass} border-alpha-border`}
+                  className={`relative min-w-0 overflow-hidden rounded-lg border px-2 py-2 ${surfaceClass} border-[var(--border)]`}
                 >
-                  <span
-                    className="absolute inset-x-0 top-0 h-px"
-                    style={{ background: `linear-gradient(90deg, transparent, ${coin.accent}, transparent)` }}
-                  />
                   <div className="flex items-center justify-between gap-1">
-                    <p className="text-[8px] uppercase tracking-[0.18em] alpha-text-muted">{coin.symbol}</p>
+                    <p className="text-[8px] uppercase tracking-[0.18em] text-[var(--muted)]">{coin.symbol}</p>
                     <span className="h-1.5 w-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: coin.accent }} />
                   </div>
                   <p
@@ -576,8 +567,8 @@ function PriceTracker({ isDark }: { isDark: boolean }) {
                   {hasPrice ? (
                     <div className={`mt-1 inline-flex items-center gap-0.5 rounded-full border px-1 py-0.5 text-[7px] font-medium ${
                       isPositive
-                        ? 'border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)] text-[color:var(--alpha-highlight)]'
-                        : 'border-[var(--alpha-danger-border)] bg-[var(--alpha-danger-soft)] text-[var(--alpha-danger)]'
+                        ? 'border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                        : 'border-[color-mix(in_srgb,_var(--danger)_40%,_var(--border)_60%)] bg-[color-mix(in_srgb,_var(--danger)_12%,_transparent)] text-[var(--danger)]'
                     }`}>
                       {isPositive ? <ArrowUpRight className="h-2 w-2" /> : <ArrowDownRight className="h-2 w-2" />}
                       {formatPriceChange(change)}
@@ -626,34 +617,30 @@ function DashboardCalendarPanel({
     <section className={cn(
       "relative overflow-hidden",
       embedded
-        ? "h-full rounded-[1.15rem] border border-alpha-border bg-[color:var(--alpha-hover-soft)] p-4 shadow-none"
-        : "macos-card p-4 shadow-none",
-      !isDark && !embedded && "bg-[color:var(--alpha-surface-soft)] border-[color:var(--alpha-border)]"
+        ? "h-full rounded-[1.15rem] border border-[var(--border)] bg-[var(--surface-2)] p-4 shadow-none"
+        : "card glossy p-4 shadow-none",
+      !isDark && !embedded && "bg-[var(--surface-2)] border-[var(--border)]"
     )}>
-      <span className={cn(
-        "absolute inset-0 bg-[radial-gradient(circle_at_top_right,color-mix(in srgb, var(--main-hex) 16%, transparent),transparent_46%)] opacity-90",
-        embedded && "opacity-55"
-      )} />
       <div className="relative">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-alpha-border bg-[color:var(--alpha-surface)] px-3 py-1 text-[10px] uppercase tracking-[0.2em] alpha-text-muted">
-              <CalendarDays className="h-3.5 w-3.5 text-[color:var(--alpha-highlight)]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">
+              <CalendarDays className="h-3.5 w-3.5 text-[var(--accent)]" />
               Project calendar
             </div>
-            <h3 className="mt-3 text-[16px] font-semibold tracking-tight alpha-text">Deadline board</h3>
-            <p className="mt-1.5 max-w-[18rem] text-[12px] leading-5 alpha-text-muted">
+            <h3 className="mt-3 text-[16px] font-semibold tracking-tight text-[var(--text)]">Deadline board</h3>
+            <p className="mt-1.5 max-w-[18rem] text-[12px] leading-5 text-[var(--muted)]">
               Klik tanggal untuk lihat project aktif dan due date yang harus dikejar.
             </p>
           </div>
 
-          <div className="min-w-[108px] rounded-full border border-alpha-border bg-[color:var(--alpha-surface)] px-3.5 py-2 text-center">
-            <p className="text-[10px] uppercase tracking-[0.18em] alpha-text-muted">Focused day</p>
-            <p className="mt-0.5 text-[14px] font-semibold alpha-text">{formatCalendarDate(selectedDate)}</p>
+          <div className="min-w-[108px] rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-center">
+            <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">Focused day</p>
+            <p className="mt-0.5 text-[14px] font-semibold text-[var(--text)]">{formatCalendarDate(selectedDate)}</p>
           </div>
         </div>
 
-        <div className="mt-4 rounded-[1rem] border border-alpha-border bg-[color:var(--alpha-surface)] p-3.5">
+        <div className="mt-4 rounded-[1rem] border border-[var(--border)] bg-[var(--surface)] p-3.5">
           <div className="flex items-center justify-between gap-3">
             <button
               type="button"
@@ -661,14 +648,14 @@ function DashboardCalendarPanel({
                 const next = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1);
                 setCalendarMonth(next);
               }}
-              className="dashboard-calendar-nav flex h-9 w-9 items-center justify-center rounded-[0.9rem] border border-alpha-border bg-[color:var(--alpha-hover-soft)] transition-colors hover:bg-[color:var(--alpha-highlight-soft)] hover:text-[color:var(--alpha-highlight)]"
+              className="flex h-9 w-9 items-center justify-center rounded-[0.9rem] border border-[var(--border)] bg-[var(--surface-2)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
 
             <div className="text-center">
-              <p className="text-[15px] font-semibold alpha-text">{getCalendarMonthLabel(calendarMonth)}</p>
-              <p className="mt-1 text-[11px] alpha-text-muted">{selectedEntriesCount} project on focus</p>
+              <p className="text-[15px] font-semibold text-[var(--text)]">{getCalendarMonthLabel(calendarMonth)}</p>
+              <p className="mt-1 text-[11px] text-[var(--muted)]">{selectedEntriesCount} project on focus</p>
             </div>
 
             <button
@@ -677,7 +664,7 @@ function DashboardCalendarPanel({
                 const next = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1);
                 setCalendarMonth(next);
               }}
-              className="dashboard-calendar-nav flex h-9 w-9 items-center justify-center rounded-[0.9rem] border border-alpha-border bg-[color:var(--alpha-hover-soft)] transition-colors hover:bg-[color:var(--alpha-highlight-soft)] hover:text-[color:var(--alpha-highlight)]"
+              className="flex h-9 w-9 items-center justify-center rounded-[0.9rem] border border-[var(--border)] bg-[var(--surface-2)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -687,7 +674,7 @@ function DashboardCalendarPanel({
             {weekdayLabels.map((label) => (
               <div
                 key={label}
-                className="flex h-8 items-center justify-center text-[10px] font-medium uppercase tracking-[0.14em] alpha-text-muted"
+                className="flex h-8 items-center justify-center text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--muted)]"
               >
                 {label}
               </div>
@@ -709,11 +696,11 @@ function DashboardCalendarPanel({
                     setCalendarMonth(new Date(date.getFullYear(), date.getMonth(), 1));
                   }}
                   className={cn(
-                    "dashboard-calendar-day flex h-9 w-full items-center justify-center rounded-[0.95rem] border text-[12px] font-medium transition-[background-color,border-color,color] duration-150 sm:h-10",
-                    !inCurrentMonth && "is-outside",
-                    isToday && !isSelected && "is-today",
-                    hasDeadline && !isSelected && "has-deadline",
-                    isSelected && "is-selected"
+                    "flex h-9 w-full items-center justify-center rounded-[10px] border border-[var(--border)] bg-[var(--surface)] text-[12px] font-medium text-[var(--text)] transition-colors duration-150 hover:bg-[var(--surface-2)] sm:h-10",
+                    !inCurrentMonth && "opacity-40",
+                    isToday && !isSelected && "border-[var(--accent)] text-[var(--accent)]",
+                    hasDeadline && !isSelected && "bg-[var(--accent-soft)]",
+                    isSelected && "border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]"
                   )}
                 >
                   {date.getDate()}
@@ -825,11 +812,11 @@ function DashboardContent() {
   const { theme } = useTheme();
   const { rewards } = useAirdropRewards();
 
-  const isDark = theme === 'dark';
+  const isDark = theme !== 'cream';
 
   // UI tokens - Updated to gold theme
-  const bg      = 'alpha-bg';
-  const text    = 'alpha-text';
+  const bg      = 'bg-[var(--bg)]';
+  const text    = 'text-[var(--text)]';
 
   useEffect(() => {
     if (!user) return;
@@ -859,7 +846,7 @@ function DashboardContent() {
   }, [user]);
 
   return (
-    <div className={`dashboard-clean min-h-screen flex flex-col transition-colors duration-300 macos-root ${bg} ${text}`}>
+    <div className={`min-h-screen flex flex-col transition-colors duration-200 ${bg} ${text}`}>
       <style>{ANIM_STYLE}</style>
 
       <main className="flex-1 w-full px-4 py-5 sm:px-6 sm:py-6 lg:px-6">

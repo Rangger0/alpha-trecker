@@ -39,7 +39,7 @@ export const Notification: React.FC = () => {
   const [notifications, setNotifications] = useState<NotificationItem[]>(() => MOCK_NOTIFICATIONS);
   const [isOpen, setIsOpen] = useState(false);
 
-  const isDark = theme === 'dark';
+  const isDark = theme !== 'cream';
 
   const removeNotification = (id: string) => {
     setNotifications(prev => prev.filter(n => n.id !== id));
@@ -48,26 +48,26 @@ export const Notification: React.FC = () => {
   const getIcon = (type: string) => {
     switch (type) {
       case 'success':
-        return <CheckCircle className="w-5 h-5 text-[var(--alpha-signal)]" />;
+        return <CheckCircle className="w-5 h-5 text-[var(--accent)]" />;
       case 'warning':
-        return <AlertTriangle className="w-5 h-5 text-[var(--alpha-warning)]" />;
+        return <AlertTriangle className="w-5 h-5 text-[var(--warning)]" />;
       case 'error':
-        return <X className="w-5 h-5 text-[var(--alpha-danger)]" />;
+        return <X className="w-5 h-5 text-[var(--danger)]" />;
       default:
-        return <Info className="w-5 h-5 text-[var(--alpha-signal)]" />;
+        return <Info className="w-5 h-5 text-[var(--accent)]" />;
     }
   };
 
   const getBgColor = (type: string) => {
     switch (type) {
       case 'success':
-        return isDark ? 'bg-[var(--alpha-signal-soft)] border-[var(--alpha-signal-border)]' : 'bg-[var(--alpha-signal-soft)] border-[var(--alpha-signal-border)]';
+        return isDark ? 'bg-[var(--accent-soft)] border-[var(--border-strong)]' : 'bg-[var(--accent-soft)] border-[var(--border-strong)]';
       case 'warning':
-        return isDark ? 'bg-[var(--alpha-warning-soft)] border-[var(--alpha-warning-border)]' : 'bg-[var(--alpha-warning-soft)] border-[var(--alpha-warning-border)]';
+        return isDark ? 'bg-[color-mix(in_srgb,_var(--warning)_12%,_transparent)] border-[color-mix(in_srgb,_var(--warning)_40%,_var(--border)_60%)]' : 'bg-[color-mix(in_srgb,_var(--warning)_12%,_transparent)] border-[color-mix(in_srgb,_var(--warning)_40%,_var(--border)_60%)]';
       case 'error':
-        return isDark ? 'bg-[var(--alpha-danger-soft)] border-[var(--alpha-danger-border)]' : 'bg-[var(--alpha-danger-soft)] border-[var(--alpha-danger-border)]';
+        return isDark ? 'bg-[color-mix(in_srgb,_var(--danger)_12%,_transparent)] border-[color-mix(in_srgb,_var(--danger)_40%,_var(--border)_60%)]' : 'bg-[color-mix(in_srgb,_var(--danger)_12%,_transparent)] border-[color-mix(in_srgb,_var(--danger)_40%,_var(--border)_60%)]';
       default:
-        return isDark ? 'bg-[var(--alpha-signal-soft)] border-[var(--alpha-signal-border)]' : 'bg-[var(--alpha-signal-soft)] border-[var(--alpha-signal-border)]';
+        return isDark ? 'bg-[var(--accent-soft)] border-[var(--border-strong)]' : 'bg-[var(--accent-soft)] border-[var(--border-strong)]';
     }
   };
 
@@ -77,14 +77,14 @@ export const Notification: React.FC = () => {
         onClick={() => setIsOpen(!isOpen)}
         className={`relative p-2 rounded border transition-colors ${
           isDark 
-            ? 'text-[var(--alpha-text-muted)] border-[var(--alpha-border)] hover:bg-[var(--alpha-signal-soft)] hover:text-[var(--alpha-signal)]' 
-            : 'text-[var(--alpha-text-muted)] border-[var(--alpha-border)] hover:bg-[var(--alpha-signal-soft)] hover:text-[var(--alpha-signal)]'
+            ? 'text-[var(--muted)] border-[var(--border)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]' 
+            : 'text-[var(--muted)] border-[var(--border)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]'
         }`}
       >
         <Bell className="w-5 h-5" />
         {notifications.length > 0 && (
           <span className={`absolute -top-1 -right-1 w-5 h-5 rounded-full text-xs flex items-center justify-center ${
-            isDark ? 'bg-[var(--alpha-signal)] text-[var(--alpha-accent-contrast)]' : 'bg-[var(--alpha-signal)] text-[var(--alpha-accent-contrast)]'
+            isDark ? 'bg-[var(--accent)] text-[var(--on-accent)]' : 'bg-[var(--accent)] text-[var(--on-accent)]'
           }`}>
             {notifications.length}
           </span>
@@ -97,23 +97,23 @@ export const Notification: React.FC = () => {
             className="fixed inset-0 z-40"
             onClick={() => setIsOpen(false)}
           />
-          <div className={`absolute right-0 top-full mt-2 w-80 rounded-lg border shadow-xl z-50 ${
+          <div className={`absolute right-0 top-full mt-2 w-80 rounded-lg border shadow-[var(--shadow-sm)] z-50 ${
             isDark 
-              ? 'bg-[var(--alpha-surface)] border-[var(--alpha-border)]' 
-              : 'bg-[var(--alpha-panel)] border-[var(--alpha-border)]'
+              ? 'bg-[var(--surface)] border-[var(--border)]' 
+              : 'bg-[var(--surface)] border-[var(--border)]'
           }`}>
             <div className={`flex items-center justify-between p-3 border-b ${
-              isDark ? 'border-[var(--alpha-border)]' : 'border-[var(--alpha-border)]'
+              isDark ? 'border-[var(--border)]' : 'border-[var(--border)]'
             }`}>
               <h3 className={`font-mono font-bold ${
-                isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'
+                isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'
               }`}>
                 NOTIFICATIONS
               </h3>
               <button
                 onClick={() => setNotifications([])}
                 className={`text-xs font-mono ${
-                  isDark ? 'text-[var(--alpha-text-muted)] hover:text-[var(--alpha-text)]' : 'text-[var(--alpha-text-muted)] hover:text-[var(--alpha-text)]'
+                  isDark ? 'text-[var(--muted)] hover:text-[var(--text)]' : 'text-[var(--muted)] hover:text-[var(--text)]'
                 }`}
               >
                 CLEAR_ALL
@@ -123,7 +123,7 @@ export const Notification: React.FC = () => {
             <div className="max-h-64 overflow-y-auto">
               {notifications.length === 0 ? (
                 <div className={`p-4 text-center font-mono text-sm ${
-                  isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                  isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
                 }`}>
                   No notifications
                 </div>
@@ -138,26 +138,26 @@ export const Notification: React.FC = () => {
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
                           <p className={`font-mono text-sm font-bold ${
-                            isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'
+                            isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'
                           }`}>
                             {notification.title}
                           </p>
                           <button
                             onClick={() => removeNotification(notification.id)}
                             className={`p-1 rounded ${
-                              isDark ? 'text-[var(--alpha-text-muted)] hover:bg-[var(--alpha-hover-soft)]' : 'text-[var(--alpha-text-muted)] hover:bg-[var(--alpha-hover-soft)]'
+                              isDark ? 'text-[var(--muted)] hover:bg-[var(--surface-2)]' : 'text-[var(--muted)] hover:bg-[var(--surface-2)]'
                             }`}
                           >
                             <X className="w-3 h-3" />
                           </button>
                         </div>
                         <p className={`font-mono text-xs mt-1 ${
-                          isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                          isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
                         }`}>
                           {notification.message}
                         </p>
                         <p className={`font-mono text-[10px] mt-1 ${
-                          isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                          isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
                         }`}>
                           {notification.timestamp.toLocaleTimeString()}
                         </p>

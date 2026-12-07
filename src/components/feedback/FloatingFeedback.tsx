@@ -141,16 +141,15 @@ export function FloatingFeedback() {
           type="button"
           onPointerDown={handlePointerDown}
           onClick={handleClick}
-          className="pointer-events-auto group relative flex h-16 w-16 touch-none items-center justify-center rounded-[1.45rem] border border-[color:var(--alpha-border-strong)] bg-[color:color-mix(in_srgb,var(--alpha-panel)_90%,transparent)] shadow-[var(--alpha-shadow)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:border-[color:var(--alpha-highlight-border)]"
+          className="pointer-events-auto group relative flex h-16 w-16 touch-none items-center justify-center glossy rounded-[1.45rem] border border-[var(--border-strong)] bg-[color:color-mix(in_srgb,var(--surface)_90%,transparent)] shadow-sm transition-all duration-200 hover:border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)]"
           aria-label="Open Robot Live feedback"
           title="Robot Live - drag to move"
         >
-          <span className="absolute inset-0 rounded-[inherit] bg-[radial-gradient(circle_at_top_right,color-mix(in_srgb,var(--alpha-highlight)_18%,transparent),transparent_56%)] opacity-80" />
-          <span className="relative flex h-12 w-12 items-center justify-center rounded-[1rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)]">
-            <span className="absolute inset-1 rounded-[0.8rem] bg-[color:color-mix(in_srgb,var(--alpha-highlight)_14%,transparent)] blur-sm transition-opacity duration-200 group-hover:opacity-100" />
-            <Bot className="relative h-5.5 w-5.5 text-[color:var(--alpha-highlight)]" />
+          <span className="relative flex h-12 w-12 items-center justify-center rounded-[1rem] border border-[var(--border)] bg-[var(--surface-2)]">
+            <span className="absolute inset-1 rounded-[0.8rem] bg-[color:color-mix(in_srgb,var(--accent)_14%,transparent)] transition-opacity duration-200 group-hover:opacity-100" />
+            <Bot className="relative h-5.5 w-5.5 text-[var(--accent)]" />
             <span className="absolute right-1.5 top-1.5 flex h-2.5 w-2.5">
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full border border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight)]" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full border border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent)]" />
             </span>
           </span>
           <span className="sr-only">Robot Live feedback</span>
@@ -159,42 +158,42 @@ export function FloatingFeedback() {
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent
-          className="w-[min(480px,calc(100vw-24px))] max-w-[480px] max-h-[85vh] overflow-auto border-[color:var(--alpha-border)] bg-[color:var(--alpha-panel)] p-0 text-[color:var(--alpha-text)] shadow-[var(--alpha-shadow)]"
+          className="w-[min(480px,calc(100vw-24px))] max-w-[480px] max-h-[85vh] overflow-auto border-[var(--border)] bg-[var(--surface)] p-0 text-[var(--text)] shadow-sm"
           showCloseButton={false}
         >
-          <div className="rounded-[inherit] border border-[color:var(--alpha-border)] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--alpha-highlight)_10%,transparent),transparent_42%)] p-5">
+          <div className="rounded-[inherit] border border-[var(--border)] p-5">
             <DialogHeader className="text-left">
-              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.22em] alpha-text-muted">
-                <Sparkles className="h-3.5 w-3.5 text-[color:var(--alpha-highlight)]" />
+              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-[var(--muted)]">
+                <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" />
                 Robot live
               </div>
-              <DialogTitle className="mt-3 text-xl font-semibold alpha-text">Kirim feedback</DialogTitle>
-              <DialogDescription className="text-sm leading-6 alpha-text-muted">
+              <DialogTitle className="mt-3 text-xl font-semibold text-[var(--text)]">Kirim feedback</DialogTitle>
+              <DialogDescription className="text-sm leading-6 text-[var(--muted)]">
                 Feedback akan masuk ke database dulu. Kalau notifikasi Telegram aktif, operator juga langsung dapat alert.
               </DialogDescription>
             </DialogHeader>
 
             <form className="mt-5 space-y-4" onSubmit={handleSubmit}>
               <div className="space-y-2">
-                <label className="text-[11px] font-mono uppercase tracking-[0.22em] alpha-text-muted">
+                <label className="text-[11px] font-mono uppercase tracking-[0.22em] text-[var(--muted)]">
                   Halaman aktif
                 </label>
-                <div className="rounded-[1rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)] px-3 py-2.5 text-sm alpha-text">
+                <div className="rounded-[1rem] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2.5 text-sm text-[var(--text)]">
                   {currentRoute}
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label className="text-[11px] font-mono uppercase tracking-[0.22em] alpha-text-muted">
+                <label className="text-[11px] font-mono uppercase tracking-[0.22em] text-[var(--muted)]">
                   User
                 </label>
-                <div className="rounded-[1rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)] px-3 py-2.5 text-sm alpha-text">
+                <div className="rounded-[1rem] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2.5 text-sm text-[var(--text)]">
                   {userEmail || "Guest / belum login"}
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="feedback-contact" className="text-[11px] font-mono uppercase tracking-[0.22em] alpha-text-muted">
+                <label htmlFor="feedback-contact" className="text-[11px] font-mono uppercase tracking-[0.22em] text-[var(--muted)]">
                   Kontak opsional
                 </label>
                 <Input
@@ -202,13 +201,13 @@ export function FloatingFeedback() {
                   value={contact}
                   onChange={(event) => setContact(event.target.value)}
                   placeholder="Telegram, Discord, email, atau username"
-                  className="h-11 rounded-[1rem] border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)]"
+                  className="h-11 rounded-[1rem] border-[var(--border)] bg-[var(--surface-2)]"
                   disabled={isSubmitting}
                 />
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="feedback-message" className="text-[11px] font-mono uppercase tracking-[0.22em] alpha-text-muted">
+                <label htmlFor="feedback-message" className="text-[11px] font-mono uppercase tracking-[0.22em] text-[var(--muted)]">
                   Pesan
                 </label>
                 <Textarea
@@ -216,24 +215,24 @@ export function FloatingFeedback() {
                   value={message}
                   onChange={(event) => setMessage(event.target.value)}
                   placeholder="Tulis bug, ide fitur, atau hal yang terasa aneh di halaman ini..."
-                  className="min-h-[140px] rounded-[1rem] border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)]"
+                  className="min-h-[140px] rounded-[1rem] border-[var(--border)] bg-[var(--surface-2)]"
                   disabled={isSubmitting}
                 />
-                <p className="text-[11px] leading-5 alpha-text-muted">
+                <p className="text-[11px] leading-5 text-[var(--muted)]">
                   Minimal {MIN_FEEDBACK_MESSAGE_LENGTH} karakter.
                   {trimmedMessageLength > 0 ? ` Sekarang: ${trimmedMessageLength}.` : ""}
                 </p>
               </div>
 
-              <div className="rounded-[1rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)] px-3 py-3 text-xs leading-5 alpha-text-muted">
-                Setelah kirim, feedback akan disimpan ke <span className="font-semibold alpha-text">feedback_messages</span>.
+              <div className="rounded-[1rem] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3 text-xs leading-5 text-[var(--muted)]">
+                Setelah kirim, feedback akan disimpan ke <span className="font-semibold text-[var(--text)]">feedback_messages</span>.
                 Kalau edge function Telegram aktif, tim juga dapat notifikasi tanpa harus buka form ini satu-satu.
               </div>
 
               <div className="flex justify-end">
                 <Button
                   type="submit"
-                  className="h-11 rounded-[1rem] bg-[color:var(--alpha-highlight)] px-5 text-[color:var(--alpha-accent-contrast)] hover:opacity-95"
+                  className="h-11 rounded-[1rem] bg-[var(--accent)] px-5 text-[var(--on-accent)] hover:opacity-95"
                   disabled={isSubmitting}
                 >
                   <Send className="h-4 w-4" />

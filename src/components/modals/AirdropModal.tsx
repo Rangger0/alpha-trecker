@@ -265,13 +265,13 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
         showCloseButton={false}
         className="max-h-[90vh] max-w-[760px] overflow-y-auto border-0 bg-transparent p-0 shadow-none"
       >
-        <div className="macos-modal macos-modal-compact">
-          <div className="macos-modal-header">
+        <div className="card glossy relative">
+          <div className="flex items-start justify-between gap-3">
             <DialogHeader className="flex-1 gap-0 text-left">
-              <DialogTitle className="macos-modal-title">
+              <DialogTitle className="text-xl font-semibold text-[var(--text)]">
                 {mode === 'add' ? t('airdropModal.addTitle') : t('airdropModal.editTitle')}
               </DialogTitle>
-              <DialogDescription className="macos-modal-description">
+              <DialogDescription className="mt-1 text-sm text-[var(--muted)]">
                 {mode === 'add'
                   ? t('airdropModal.addDescription')
                   : t('airdropModal.editDescription')}
@@ -283,7 +283,7 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
                 form="airdrop-form"
                 type="submit"
                 disabled={isLoading || !projectName.trim()}
-                className="macos-btn macos-btn--primary macos-modal-submit"
+                className="btn-primary"
               >
                 {isLoading ? (
                   <>
@@ -296,7 +296,7 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
               <DialogClose asChild>
                 <button
                   type="button"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-alpha-border bg-[color:var(--alpha-surface)] alpha-text transition-[background-color,color,border-color] duration-150 hover:border-[color:var(--alpha-border-strong)] hover:bg-[color:var(--alpha-hover-soft)]"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-[background-color,color,border-color] duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]"
                   aria-label={t('common.close')}
                 >
                   <X className="h-4 w-4" />
@@ -307,14 +307,14 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
 
           <form id="airdrop-form" onSubmit={handleSubmit} className="mt-5 space-y-6 pb-6">
           
-          <div className="macos-modal-block space-y-4">
-            <h4 className="macos-modal-section-label">
+          <div className="rounded-[10px] border border-[var(--border)] bg-[var(--surface-2)] p-4 space-y-4">
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
               {t('airdropModal.section.basic')}
             </h4>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="projectName" className="macos-modal-label">
+                <Label htmlFor="projectName" className="text-[13px] font-medium text-[var(--text)]">
                   {t('airdropModal.projectName')} *
                 </Label>
                 <Input
@@ -323,12 +323,12 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
                   value={projectName}
                   onChange={(e) => setProjectName(e.target.value)}
                   required
-                  className="macos-input macos-modal-input"
+                  className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
                 />
               </div>
               
               <div className="space-y-2">
-                <Label htmlFor="projectLogo" className="macos-modal-label">
+                <Label htmlFor="projectLogo" className="text-[13px] font-medium text-[var(--text)]">
                   {t('airdropModal.projectLogo')}
                 </Label>
                 <Input
@@ -336,21 +336,21 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
                   placeholder="https://..."
                   value={projectLogo}
                   onChange={(e) => setProjectLogo(e.target.value)}
-                  className="macos-input macos-modal-input"
+                  className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="projectCategory" className="macos-modal-label">
+                <Label htmlFor="projectCategory" className="text-[13px] font-medium text-[var(--text)]">
                   Project Category *
                 </Label>
                 <Select value={projectCategory} onValueChange={(v) => setProjectCategory(v as ProjectCategory)} disabled={scope === 'nft'}>
-                  <SelectTrigger className="macos-input macos-modal-input">
+                  <SelectTrigger className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="macos-popover">
+                  <SelectContent className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
                     {(scope === 'nft' ? ['NFT'] : PROJECT_CATEGORIES.filter((category) => category !== 'NFT')).map((category) => (
                       <SelectItem 
                         key={category}
@@ -364,14 +364,14 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="farmingStrategy" className="macos-modal-label">
+                <Label htmlFor="farmingStrategy" className="text-[13px] font-medium text-[var(--text)]">
                   Farming Strategy *
                 </Label>
                 <Select value={farmingStrategy} onValueChange={(v) => setFarmingStrategy(v as FarmingStrategy)} disabled={scope === 'nft'}>
-                  <SelectTrigger className="macos-input macos-modal-input">
+                  <SelectTrigger className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="macos-popover">
+                  <SelectContent className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
                     {(scope === 'nft' ? ['Waitlist'] : FARMING_STRATEGIES.filter((strategy) => strategy !== 'Waitlist')).map((strategy) => (
                       <SelectItem
                         key={strategy}
@@ -385,14 +385,14 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
               </div>
               
               <div className="space-y-2">
-                <Label htmlFor="ecosystem" className="macos-modal-label">
+                <Label htmlFor="ecosystem" className="text-[13px] font-medium text-[var(--text)]">
                   Ecosystem
                 </Label>
                 <Select value={ecosystemId || 'none'} onValueChange={(value) => setEcosystemId(value === 'none' ? '' : value)}>
-                  <SelectTrigger id="ecosystem" className="macos-input macos-modal-input">
+                  <SelectTrigger id="ecosystem" className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
                     <SelectValue placeholder="Pilih ecosystem" />
                   </SelectTrigger>
-                  <SelectContent className="macos-popover">
+                  <SelectContent className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
                     <SelectItem value="none">No ecosystem</SelectItem>
                     {PREDEFINED_ECOSYSTEMS.map((ecosystem) => (
                       <SelectItem key={ecosystem.id} value={ecosystem.id}>
@@ -404,14 +404,14 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="status" className="macos-modal-label">
+                <Label htmlFor="status" className="text-[13px] font-medium text-[var(--text)]">
                   {t('airdropModal.status')} *
                 </Label>
                 <Select value={status} onValueChange={(v) => setStatus(v as AirdropStatus)}>
-                  <SelectTrigger className="macos-input macos-modal-input">
+                  <SelectTrigger className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="macos-popover">
+                  <SelectContent className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
                     {AIRDROP_STATUSES.map(s => (
                       <SelectItem 
                         key={s} 
@@ -425,7 +425,7 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="waitlistCount" className="macos-modal-label">
+                <Label htmlFor="waitlistCount" className="text-[13px] font-medium text-[var(--text)]">
                   Waitlist
                 </Label>
                 <Input
@@ -434,14 +434,14 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
                   placeholder="Enter waitlist count"
                   value={waitlistCount}
                   onChange={(e) => setWaitlistCount(e.target.value ? Number(e.target.value) : '')}
-                  className="macos-input macos-modal-input"
+                  className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
                   min={0}
                 />
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div className="space-y-2">
-                <Label htmlFor="funding" className="macos-modal-label">
+                <Label htmlFor="funding" className="text-[13px] font-medium text-[var(--text)]">
                   Funding
                 </Label>
                 <Input
@@ -449,19 +449,19 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
                   placeholder="$120K"
                   value={funding}
                   onChange={(e) => setFunding(e.target.value)}
-                  className="macos-input macos-modal-input"
+                  className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="potential" className="macos-modal-label">
+                <Label htmlFor="potential" className="text-[13px] font-medium text-[var(--text)]">
                   Potential Level
                 </Label>
                 <Select value={potential} onValueChange={(v) => setPotential(v as PriorityLevel)}>
-                  <SelectTrigger className="macos-input macos-modal-input">
+                  <SelectTrigger className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="macos-popover">
+                  <SelectContent className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
                     {PRIORITY_LEVELS.map((level) => (
                       <SelectItem key={level} value={level}>
                         {level}
@@ -472,28 +472,28 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
               </div>
             </div>
 
-            <div className="flex items-center gap-3 rounded-2xl border border-alpha-border bg-[color:var(--alpha-hover-soft)] p-3.5 transition-colors">
+            <div className="flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-3.5 transition-colors">
               <Checkbox
                 id="airdropConfirmed"
                 checked={airdropConfirmed}
                 onCheckedChange={(checked) => setAirdropConfirmed(Boolean(checked))}
               />
-              <Label htmlFor="airdropConfirmed" className="macos-modal-label cursor-pointer">
+              <Label htmlFor="airdropConfirmed" className="text-[13px] font-medium text-[var(--text)] cursor-pointer">
                 Airdrop Confirmed
               </Label>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div className="space-y-2">
-                <Label className="macos-modal-label flex items-center gap-2">
+                <Label className="text-[13px] font-medium text-[var(--text)] flex items-center gap-2">
                   <Flag className="w-4 h-4" />
                   {t('airdropModal.tier')}
                 </Label>
                 <Select value={priority} onValueChange={(v) => setPriority(v as PriorityLevel)}>
-                  <SelectTrigger className="macos-input macos-modal-input">
+                  <SelectTrigger className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="macos-popover">
+                  <SelectContent className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
                     {PRIORITY_LEVELS.map(p => (
                       <SelectItem 
                         key={p} 
@@ -507,7 +507,7 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="deadline" className="macos-modal-label flex items-center gap-2">
+                <Label htmlFor="deadline" className="text-[13px] font-medium text-[var(--text)] flex items-center gap-2">
                   <Calendar className="w-4 h-4" />
                   {t('airdropModal.date')}
                 </Label>
@@ -516,33 +516,33 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
                   type="date"
                   value={deadline}
                   onChange={(e) => setDeadline(e.target.value)}
-                  className="macos-input macos-modal-input"
+                  className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
                   required
                 />
-                <p className="macos-modal-note">
+                <p className="text-xs text-[var(--muted)]">
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 rounded-2xl border border-dashed border-alpha-border bg-[color:var(--alpha-hover-soft)] p-3.5 transition-colors">
+            <div className="flex items-center gap-3 rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface-2)] p-3.5 transition-colors">
               <Checkbox
                 id="isPriority"
                 checked={isPriority}
                 onCheckedChange={(checked) => setIsPriority(checked as boolean)}
               />
-              <Label htmlFor="isPriority" className="macos-modal-label cursor-pointer">
+              <Label htmlFor="isPriority" className="text-[13px] font-medium text-[var(--text)] cursor-pointer">
                 {t('airdropModal.priorityToggle')}
               </Label>
             </div>
           </div>
 
-          <div className="macos-modal-block space-y-4">
-            <h4 className="macos-modal-section-label">
+          <div className="rounded-[10px] border border-[var(--border)] bg-[var(--surface-2)] p-4 space-y-4">
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
               {t('airdropModal.section.links')}
             </h4>
             
             <div className="space-y-2">
-              <Label htmlFor="platformLink" className="macos-modal-label">
+              <Label htmlFor="platformLink" className="text-[13px] font-medium text-[var(--text)]">
                 {t('airdropModal.platformLink')}
               </Label>
               <Input
@@ -550,13 +550,13 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
                 placeholder="https://..."
                 value={platformLink}
                 onChange={(e) => setPlatformLink(e.target.value)}
-                className="macos-input macos-modal-input"
+                className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
               />
             </div>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="twitterUsername" className="macos-modal-label">
+                <Label htmlFor="twitterUsername" className="text-[13px] font-medium text-[var(--text)]">
                     X Link
                 </Label>
                 <Input
@@ -564,18 +564,18 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
                   placeholder="https://x.com/project"
                   value={twitterUsername}
                   onChange={(e) => setTwitterUsername(e.target.value)}
-                  className="macos-input macos-modal-input"
+                  className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
                 />
               </div>
 
               {submitError ? (
-                <p className="text-sm font-medium text-[color:var(--alpha-danger)]" role="alert">
+                <p className="text-sm font-medium text-[var(--danger)]" role="alert">
                   {submitError}
                 </p>
               ) : null}
               
               <div className="space-y-2">
-                <Label htmlFor="walletAddress" className="macos-modal-label">
+                <Label htmlFor="walletAddress" className="text-[13px] font-medium text-[var(--text)]">
                   {t('airdropModal.walletAddress')}
                 </Label>
                 <Input
@@ -583,13 +583,13 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
                   placeholder="0x..."
                   value={walletAddress}
                   onChange={(e) => setWalletAddress(e.target.value)}
-                  className="macos-input macos-modal-input"
+                  className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="projectEmail" className="macos-modal-label">
+              <Label htmlFor="projectEmail" className="text-[13px] font-medium text-[var(--text)]">
                 Email
               </Label>
               <Input
@@ -598,14 +598,14 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
                 placeholder="Masukkan email yang digunakan project ini"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="macos-input macos-modal-input"
+                className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
               />
             </div>
           </div>
 
         
-          <div className="macos-modal-block space-y-4">
-            <h4 className="macos-modal-section-label">
+          <div className="rounded-[10px] border border-[var(--border)] bg-[var(--surface-2)] p-4 space-y-4">
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
               {t('airdropModal.section.tasks')}
             </h4>
             
@@ -615,13 +615,13 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
                 value={newTaskTitle}
                 onChange={(e) => setNewTaskTitle(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddTask())}
-                className="macos-input macos-modal-input"
+                className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
               />
               <Button 
                 type="button" 
                 onClick={handleAddTask}
                 variant="outline"
-                className={`macos-btn macos-btn--ghost`}
+                className={`inline-flex h-10 items-center justify-center gap-2 rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--text)] transition-colors duration-150 hover:bg-[var(--surface-2)]`}
               >
                 <Plus className="h-4 w-4" />
               </Button>
@@ -632,12 +632,12 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
                 {tasks.map(task => (
                   <div 
                     key={task.id} 
-                    className="flex items-center gap-2 rounded-2xl border border-alpha-border bg-[color:var(--alpha-surface)] p-2.5"
+                    className="flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2.5"
                   >
                     <button
                       type="button"
                       onClick={() => handleToggleTask(task.id)}
-                      className={`h-4 w-4 rounded border border-alpha-border ${task.completed ? 'border-[var(--alpha-accent-from)] bg-[var(--alpha-accent-from)] text-[var(--alpha-accent-contrast)]' : ''}`}
+                      className={`h-4 w-4 rounded border border-[var(--border)] ${task.completed ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]' : ''}`}
                     >
                       {task.completed && (
                         <svg viewBox="0 0 24 24" fill="none" className={`w-full h-full`}>
@@ -645,13 +645,13 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
                         </svg>
                       )}
                     </button>
-                    <span className={`flex-1 text-sm ${task.completed ? 'line-through alpha-muted' : 'alpha-text'}`}>
+                    <span className={`flex-1 text-sm ${task.completed ? 'line-through text-[var(--muted)]' : 'text-[var(--text)]'}`}>
                       {task.title}
                     </span>
                     <button
                       type="button"
                       onClick={() => handleRemoveTask(task.id)}
-                      className={`transition-colors alpha-muted hover:text-[var(--alpha-danger)]`}
+                      className={`transition-colors text-[var(--muted)] hover:text-[var(--danger)]`}
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -662,8 +662,8 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
           </div>
 
           {/* Notes */}
-          <div className="macos-modal-block space-y-2">
-            <Label htmlFor="notes" className="macos-modal-label">
+          <div className="rounded-[10px] border border-[var(--border)] bg-[var(--surface-2)] p-4 space-y-2">
+            <Label htmlFor="notes" className="text-[13px] font-medium text-[var(--text)]">
               {t('airdropModal.notes')}
             </Label>
             <Textarea
@@ -672,7 +672,7 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               rows={4}
-              className="macos-input macos-modal-input min-h-[108px]"
+              className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)] min-h-[108px]"
             />
           </div>
           </form>

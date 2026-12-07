@@ -1,8 +1,8 @@
-// ALPHA TRACKER - Theme Context
+// ALPHA TRACKER - Theme Context (3 themes: mocha / black / cream)
 
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
-export type Theme = 'obsidian' | 'slate' | 'graphite' | 'deep-navy' | 'telegram' | 'ivory' | 'sage' | 'dark' | 'light' | 'ocean' | 'sunset';
+export type Theme = 'mocha' | 'black' | 'cream';
 
 interface ThemeContextType {
   theme: Theme;
@@ -13,24 +13,30 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 const THEME_KEY = 'alpha-tracker-theme';
-const LEGACY_THEME_KEY = 'alpha_tracker_theme';
-const LEGACY_THEME_KEY_2 = 'alpha_trecker_theme';
-const DEFAULT_THEME: Theme = 'obsidian';
+const THEME_KEY_NEW = 'alpha-theme';
+const LEGACY_THEME_KEYS = ['alpha_tracker_theme', 'alpha_trecker_theme'];
+const DEFAULT_THEME: Theme = 'mocha';
 
+export const THEMES: Theme[] = ['mocha', 'black', 'cream'];
+
+/** Map legacy theme names (pre-redesign) onto the 3 current themes. */
 const themeAliases: Record<string, Theme> = {
-  dark: 'obsidian',
-  light: 'slate',
-  ocean: 'slate',
-  sunset: 'deep-navy',
-  obsidian: 'obsidian',
-  slate: 'slate',
-  graphite: 'graphite',
-  'deep-navy': 'deep-navy',
-  telegram: 'telegram',
-  deepNavy: 'deep-navy',
-  deep_navy: 'deep-navy',
-  ivory: 'ivory',
-  sage: 'sage',
+  mocha: 'mocha',
+  black: 'black',
+  cream: 'cream',
+  obsidian: 'mocha',
+  graphite: 'mocha',
+  'deep-navy': 'mocha',
+  deepNavy: 'mocha',
+  deep_navy: 'mocha',
+  telegram: 'mocha',
+  dark: 'mocha',
+  slate: 'cream',
+  ivory: 'cream',
+  sage: 'cream',
+  light: 'cream',
+  ocean: 'cream',
+  sunset: 'mocha',
 };
 
 export const normalizeTheme = (value: string | null | undefined): Theme => {
@@ -39,34 +45,40 @@ export const normalizeTheme = (value: string | null | undefined): Theme => {
 };
 
 export const isLightTheme = (value: Theme | string | null | undefined): boolean => {
-  const canonical = normalizeTheme(String(value ?? ''));
-  return canonical === 'slate' || canonical === 'ivory' || canonical === 'sage';
+  return normalizeTheme(String(value ?? '')) === 'cream';
 };
 
 const readStoredTheme = (): Theme => {
   if (typeof window === 'undefined') return DEFAULT_THEME;
-  const stored = localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY_2);
+  const stored =
+    localStorage.getItem(THEME_KEY) ||
+    localStorage.getItem(THEME_KEY_NEW) ||
+    LEGACY_THEME_KEYS.map((key) => localStorage.getItem(key)).find(Boolean);
   return normalizeTheme(stored);
 };
 
 const applyThemeToDocument = (theme: Theme) => {
   const root = document.documentElement;
   const canonical = normalizeTheme(theme);
-  const isLightTheme = canonical === 'slate' || canonical === 'ivory' || canonical === 'sage';
+  const isLight = canonical === 'cream';
 
-  root.classList.remove('dark', 'light', 'ocean', 'sunset', 'obsidian', 'slate', 'graphite', 'deep-navy', 'telegram', 'deepNavy', 'ivory', 'sage');
+  root.classList.remove(
+    'dark', 'light', 'ocean', 'sunset',
+    'obsidian', 'slate', 'graphite', 'deep-navy', 'telegram',
+    'deepNavy', 'ivory', 'sage',
+  );
   root.classList.add(canonical);
-  root.classList.toggle('dark', !isLightTheme);
-  root.classList.toggle('light', isLightTheme);
+  root.classList.toggle('dark', !isLight);
+  root.classList.toggle('light', isLight);
   root.dataset.theme = canonical;
-  root.style.colorScheme = isLightTheme ? 'light' : 'dark';
+  root.style.colorScheme = isLight ? 'light' : 'dark';
 };
 
 const persistTheme = (theme: Theme) => {
   const canonical = normalizeTheme(theme);
   localStorage.setItem(THEME_KEY, canonical);
-  localStorage.setItem(LEGACY_THEME_KEY, canonical);
-  localStorage.removeItem(LEGACY_THEME_KEY_2);
+  localStorage.setItem(THEME_KEY_NEW, canonical);
+  LEGACY_THEME_KEYS.forEach((key) => localStorage.removeItem(key));
 };
 
 const runThemeUpdate = (update: () => void) => {
@@ -129,10 +141,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     beginThemeSwitch();
     const update = () => {
       setThemeState((current) => {
-        const themes: Theme[] = ['obsidian', 'ivory', 'slate', 'sage', 'graphite', 'deep-navy', 'telegram'];
         const canonical = normalizeTheme(current);
-        const nextIndex = (themes.indexOf(canonical) + 1) % themes.length;
-        return themes[nextIndex];
+        const nextIndex = (THEMES.indexOf(canonical) + 1) % THEMES.length;
+        return THEMES[nextIndex];
       });
     };
 

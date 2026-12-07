@@ -18,7 +18,7 @@ const codingAI: AITool[] = [
     description: "General-purpose copilot for coding, debugging, planning, and quick product thinking.",
     url: "https://chatgpt.com",
     logo: "/logos/chatgpt.png",
-    accent: "var(--alpha-text)",
+    accent: "var(--text)",
     tags: ["coding", "reasoning"],
   },
   {
@@ -26,7 +26,7 @@ const codingAI: AITool[] = [
     description: "Strong long-context assistant for refactors, writing specs, and code review.",
     url: "https://claude.ai",
     logo: "/logos/claude.png",
-    accent: "var(--alpha-chrome)",
+    accent: "var(--accent-strong)",
     tags: ["context", "review"],
   },
   {
@@ -34,7 +34,7 @@ const codingAI: AITool[] = [
     description: "Fast analysis assistant with strong document digestion for research-heavy work.",
     url: "https://kimi.moonshot.cn",
     logo: "/logos/kimi.png",
-    accent: "var(--alpha-text)",
+    accent: "var(--text)",
     tags: ["docs", "analysis"],
   },
   {
@@ -42,7 +42,7 @@ const codingAI: AITool[] = [
     description: "AI-first editor for codebase chat, edits, and workflow inside the IDE.",
     url: "https://cursor.com",
     logo: "/logos/cursor.png",
-    accent: "var(--alpha-text)",
+    accent: "var(--text)",
     tags: ["editor", "ide"],
   },
   {
@@ -50,7 +50,7 @@ const codingAI: AITool[] = [
     description: "Pair programmer for inline completion, chat, and everyday coding assist.",
     url: "https://github.com/features/copilot",
     logo: "/logos/github.png",
-    accent: "var(--alpha-text)",
+    accent: "var(--text)",
     tags: ["autocomplete", "pairing"],
   },
   {
@@ -58,7 +58,7 @@ const codingAI: AITool[] = [
     description: "Code editor with agent-style flows for planning, edits, and execution loops.",
     url: "https://windsurf.com/editor",
     logo: "/logos/windsurf.png",
-    accent: "var(--alpha-text)",
+    accent: "var(--text)",
     tags: ["editor", "agentic"],
   },
   {
@@ -66,7 +66,7 @@ const codingAI: AITool[] = [
     description: "Fast free autocomplete and chat assistant for multi-language dev work.",
     url: "https://codeium.com",
     logo: "/logos/code.png",
-    accent: "var(--alpha-text)",
+    accent: "var(--text)",
     tags: ["free", "autocomplete"],
   },
   {
@@ -74,7 +74,7 @@ const codingAI: AITool[] = [
     description: "Browser-first coding assistant for prototypes, apps, and quick product shipping.",
     url: "https://replit.com/ai",
     logo: "/logos/replit.png",
-    accent: "var(--alpha-chrome)",
+    accent: "var(--accent-strong)",
     tags: ["browser", "prototype"],
   },
 ];
@@ -85,7 +85,7 @@ const researchAI: AITool[] = [
     description: "Useful for dense reasoning, market reading, and rough technical synthesis.",
     url: "https://www.deepseek.com",
     logo: "/logos/deepseek.png",
-    accent: "var(--alpha-chrome-soft)",
+    accent: "var(--accent-soft)",
     tags: ["reasoning", "market"],
   },
   {
@@ -93,7 +93,7 @@ const researchAI: AITool[] = [
     description: "Research engine with web grounding for fast fact-finding and exploration.",
     url: "https://www.perplexity.ai",
     logo: "/logos/perplexity.png",
-    accent: "var(--alpha-text-muted)",
+    accent: "var(--muted)",
     tags: ["web", "research"],
   },
   {
@@ -101,7 +101,7 @@ const researchAI: AITool[] = [
     description: "Source-grounded workspace for studying docs, notes, transcripts, and summaries.",
     url: "https://notebooklm.google.com",
     logo: "/logos/note.png",
-    accent: "var(--alpha-text)",
+    accent: "var(--text)",
     tags: ["notes", "source-grounded"],
   },
   {
@@ -109,7 +109,7 @@ const researchAI: AITool[] = [
     description: "Fast real-time assistant that is useful for broad search and current-event context.",
     url: "https://grok.com",
     logo: "/logos/grok.png",
-    accent: "var(--alpha-text)",
+    accent: "var(--text)",
     tags: ["realtime", "search"],
   },
   {
@@ -117,7 +117,7 @@ const researchAI: AITool[] = [
     description: "Developer search assistant for debugging paths, libraries, and code explanations.",
     url: "https://phind.com",
     logo: "/logos/phind.png",
-    accent: "var(--alpha-signal)",
+    accent: "var(--accent)",
     tags: ["developer", "search"],
   },
   {
@@ -125,7 +125,7 @@ const researchAI: AITool[] = [
     description: "Search-centric assistant with privacy angle and multiple answer modes.",
     url: "https://you.com",
     logo: "/logos/you.png",
-    accent: "var(--alpha-chrome)",
+    accent: "var(--accent-strong)",
     tags: ["privacy", "search"],
   },
   {
@@ -133,7 +133,7 @@ const researchAI: AITool[] = [
     description: "Search API and research workflow focused on high-signal web retrieval.",
     url: "https://exa.ai",
     logo: "/logos/exa.png",
-    accent: "var(--alpha-chrome-soft)",
+    accent: "var(--accent-soft)",
     tags: ["retrieval", "api"],
   },
   {
@@ -141,7 +141,7 @@ const researchAI: AITool[] = [
     description: "Research assistant for reading papers, comparing evidence, and synthesis.",
     url: "https://elicit.com",
     logo: "/logos/elicit.png",
-    accent: "var(--alpha-chrome-soft)",
+    accent: "var(--accent-soft)",
     tags: ["papers", "evidence"],
   },
 ];
@@ -152,7 +152,7 @@ const agentAI: AITool[] = [
     description: "Agent platform for code tasks that can inspect, edit, and iterate on repos.",
     url: "https://openhands.dev",
     logo: "/logos/openhands.png",
-    accent: "var(--alpha-chrome-soft)",
+    accent: "var(--accent-soft)",
     tags: ["coding agent", "automation"],
   },
   {
@@ -160,7 +160,7 @@ const agentAI: AITool[] = [
     description: "Autonomous workflow runner for long-horizon tasks and chained actions.",
     url: "https://agpt.co",
     logo: "/logos/auto.png",
-    accent: "var(--alpha-text-muted)",
+    accent: "var(--muted)",
     tags: ["autonomous", "task loop"],
   },
   {
@@ -168,7 +168,7 @@ const agentAI: AITool[] = [
     description: "Multi-agent orchestration layer for role-based teams and repeatable flows.",
     url: "https://www.crewai.com",
     logo: "/logos/crew.png",
-    accent: "var(--alpha-violet)",
+    accent: "var(--accent)",
     tags: ["multi-agent", "orchestration"],
   },
   {
@@ -176,7 +176,7 @@ const agentAI: AITool[] = [
     description: "Framework for building LLM applications, tools, memory, and chains.",
     url: "https://www.langchain.com",
     logo: "/logos/langchain.png",
-    accent: "var(--alpha-chrome-soft)",
+    accent: "var(--accent-soft)",
     tags: ["framework", "llm apps"],
   },
   {
@@ -184,7 +184,7 @@ const agentAI: AITool[] = [
     description: "Graph-based runtime for stateful multi-step and multi-agent execution.",
     url: "https://www.langchain.com/langgraph",
     logo: "/logos/lang.png",
-    accent: "var(--alpha-chrome-soft)",
+    accent: "var(--accent-soft)",
     tags: ["stateful", "graph"],
   },
   {
@@ -192,7 +192,7 @@ const agentAI: AITool[] = [
     description: "Microsoft framework for agent conversations, tooling, and structured execution.",
     url: "https://microsoft.github.io/autogen/stable/",
     logo: "/logos/ag.png",
-    accent: "var(--alpha-chrome-soft)",
+    accent: "var(--accent-soft)",
     tags: ["framework", "microsoft"],
   },
   {
@@ -200,7 +200,7 @@ const agentAI: AITool[] = [
     description: "Visual builder for chatflows, agent graphs, and internal AI automation.",
     url: "https://flowiseai.com",
     logo: "/logos/flowise.png",
-    accent: "var(--alpha-chrome-soft)",
+    accent: "var(--accent-soft)",
     tags: ["visual", "builder"],
   },
   {
@@ -208,7 +208,7 @@ const agentAI: AITool[] = [
     description: "Platform to ship AI apps, workflows, agents, and internal copilots faster.",
     url: "https://dify.ai",
     logo: "/logos/dify.png",
-    accent: "var(--alpha-chrome-soft)",
+    accent: "var(--accent-soft)",
     tags: ["workflow", "app platform"],
   },
 ];
@@ -234,7 +234,7 @@ const aiSections = [
     title: "Coding & Development",
     note: "Editors, copilots, dan assistants buat ngoding lebih cepat dan lebih rapi.",
     icon: Code,
-    iconClassName: "border border-alpha-border bg-[color:var(--alpha-hover-soft)] text-[var(--alpha-highlight)]",
+    iconClassName: "border border-[var(--border)] bg-[var(--surface-2)] text-[var(--accent)]",
     tools: codingAI,
   },
   {
@@ -242,7 +242,7 @@ const aiSections = [
     title: "Research & Analysis",
     note: "Stack buat cari context, baca source, dan bantu screening project lebih cepat.",
     icon: Brain,
-    iconClassName: "border border-alpha-border bg-[color:var(--alpha-hover-soft)] text-[var(--alpha-highlight)]",
+    iconClassName: "border border-[var(--border)] bg-[var(--surface-2)] text-[var(--accent)]",
     tools: researchAI,
   },
   {
@@ -250,14 +250,14 @@ const aiSections = [
     title: "AI Agents",
     note: "Framework dan platform agentic buat workflow yang lebih otomatis dan repeatable.",
     icon: Terminal,
-    iconClassName: "border border-alpha-border bg-[color:var(--alpha-hover-soft)] text-[var(--alpha-highlight)]",
+    iconClassName: "border border-[var(--border)] bg-[var(--surface-2)] text-[var(--accent)]",
     tools: agentAI,
   },
 ] as const;
 
 export function AIToolsPage() {
   const { theme } = useTheme();
-  const isDark = theme === "dark";
+  const isDark = theme !== "cream";
   const totalTools = aiSections.reduce((sum, section) => sum + section.tools.length, 0);
 
   const renderToolCard = (tool: AITool, index: number) => (
@@ -273,16 +273,16 @@ export function AIToolsPage() {
         } as CSSProperties
       }
       className={`
-        macos-premium-card macos-card-entry group relative block min-h-[136px] overflow-hidden rounded-[1.35rem] p-4
-        transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-lg
+        card  group relative block min-h-[136px] overflow-hidden rounded-[1.35rem] p-4
+        transition-all duration-200 ease-out
         ${isDark
-          ? "bg-[var(--alpha-surface)] border-[var(--alpha-border)] hover:border-[var(--alpha-border-strong)]"
-          : "bg-[var(--alpha-panel)] border-[var(--alpha-border)] hover:border-[var(--alpha-border-strong)]"}
+          ? "bg-[var(--surface)] border-[var(--border)] hover:border-[var(--border-strong)]"
+          : "bg-[var(--surface)] border-[var(--border)] hover:border-[var(--border-strong)]"}
       `}
     >
       <div
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{ background: `linear-gradient(135deg, ${getAccentGlow(tool.accent)} 0%, transparent 54%)` }}
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+        style={{ background: getAccentGlow(tool.accent) }}
       />
 
       <div className="relative z-10 flex h-full flex-col">
@@ -290,8 +290,8 @@ export function AIToolsPage() {
           <div
             className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl border text-sm font-semibold uppercase tracking-[0.18em] ${
               isDark
-                ? "border-[var(--alpha-border)] bg-[color:var(--alpha-hover-soft)]"
-                : "border-[var(--alpha-border)] bg-[color:var(--alpha-hover-soft)]"
+                ? "border-[var(--border)] bg-[var(--surface-2)]"
+                : "border-[var(--border)] bg-[var(--surface-2)]"
             }`}
             style={{ color: tool.accent }}
           >
@@ -318,13 +318,13 @@ export function AIToolsPage() {
 
           <div className="min-w-0 flex-1">
             <div className="flex items-start justify-between gap-2">
-              <h3 className="truncate text-[15px] font-semibold alpha-text">{tool.name}</h3>
+              <h3 className="truncate text-[15px] font-semibold text-[var(--text)]">{tool.name}</h3>
               <ArrowUpRight
-                className="mt-0.5 h-4 w-4 flex-shrink-0 opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
+                className="mt-0.5 h-4 w-4 flex-shrink-0 opacity-0 transition-all duration-200 group-group-hover:translate-x-0.5 group-hover:opacity-100"
                 style={{ color: tool.accent }}
               />
             </div>
-            <p className="mt-1.5 line-clamp-2 text-[12px] leading-5 alpha-text-muted">{tool.description}</p>
+            <p className="mt-1.5 line-clamp-2 text-[12px] leading-5 text-[var(--muted)]">{tool.description}</p>
           </div>
         </div>
 
@@ -333,8 +333,8 @@ export function AIToolsPage() {
             <span
               key={tag}
               className={`rounded-full border px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] ${
-                "border-[var(--alpha-border)] bg-[color:var(--alpha-hover-soft)]"
-              } alpha-text-muted`}
+                "border-[var(--border)] bg-[var(--surface-2)]"
+              } text-[var(--muted)]`}
             >
               {tag}
             </span>
@@ -342,7 +342,7 @@ export function AIToolsPage() {
         </div>
 
         <div
-          className="absolute bottom-0 left-0 h-[2px] w-0 transition-all duration-500 group-hover:w-full"
+          className="absolute bottom-0 left-0 h-[2px] w-0 transition-all duration-200 group-hover:w-full"
           style={{ background: tool.accent }}
         />
       </div>
@@ -351,37 +351,37 @@ export function AIToolsPage() {
 
   return (
     <DashboardLayout disableMonochrome>
-      <div className="macos-root macos-page-shell">
-        <section className="macos-page-header macos-animate-up">
+      <div className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8">
+        <section className="mb-6">
           <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px] xl:items-end">
             <div>
-              <div className="macos-page-kicker">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
                 <Brain className="h-3.5 w-3.5" />
                 AI Stack
               </div>
-              <h1 className="macos-page-title">AI Tools</h1>
-              <p className="macos-page-subtitle">
+              <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--text)]">AI Tools</h1>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
                 Stack AI yang lebih lengkap buat coding, research, dan workflow agentic. Saya isi section-nya
                 biar nggak ada slot kosong dan lebih enak dipakai sebagai command center harian.
               </p>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="macos-card rounded-[1.2rem] px-4 py-3">
-                <p className="text-[10px] uppercase tracking-[0.2em] alpha-text-muted">Total tools</p>
-                <p className="mt-2 text-[1.55rem] font-semibold alpha-text">{totalTools}</p>
+              <div className="card glossy rounded-[1.2rem] px-4 py-3">
+                <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">Total tools</p>
+                <p className="mt-2 text-[1.55rem] font-semibold text-[var(--text)]">{totalTools}</p>
               </div>
-              <div className="macos-card rounded-[1.2rem] px-4 py-3">
-                <p className="text-[10px] uppercase tracking-[0.2em] alpha-text-muted">Categories</p>
-                <p className="mt-2 text-[1.55rem] font-semibold alpha-text">{aiSections.length}</p>
+              <div className="card glossy rounded-[1.2rem] px-4 py-3">
+                <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">Categories</p>
+                <p className="mt-2 text-[1.55rem] font-semibold text-[var(--text)]">{aiSections.length}</p>
               </div>
-              <div className="macos-card rounded-[1.2rem] px-4 py-3">
-                <p className="text-[10px] uppercase tracking-[0.2em] alpha-text-muted">Coding stack</p>
-                <p className="mt-2 text-[1.55rem] font-semibold alpha-text">{codingAI.length}</p>
+              <div className="card glossy rounded-[1.2rem] px-4 py-3">
+                <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">Coding stack</p>
+                <p className="mt-2 text-[1.55rem] font-semibold text-[var(--text)]">{codingAI.length}</p>
               </div>
-              <div className="macos-card rounded-[1.2rem] px-4 py-3">
-                <p className="text-[10px] uppercase tracking-[0.2em] alpha-text-muted">Agent builders</p>
-                <p className="mt-2 text-[1.55rem] font-semibold alpha-text">{agentAI.length}</p>
+              <div className="card glossy rounded-[1.2rem] px-4 py-3">
+                <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">Agent builders</p>
+                <p className="mt-2 text-[1.55rem] font-semibold text-[var(--text)]">{agentAI.length}</p>
               </div>
             </div>
           </div>
@@ -400,19 +400,19 @@ export function AIToolsPage() {
                     </div>
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-[var(--alpha-signal)]">
+                        <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">
                           {section.title}
                         </h2>
-                        <span className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] alpha-text-muted">
+                        <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">
                           {section.tools.length} tools
                         </span>
                       </div>
-                      <p className="mt-1 text-sm alpha-text-muted">{section.note}</p>
+                      <p className="mt-1 text-sm text-[var(--muted)]">{section.note}</p>
                     </div>
                   </div>
 
-                  <div className="inline-flex items-center gap-2 rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.2em] alpha-text-muted">
-                    <Sparkles className="h-3.5 w-3.5 text-[color:var(--alpha-highlight)]" />
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">
+                    <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" />
                     Curated stack
                   </div>
                 </div>
@@ -431,20 +431,20 @@ export function AIToolsPage() {
         </div>
 
         <section className="mt-8">
-          <div className="macos-card flex flex-col gap-3 rounded-[1.4rem] p-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="card glossy flex flex-col gap-3 rounded-[1.4rem] p-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)] text-[color:var(--alpha-highlight)]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent-soft)] text-[var(--accent)]">
                 <Bot className="h-4 w-4" />
               </div>
               <div>
-                <p className="text-[10px] uppercase tracking-[0.2em] alpha-text-muted">Workflow note</p>
-                <p className="mt-1 text-sm leading-6 alpha-text-muted">
+                <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">Workflow note</p>
+                <p className="mt-1 text-sm leading-6 text-[var(--muted)]">
                   Pakai kombinasi satu editor AI, satu research engine, dan satu agent framework biar halaman ini
                   jadi stack operasional, bukan cuma bookmark list.
                 </p>
               </div>
             </div>
-            <span className="rounded-full border border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[color:var(--alpha-highlight)]">
+            <span className="rounded-full border border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">
               Ready to use
             </span>
           </div>

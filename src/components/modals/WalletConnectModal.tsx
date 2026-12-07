@@ -19,7 +19,7 @@ export const WalletConnectModal: React.FC<WalletConnectModalProps> = ({ isOpen, 
   const [chain, setChain] = useState('eth');
   const [error, setError] = useState('');
 
-  const isDark = theme === 'dark';
+  const isDark = theme !== 'cream';
 
   const validateAddress = (addr: string) => {
     return /^0x[a-fA-F0-9]{40}$/.test(addr);
@@ -54,34 +54,34 @@ export const WalletConnectModal: React.FC<WalletConnectModalProps> = ({ isOpen, 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       <div 
-        className="absolute inset-0 bg-[color:var(--alpha-overlay)]"
+        className="absolute inset-0 bg-black/60"
         onClick={onClose}
       />
-      <div className={`relative z-10 w-full max-w-md rounded-lg border shadow-2xl ${
+      <div className={`relative z-10 w-full max-w-md rounded-lg border shadow-[var(--shadow-sm)] ${
         isDark 
-          ? 'bg-[var(--alpha-surface)] border-[var(--alpha-border)] shadow-[0_0_50px_var(--alpha-signal-glow)]' 
-          : 'bg-[var(--alpha-panel)] border-[var(--alpha-border)] shadow-[var(--alpha-shadow-strong)]'
+          ? 'bg-[var(--surface)] border-[var(--border)] shadow-[var(--shadow-sm)]' 
+          : 'bg-[var(--surface)] border-[var(--border)] shadow-[var(--shadow-sm)]'
       }`}>
         {/* Header */}
         <div className={`flex items-center justify-between p-4 border-b ${
-          isDark ? 'border-[var(--alpha-border)]' : 'border-[var(--alpha-border)]'
+          isDark ? 'border-[var(--border)]' : 'border-[var(--border)]'
         }`}>
           <div className="flex items-center gap-3">
             <div className={`w-10 h-10 rounded flex items-center justify-center border ${
               isDark 
-                ? 'bg-[var(--alpha-signal-soft)] border-[var(--alpha-signal)] text-[var(--alpha-signal)]' 
-                : 'bg-[var(--alpha-signal-soft)] border-[var(--alpha-signal)] text-[var(--alpha-signal)]'
+                ? 'bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--accent)]' 
+                : 'bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--accent)]'
             }`}>
               <Wallet className="w-5 h-5" />
             </div>
             <div>
               <h2 className={`font-mono font-bold ${
-                isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'
+                isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'
               }`}>
                 {isDark ? 'CONNECT_WALLET.exe' : 'Connect Wallet'}
               </h2>
               <p className={`font-mono text-xs ${
-                isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
               }`}>
                 {isDark ? 'Initialize wallet connection...' : 'Add a new wallet to track'}
               </p>
@@ -91,8 +91,8 @@ export const WalletConnectModal: React.FC<WalletConnectModalProps> = ({ isOpen, 
             onClick={onClose}
             className={`p-2 rounded transition-colors ${
               isDark 
-                ? 'text-[var(--alpha-text-muted)] hover:bg-[var(--alpha-hover-soft)] hover:text-[var(--alpha-text)]' 
-                : 'text-[var(--alpha-text-muted)] hover:bg-[var(--alpha-hover-soft)] hover:text-[var(--alpha-text)]'
+                ? 'text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]' 
+                : 'text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'
             }`}
           >
             <X className="w-5 h-5" />
@@ -104,7 +104,7 @@ export const WalletConnectModal: React.FC<WalletConnectModalProps> = ({ isOpen, 
           <form onSubmit={handleSubmit} className="space-y-3">
             <div>
               <label className={`block font-mono text-xs mb-1.5 ${
-                isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
               }`}>
                 WALLET ADDRESS *
               </label>
@@ -115,8 +115,8 @@ export const WalletConnectModal: React.FC<WalletConnectModalProps> = ({ isOpen, 
                 onChange={(e) => setAddress(e.target.value)}
                 className={`font-mono text-sm border ${
                   isDark 
-                    ? 'bg-[var(--alpha-surface-strong)] border-[var(--alpha-border)] text-[var(--alpha-text)] placeholder:text-[var(--alpha-text-muted)] focus:border-[var(--alpha-signal)]' 
-                    : 'bg-[var(--alpha-surface-soft)] border-[var(--alpha-border)] text-[var(--alpha-text)] focus:border-[var(--alpha-signal)]'
+                    ? 'bg-[var(--bg)] border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--accent)]' 
+                    : 'bg-[var(--surface-2)] border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)]'
                 }`}
               />
             </div>
@@ -124,7 +124,7 @@ export const WalletConnectModal: React.FC<WalletConnectModalProps> = ({ isOpen, 
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className={`block font-mono text-xs mb-1.5 ${
-                  isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                  isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
                 }`}>
                   LABEL (OPTIONAL)
                 </label>
@@ -135,14 +135,14 @@ export const WalletConnectModal: React.FC<WalletConnectModalProps> = ({ isOpen, 
                   onChange={(e) => setLabel(e.target.value)}
                   className={`font-mono text-sm border ${
                     isDark 
-                      ? 'bg-[var(--alpha-surface-strong)] border-[var(--alpha-border)] text-[var(--alpha-text)] placeholder:text-[var(--alpha-text-muted)] focus:border-[var(--alpha-signal)]' 
-                      : 'bg-[var(--alpha-surface-soft)] border-[var(--alpha-border)] text-[var(--alpha-text)] focus:border-[var(--alpha-signal)]'
+                      ? 'bg-[var(--bg)] border-[var(--border)] text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--accent)]' 
+                      : 'bg-[var(--surface-2)] border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)]'
                   }`}
                 />
               </div>
               <div>
                 <label className={`block font-mono text-xs mb-1.5 ${
-                  isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                  isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
                 }`}>
                   CHAIN *
                 </label>
@@ -151,8 +151,8 @@ export const WalletConnectModal: React.FC<WalletConnectModalProps> = ({ isOpen, 
                   onChange={(e) => setChain(e.target.value)}
                   className={`w-full h-10 px-3 rounded-md font-mono text-sm border ${
                     isDark 
-                      ? 'bg-[var(--alpha-surface-strong)] border-[var(--alpha-border)] text-[var(--alpha-text)] focus:border-[var(--alpha-signal)]' 
-                      : 'bg-[var(--alpha-surface-soft)] border-[var(--alpha-border)] text-[var(--alpha-text)] focus:border-[var(--alpha-signal)]'
+                      ? 'bg-[var(--bg)] border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)]' 
+                      : 'bg-[var(--surface-2)] border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)]'
                   }`}
                 >
                   <option value="eth">Ethereum</option>
@@ -166,7 +166,7 @@ export const WalletConnectModal: React.FC<WalletConnectModalProps> = ({ isOpen, 
 
             {error && (
               <p className={`font-mono text-xs ${
-                isDark ? 'text-[var(--alpha-danger)]' : 'text-[var(--alpha-danger)]'
+                isDark ? 'text-[var(--danger)]' : 'text-[var(--danger)]'
               }`}>
                 {error}
               </p>
@@ -176,8 +176,8 @@ export const WalletConnectModal: React.FC<WalletConnectModalProps> = ({ isOpen, 
               type="submit"
               className={`w-full font-mono border-2 ${
                 isDark 
-                  ? 'bg-[var(--alpha-signal)] text-[var(--alpha-accent-contrast)] border-[var(--alpha-signal)] hover:bg-[var(--alpha-signal-press)] hover:shadow-[0_0_20px_var(--alpha-signal-glow)]' 
-                  : 'bg-[var(--alpha-signal)] text-[var(--alpha-accent-contrast)] border-[var(--alpha-signal)] hover:bg-[var(--alpha-signal-press)]'
+                  ? 'bg-[var(--accent)] text-[var(--on-accent)] border-[var(--accent)] hover:bg-[var(--accent-strong)] ' 
+                  : 'bg-[var(--accent)] text-[var(--on-accent)] border-[var(--accent)] hover:bg-[var(--accent-strong)]'
               }`}
             >
               <Wallet className="h-4 w-4 mr-2" />
@@ -188,10 +188,10 @@ export const WalletConnectModal: React.FC<WalletConnectModalProps> = ({ isOpen, 
           {/* Connected Wallets List */}
           {wallets.length > 0 && (
             <div className={`border-t pt-4 ${
-              isDark ? 'border-[var(--alpha-border)]' : 'border-[var(--alpha-border)]'
+              isDark ? 'border-[var(--border)]' : 'border-[var(--border)]'
             }`}>
               <h3 className={`font-mono text-xs mb-3 ${
-                isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'
+                isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'
               }`}>
                 CONNECTED_WALLETS ({wallets.length})
               </h3>
@@ -201,26 +201,26 @@ export const WalletConnectModal: React.FC<WalletConnectModalProps> = ({ isOpen, 
                     key={wallet.address}
                     className={`flex items-center justify-between p-2 rounded border ${
                       isDark 
-                        ? 'bg-[var(--alpha-surface-strong)] border-[var(--alpha-border)]' 
-                        : 'bg-[var(--alpha-surface-soft)] border-[var(--alpha-border)]'
+                        ? 'bg-[var(--bg)] border-[var(--border)]' 
+                        : 'bg-[var(--surface-2)] border-[var(--border)]'
                     }`}
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <div className={`w-2 h-2 rounded-full flex-shrink-0 ${
-                        wallet.chain === 'eth' ? 'bg-[color:var(--alpha-main)]' :
-                        wallet.chain === 'bsc' ? 'bg-[color:var(--alpha-highlight)]' :
-                        wallet.chain === 'polygon' ? 'bg-[color:var(--alpha-highlight)]' :
-                        'bg-[var(--alpha-signal)]'
+                        wallet.chain === 'eth' ? 'bg-[var(--accent)]' :
+                        wallet.chain === 'bsc' ? 'bg-[var(--accent)]' :
+                        wallet.chain === 'polygon' ? 'bg-[var(--accent)]' :
+                        'bg-[var(--accent)]'
                       }`} />
                       <span className={`font-mono text-sm truncate ${
-                        isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'
+                        isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'
                       }`}>
                         {wallet.label || `${wallet.address.slice(0, 6)}...${wallet.address.slice(-4)}`}
                       </span>
                       <span className={`font-mono text-xs px-1.5 py-0.5 rounded ${
                         isDark 
-                          ? 'bg-[var(--alpha-surface-strong)] text-[var(--alpha-text-muted)]' 
-                          : 'bg-[var(--alpha-surface-soft)] text-[var(--alpha-text-muted)]'
+                          ? 'bg-[var(--bg)] text-[var(--muted)]' 
+                          : 'bg-[var(--surface-2)] text-[var(--muted)]'
                       }`}>
                         {wallet.chain.toUpperCase()}
                       </span>
@@ -229,8 +229,8 @@ export const WalletConnectModal: React.FC<WalletConnectModalProps> = ({ isOpen, 
                       onClick={() => removeWallet(wallet.address)}
                       className={`p-1.5 rounded transition-colors ${
                         isDark 
-                          ? 'text-[var(--alpha-danger)] hover:bg-[var(--alpha-danger-soft)]' 
-                          : 'text-[var(--alpha-danger)] hover:bg-[var(--alpha-danger-soft)]'
+                          ? 'text-[var(--danger)] hover:bg-[color-mix(in_srgb,_var(--danger)_12%,_transparent)]' 
+                          : 'text-[var(--danger)] hover:bg-[color-mix(in_srgb,_var(--danger)_12%,_transparent)]'
                       }`}
                     >
                       <Trash2 className="w-4 h-4" />

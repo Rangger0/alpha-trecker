@@ -159,16 +159,16 @@ export function EcosystemPage() {
 
   return (
     <DashboardLayout disableMonochrome>
-      <div className="macos-root macos-page-shell">
-        <div className="macos-page-header macos-animate-up">
+      <div className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8">
+        <div className="mb-6">
           <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_440px] xl:items-end">
             <div>
-              <div className="macos-page-kicker">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
                 <ArrowUpRight className="h-3.5 w-3.5" />
                 Ecosystem atlas
               </div>
-              <h1 className="macos-page-title">Ecosystems</h1>
-              <p className="macos-page-subtitle">
+              <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--text)]">Ecosystems</h1>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
                 Overview of blockchain ecosystems and the projects you are actively monitoring.
               </p>
             </div>
@@ -184,14 +184,14 @@ export function EcosystemPage() {
                 return (
                   <div
                     key={card.label}
-                    className="macos-card macos-card-entry rounded-[1.25rem] px-4 py-3"
+                    className="card glossy rounded-[1.25rem] px-4 py-3"
                     style={{ '--mac-delay': `${index * 40}ms` } as MacDelayStyle}
                   >
                     <div className="flex items-center justify-between">
-                      <p className="text-[10px] uppercase tracking-[0.22em] alpha-text-muted">{card.label}</p>
-                      <Icon className="h-4 w-4 alpha-text-muted" />
+                      <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--muted)]">{card.label}</p>
+                      <Icon className="h-4 w-4 text-[var(--muted)]" />
                     </div>
-                    <p className="mt-2 text-2xl font-semibold alpha-text">{card.value}</p>
+                    <p className="mt-2 text-2xl font-semibold text-[var(--text)]">{card.value}</p>
                   </div>
                 );
               })}
@@ -200,15 +200,15 @@ export function EcosystemPage() {
         </div>
 
         {featuredEcosystem ? (
-          <section className="eco-hero">
+          <section className="card glossy p-6">
             <div className="grid gap-5 xl:grid-cols-[minmax(0,1.15fr)_380px] xl:items-stretch">
               <div>
-                <div className="eco-chip">
-                  <Sparkles className="h-3.5 w-3.5 text-[color:var(--alpha-text-muted)]" />
+                <div className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--muted)]">
+                  <Sparkles className="h-3.5 w-3.5 text-[var(--muted)]" />
                   Focus ecosystem
                 </div>
                 <div className="mt-4 flex items-start gap-4">
-                  <div className="eco-logo-lg">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-2)]">
                     {featuredEcosystem.logo && !logoError[featuredEcosystem.id] ? (
                       <img
                         src={featuredEcosystem.logo}
@@ -220,20 +220,20 @@ export function EcosystemPage() {
                         }
                       />
                     ) : (
-                      <span className="text-lg font-semibold alpha-text">
+                      <span className="text-lg font-semibold text-[var(--text)]">
                         {featuredEcosystem.icon || featuredEcosystem.name[0]?.toUpperCase()}
                       </span>
                     )}
                   </div>
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-2xl font-semibold alpha-text">{featuredEcosystem.name}</h2>
-                      <span className="eco-pill">
+                      <h2 className="text-2xl font-semibold text-[var(--text)]">{featuredEcosystem.name}</h2>
+                      <span className="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text)]">
                         @{featuredEcosystem.twitterHandle}
                       </span>
                     </div>
-                    <p className="mt-2 text-sm leading-6 alpha-text-muted">{featuredEcosystem.description}</p>
-                    <p className="mt-3 max-w-2xl text-sm leading-6 alpha-text">
+                    <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{featuredEcosystem.description}</p>
+                    <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--text)]">
                       {featuredEcosystem.pulseNote}
                     </p>
                     <div className="mt-4 flex flex-wrap gap-2">
@@ -241,13 +241,13 @@ export function EcosystemPage() {
                         featuredEcosystem.projectNames.map((project) => (
                           <span
                             key={project}
-                            className="rounded-full border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.14em] alpha-text-muted"
+                            className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]"
                           >
                             {project}
                           </span>
                         ))
                       ) : (
-                        <span className="rounded-full border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.14em] alpha-text-muted">
+                        <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">
                           Watchlist lane
                         </span>
                       )}
@@ -257,28 +257,28 @@ export function EcosystemPage() {
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
-                <div className="eco-block sm:col-span-2">
+                <div className="card p-4 sm:col-span-2">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="text-[10px] uppercase tracking-[0.18em] alpha-text-muted">Completion rhythm</p>
+                      <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">Completion rhythm</p>
                       <div className="mt-2 flex items-end gap-3">
-                        <p className="text-[2.45rem] font-semibold leading-none alpha-text">
+                        <p className="text-[2.45rem] font-semibold leading-none text-[var(--text)]">
                           {featuredEcosystem.stats.progress}%
                         </p>
-                        <p className="pb-1 text-sm alpha-text-muted">{featuredEcosystem.heat}</p>
+                        <p className="pb-1 text-sm text-[var(--muted)]">{featuredEcosystem.heat}</p>
                       </div>
                     </div>
 
-                    <span className="eco-pill">
+                    <span className="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text)]">
                       {featuredEcosystem.statusLabel}
                     </span>
                   </div>
 
-                  <div className="eco-progress">
-                    <div className="eco-progress__bar" style={{ width: `${featuredEcosystem.stats.progress}%` } as CSSProperties} />
+                  <div className="relative h-2 w-full overflow-hidden rounded bg-[var(--surface-2)]">
+                    <div className="h-full rounded bg-[var(--muted)] transition-[width] duration-200" style={{ width: `${featuredEcosystem.stats.progress}%` } as CSSProperties} />
                   </div>
 
-                  <p className="mt-4 text-sm leading-6 alpha-text-muted">
+                  <p className="mt-4 text-sm leading-6 text-[var(--muted)]">
                     {featuredEcosystem.stats.count > 0
                       ? `${featuredEcosystem.stats.completedTasks} dari ${featuredEcosystem.stats.totalTasks} task sudah aktif di chain ini.`
                       : 'Belum ada task yang aktif, jadi chain ini masih aman buat mode watchlist.'}
@@ -291,9 +291,9 @@ export function EcosystemPage() {
                   { label: 'Lead lane', value: featuredEcosystem.leadLane },
                   { label: 'Mode', value: featuredEcosystem.statusLabel },
                 ].map((item) => (
-                  <div key={item.label} className="eco-mini">
-                    <p className="text-[9px] uppercase tracking-[0.18em] alpha-text-muted">{item.label}</p>
-                    <p className="mt-2 text-base font-semibold alpha-text">{item.value}</p>
+                  <div key={item.label} className="rounded-[10px] border border-[var(--border)] bg-[var(--surface-2)] p-3">
+                    <p className="text-[9px] uppercase tracking-[0.18em] text-[var(--muted)]">{item.label}</p>
+                    <p className="mt-2 text-base font-semibold text-[var(--text)]">{item.value}</p>
                   </div>
                 ))}
               </div>
@@ -301,7 +301,7 @@ export function EcosystemPage() {
           </section>
         ) : null}
 
-        <div className="mb-5 macos-card rounded-[1.35rem] p-4">
+        <div className="mb-5 card glossy rounded-[1.35rem] p-4">
           <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
             <div className="flex flex-wrap gap-2">
               {filters.map((filter) => (
@@ -311,8 +311,8 @@ export function EcosystemPage() {
                   onClick={() => setStatusFilter(filter.id)}
                   className={`rounded-full border px-3 py-1.5 text-[11px] font-mono uppercase tracking-[0.2em] transition-colors duration-150 ${
                     statusFilter === filter.id
-                      ? 'border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)] text-[color:var(--alpha-highlight)]'
-                      : 'border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] alpha-text-muted hover:border-[color:var(--alpha-border-strong)] hover:text-[color:var(--alpha-text)]'
+                      ? 'border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                      : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]'
                   }`}
                 >
                   {filter.label}
@@ -320,8 +320,8 @@ export function EcosystemPage() {
               ))}
             </div>
 
-            <label className="flex h-12 w-full items-center gap-3 rounded-[1.1rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] px-4 xl:max-w-[360px]">
-              <Search className="h-4 w-4 shrink-0 alpha-text-muted" />
+            <label className="flex h-12 w-full items-center gap-3 rounded-[1.1rem] border border-[var(--border)] bg-[var(--surface)] px-4 xl:max-w-[360px]">
+              <Search className="h-4 w-4 shrink-0 text-[var(--muted)]" />
               <Input
                 placeholder="Cari ecosystem atau project..."
                 value={searchQuery}
@@ -338,14 +338,13 @@ export function EcosystemPage() {
               key={ecosystem.id}
               type="button"
               onClick={() => navigate(`/ecosystem/${ecosystem.id}`)}
-              className="eco-card"
+              className="card glossy relative block overflow-hidden p-4 text-left transition-colors duration-200 hover:border-[var(--border-strong)]"
               style={{ '--mac-delay': `${index * 24}ms` } as CSSProperties}
             >
-              <div className="eco-card__halo" />
 
-              <div className="eco-card__header">
+              <div className="flex items-start justify-between gap-2.5">
                 <div className="flex min-w-0 items-start gap-3">
-                  <div className="eco-logo">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-[var(--border)] bg-[var(--surface-2)]">
                     {ecosystem.logo && !logoError[ecosystem.id] ? (
                       <img
                         src={ecosystem.logo}
@@ -357,61 +356,61 @@ export function EcosystemPage() {
                         }
                       />
                     ) : (
-                      <span className="text-sm font-semibold alpha-text">
+                      <span className="text-sm font-semibold text-[var(--text)]">
                         {ecosystem.icon || ecosystem.name[0]?.toUpperCase()}
                       </span>
                     )}
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <h3 className="truncate text-xl font-semibold alpha-text">{ecosystem.name}</h3>
-                      <ArrowUpRight className="h-4 w-4 shrink-0 opacity-0 transition-opacity duration-150 group-hover:opacity-100 alpha-text" />
+                      <h3 className="truncate text-xl font-semibold text-[var(--text)]">{ecosystem.name}</h3>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 opacity-0 transition-opacity duration-150 group-hover:opacity-100 text-[var(--text)]" />
                     </div>
-                    <p className="mt-0.5 text-[10px] font-mono uppercase tracking-[0.2em] alpha-text-muted">
+                    <p className="mt-0.5 text-[10px] font-mono uppercase tracking-[0.2em] text-[var(--muted)]">
                       @{ecosystem.twitterHandle}
                     </p>
                   </div>
                 </div>
 
-                <span className="eco-pill">
+                <span className="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text)]">
                   {ecosystem.statusLabel}
                 </span>
               </div>
 
-              <p className="mt-3 line-clamp-2 text-sm leading-6 alpha-text-muted">{ecosystem.description}</p>
+              <p className="mt-3 line-clamp-2 text-sm leading-6 text-[var(--muted)]">{ecosystem.description}</p>
 
-              <div className="eco-metrics">
+              <div className="mt-1.5 flex items-start justify-between gap-3">
                 <div>
-                  <p className="eco-label">Completion rhythm</p>
+                  <p className="text-[8px] uppercase tracking-[0.18em] text-[var(--muted)]">Completion rhythm</p>
                   <div className="mt-1 flex items-end gap-3">
-                    <p className="text-[2.25rem] font-semibold leading-none alpha-text">
+                    <p className="text-[2.25rem] font-semibold leading-none text-[var(--text)]">
                       {ecosystem.stats.progress}%
                     </p>
-                    <p className="pb-1 text-sm alpha-text-muted">{ecosystem.heat}</p>
+                    <p className="pb-1 text-sm text-[var(--muted)]">{ecosystem.heat}</p>
                   </div>
-                  <div className="eco-progress mt-3">
-                    <div className="eco-progress__bar" style={{ width: `${ecosystem.stats.progress}%` } as CSSProperties} />
+                  <div className="relative h-2 w-full overflow-hidden rounded bg-[var(--surface-2)] mt-3">
+                    <div className="h-full rounded bg-[var(--muted)] transition-[width] duration-200" style={{ width: `${ecosystem.stats.progress}%` } as CSSProperties} />
                   </div>
                 </div>
 
-                <div className="eco-metric-pill">
-                  <p className="eco-label">Projects linked</p>
-                  <p className="text-xl font-semibold alpha-text">
+                <div className="min-w-[108px] rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-2.5 text-right">
+                  <p className="text-[8px] uppercase tracking-[0.18em] text-[var(--muted)]">Projects linked</p>
+                  <p className="text-xl font-semibold text-[var(--text)]">
                     {ecosystem.stats.count}
                   </p>
                 </div>
               </div>
 
-              <p className="mt-3 text-sm leading-6 alpha-text-muted">{ecosystem.pulseNote}</p>
+              <p className="mt-3 text-sm leading-6 text-[var(--muted)]">{ecosystem.pulseNote}</p>
 
               <div className="mt-3 grid grid-cols-2 gap-2.5">
                 {[
                   { label: 'Tasks', value: `${ecosystem.stats.completedTasks}/${ecosystem.stats.totalTasks}` },
                   { label: 'Lead lane', value: ecosystem.leadLane },
                 ].map((item) => (
-                  <div key={item.label} className="eco-mini">
-                    <p className="eco-label">{item.label}</p>
-                    <p className="mt-1 truncate text-sm font-semibold alpha-text">{item.value}</p>
+                  <div key={item.label} className="rounded-[10px] border border-[var(--border)] bg-[var(--surface-2)] p-3">
+                    <p className="text-[8px] uppercase tracking-[0.18em] text-[var(--muted)]">{item.label}</p>
+                    <p className="mt-1 truncate text-sm font-semibold text-[var(--text)]">{item.value}</p>
                   </div>
                 ))}
               </div>
@@ -421,23 +420,23 @@ export function EcosystemPage() {
                   ecosystem.projectNames.map((project) => (
                     <span
                       key={project}
-                      className="eco-chip subtle"
+                      className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--muted)]"
                     >
                       {project}
                     </span>
                   ))
                 ) : (
-                  <span className="eco-chip subtle">
+                  <span className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--muted)]">
                     No linked projects yet
                   </span>
                 )}
               </div>
 
               <div className="mt-4 flex items-center justify-between text-sm">
-                <span className="alpha-text-muted">
+                <span className="text-[var(--muted)]">
                   {ecosystem.stats.count > 0 ? `${ecosystem.statusLabel} cluster` : ecosystem.heat}
                 </span>
-                <span className="inline-flex items-center gap-1 font-medium alpha-text">
+                <span className="inline-flex items-center gap-1 font-medium text-[var(--text)]">
                   Open ecosystem
                   <ChevronRight className="h-4 w-4" />
                 </span>
@@ -447,11 +446,11 @@ export function EcosystemPage() {
         </div>
 
         {filteredEcosystems.length === 0 ? (
-          <div className="macos-empty-state mt-5 flex min-h-[220px] items-center justify-center p-6">
+          <div className="card mt-5 flex min-h-[220px] items-center justify-center p-6">
             <div className="text-center">
-              <Layers3 className="mx-auto h-10 w-10 text-[color:var(--alpha-text-muted)]" />
-              <p className="mt-4 text-lg font-semibold alpha-text">Tidak ada ecosystem yang cocok</p>
-              <p className="mt-2 text-sm alpha-text-muted">Coba ganti status filter atau keyword pencarian.</p>
+              <Layers3 className="mx-auto h-10 w-10 text-[var(--muted)]" />
+              <p className="mt-4 text-lg font-semibold text-[var(--text)]">Tidak ada ecosystem yang cocok</p>
+              <p className="mt-2 text-sm text-[var(--muted)]">Coba ganti status filter atau keyword pencarian.</p>
             </div>
           </div>
         ) : null}
