@@ -16,6 +16,7 @@ const THEME_OPTIONS: { id: Theme; label: string }[] = [
   { id: 'cream', label: 'Cream' },
   { id: 'matcha', label: 'Matcha' },
   { id: 'matcha-dark', label: 'Matcha Dark' },
+  { id: 'bloomberg', label: 'Bloomberg' },
 ];
 
 export function AuthLayout({ children, title, subtitle, features }: AuthLayoutProps) {
