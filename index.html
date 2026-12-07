@@ -17,12 +17,12 @@
           localStorage.getItem('alpha_tracker_theme') ||
           localStorage.getItem('alpha_trecker_theme') ||
           'mocha';
-        var mapped = { mocha: 'mocha', black: 'black', cream: 'cream', obsidian: 'mocha', graphite: 'mocha', 'deep-navy': 'mocha', telegram: 'mocha', dark: 'mocha', slate: 'cream', ivory: 'cream', sage: 'cream', light: 'cream', ocean: 'cream', sunset: 'mocha' }[stored] || 'mocha';
+        var mapped = { mocha: 'mocha', black: 'black', cream: 'cream', matcha: 'matcha', obsidian: 'mocha', graphite: 'mocha', 'deep-navy': 'mocha', telegram: 'mocha', dark: 'mocha', slate: 'cream', ivory: 'cream', sage: 'cream', light: 'cream', ocean: 'cream', sunset: 'mocha' }[stored] || 'mocha';
         document.documentElement.dataset.theme = mapped;
-        document.documentElement.classList.remove('dark', 'light', 'ocean', 'sunset', 'obsidian', 'slate', 'graphite', 'deep-navy', 'telegram', 'ivory', 'sage');
+        document.documentElement.classList.remove('dark', 'light', 'ocean', 'sunset', 'obsidian', 'slate', 'graphite', 'deep-navy', 'telegram', 'ivory', 'sage', 'matcha');
         document.documentElement.classList.add(mapped);
-        if (mapped !== 'cream') document.documentElement.classList.add('dark');
-        document.documentElement.style.colorScheme = mapped === 'cream' ? 'light' : 'dark';
+        if (mapped !== 'cream' && mapped !== 'matcha') document.documentElement.classList.add('dark');
+        document.documentElement.style.colorScheme = (mapped === 'cream' || mapped === 'matcha') ? 'light' : 'dark';
       })();
     </script>
 

@@ -26,7 +26,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useI18n } from "@/contexts/LanguageContext";
-import { useTheme } from "@/contexts/ThemeContext";
+import { isLightTheme, useTheme } from "@/contexts/ThemeContext";
 import { useAirdrops } from "@/hooks/use-airdrops";
 import { useAirdropRewards } from "@/hooks/use-airdrop-rewards";
 import { supabase } from "@/lib/supabase";
@@ -75,7 +75,7 @@ export function CalculatorPage() {
     formatNumber,
     translateOption,
   } = useI18n();
-  const isDark = theme !== "cream";
+  const isDark = !isLightTheme(theme);
   const { airdrops, loading: loadingAirdrops, refetch: refetchAirdrops } = useAirdrops();
   const {
     rewardMap,

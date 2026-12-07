@@ -1,5 +1,5 @@
 import React from 'react';
-import { useTheme } from '@/contexts/ThemeContext';
+import { isLightTheme, useTheme } from '@/contexts/ThemeContext';
 import { Card, CardContent } from '@/components/ui/card';
 import { 
   TrendingUp, 
@@ -47,7 +47,7 @@ export const PortfolioChart: React.FC = () => {
   const { theme } = useTheme();
   const data = MOCK_PORTFOLIO_DATA;
 
-  const isDark = theme !== 'cream';
+  const isDark = !isLightTheme(theme);
 
   const maxValue = Math.max(...data.history.map(h => h.value));
   const minValue = Math.min(...data.history.map(h => h.value));

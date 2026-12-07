@@ -1,8 +1,8 @@
-// ALPHA TRACKER - Theme Context (3 themes: mocha / black / cream)
+// ALPHA TRACKER - Theme Context (4 themes: mocha / black / cream / matcha)
 
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
-export type Theme = 'mocha' | 'black' | 'cream';
+export type Theme = 'mocha' | 'black' | 'cream' | 'matcha';
 
 interface ThemeContextType {
   theme: Theme;
@@ -17,13 +17,14 @@ const THEME_KEY_NEW = 'alpha-theme';
 const LEGACY_THEME_KEYS = ['alpha_tracker_theme', 'alpha_trecker_theme'];
 const DEFAULT_THEME: Theme = 'mocha';
 
-export const THEMES: Theme[] = ['mocha', 'black', 'cream'];
+export const THEMES: Theme[] = ['mocha', 'black', 'cream', 'matcha'];
 
-/** Map legacy theme names (pre-redesign) onto the 3 current themes. */
+/** Map legacy theme names (pre-redesign) onto the 4 current themes. */
 const themeAliases: Record<string, Theme> = {
   mocha: 'mocha',
   black: 'black',
   cream: 'cream',
+  matcha: 'matcha',
   obsidian: 'mocha',
   graphite: 'mocha',
   'deep-navy': 'mocha',
@@ -45,7 +46,7 @@ export const normalizeTheme = (value: string | null | undefined): Theme => {
 };
 
 export const isLightTheme = (value: Theme | string | null | undefined): boolean => {
-  return normalizeTheme(String(value ?? '')) === 'cream';
+  return ['cream', 'matcha'].includes(normalizeTheme(String(value ?? '')));
 };
 
 const readStoredTheme = (): Theme => {
@@ -60,12 +61,12 @@ const readStoredTheme = (): Theme => {
 const applyThemeToDocument = (theme: Theme) => {
   const root = document.documentElement;
   const canonical = normalizeTheme(theme);
-  const isLight = canonical === 'cream';
+  const isLight = canonical === 'cream' || canonical === 'matcha';
 
   root.classList.remove(
     'dark', 'light', 'ocean', 'sunset',
     'obsidian', 'slate', 'graphite', 'deep-navy', 'telegram',
-    'deepNavy', 'ivory', 'sage',
+    'deepNavy', 'ivory', 'sage', 'matcha',
   );
   root.classList.add(canonical);
   root.classList.toggle('dark', !isLight);
