@@ -30,19 +30,22 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
     setSidebarOpen((prev) => !prev);
   };
 
+  const docked = isDesktop && sidebarOpen;
+
   return (
-    <div className="h-full min-h-0 overflow-hidden" style={{ background: 'var(--bg)', color: 'var(--text)' }}>
+    <div className="flex h-full min-h-0 flex-col overflow-hidden lg:flex-row" style={{ background: 'var(--bg)', color: 'var(--text)' }}>
       <Sidebar
         open={sidebarOpen}
         onClose={closeSidebar}
         isDesktop={isDesktop}
+        docked={docked}
       />
 
       <TopBar
         onToggleSidebar={toggleSidebar}
       />
 
-      <main className="w-full overflow-hidden pt-14 sm:pt-[60px] lg:pt-16">
+      <main className="w-full min-w-0 overflow-hidden pt-14 sm:pt-[60px] lg:w-auto lg:flex-1 lg:pt-16">
         <div className="relative z-[1] h-[calc(100dvh-76px)] w-full px-2 pb-2 pt-2 sm:px-3 sm:pb-3 sm:pt-3 lg:px-4 lg:pb-4 lg:pt-4">
           <div className="card glossy h-full overflow-hidden">
             <div

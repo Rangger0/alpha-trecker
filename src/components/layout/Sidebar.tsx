@@ -39,6 +39,9 @@ interface SidebarProps {
   open: boolean;
   onClose: () => void;
   isDesktop: boolean;
+  /** On desktop, an open sidebar is docked in-flow (pushes content aside)
+      instead of floating over it. On mobile it stays an overlay drawer. */
+  docked: boolean;
 }
 
 interface PreferenceButtonProps {
@@ -60,6 +63,7 @@ const THEME_OPTIONS: { id: Theme; label: string }[] = [
   { id: "black", label: "Black" },
   { id: "cream", label: "Cream" },
   { id: "matcha", label: "Matcha" },
+  { id: "matcha-dark", label: "Matcha Dark" },
 ];
 
 function PreferenceButton({ active, icon: Icon, label, onClick }: PreferenceButtonProps) {
@@ -104,7 +108,7 @@ function PreferenceGroup({ icon: Icon, label, value, children }: PreferenceGroup
   );
 }
 
-export function Sidebar({ open, onClose, isDesktop }: SidebarProps) {
+export function Sidebar({ open, onClose, isDesktop, docked }: SidebarProps) {
   const { logout, isAuthenticated, session } = useAuth();
   const { theme, setTheme } = useTheme();
   const { language, setLanguage, t } = useI18n();
@@ -206,7 +210,23 @@ export function Sidebar({ open, onClose, isDesktop }: SidebarProps) {
     };
   }, [open]);
 
-  const panelStyle: CSSProperties = isDesktop
+  // Docked (desktop, open): the sidebar is an in-flow flex item that pushes
+  // the content aside instead of floating over it. Its top edge aligns with
+  // the main content card (64px fixed top bar + 16px content padding = 80px).
+  // Otherwise it stays a fixed overlay drawer (mobile, or desktop closed).
+  const panelStyle: CSSProperties = docked
+    ? {
+        position: "relative",
+        width: 264,
+        flexShrink: 0,
+        alignSelf: "stretch",
+        marginTop: 80,
+        marginBottom: 16,
+        marginLeft: 16,
+        transform: "none",
+        opacity: 1,
+      }
+    : isDesktop
     ? {
         top: 16,
         left: 16,
@@ -226,18 +246,25 @@ export function Sidebar({ open, onClose, isDesktop }: SidebarProps) {
 
   return (
     <>
-      <div
-        aria-hidden={!open}
-        onClick={open ? onClose : undefined}
-        className={`fixed inset-0 z-[40] transition-opacity duration-200 ${
-          open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
-        }`}
-        style={{ background: "var(--overlay)" }}
-      />
+      {/* Dismissible backdrop — mobile drawer only. On desktop the sidebar
+          is docked in-flow when open, so there is nothing to dismiss and
+          the content stays fully interactive. */}
+      {!isDesktop ? (
+        <div
+          aria-hidden={!open}
+          onClick={open ? onClose : undefined}
+          className={`fixed inset-0 z-[40] transition-opacity duration-200 ${
+            open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+          }`}
+          style={{ background: "var(--overlay)" }}
+        />
+      ) : null}
 
       <aside
-        className={`card fixed z-[50] flex flex-col overflow-hidden transition-[transform,opacity] duration-200 ease-out ${
-          open ? "pointer-events-auto" : "pointer-events-none"
+        className={`card flex flex-col overflow-hidden transition-[transform,opacity] duration-200 ease-out ${
+          docked
+            ? "relative z-auto pointer-events-auto"
+            : `fixed z-[50] ${open ? "pointer-events-auto" : "pointer-events-none"}`
         }`}
         style={panelStyle}
       >

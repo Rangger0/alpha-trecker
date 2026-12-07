@@ -1,8 +1,8 @@
 /* ==========================================================================
    ALPHA TRACKER — SINGLE TOKEN SYSTEM
    --------------------------------------------------------------------------
-   The only theme stylesheet. Four themes, selected via
-   html[data-theme="mocha" | "black" | "cream" | "matcha"] (default: mocha).
+   The only theme stylesheet. Five themes, selected via
+   html[data-theme="mocha" | "black" | "cream" | "matcha" | "matcha-dark"] (default: mocha).
    All theme colors come from the --* variables below — no hardcoded theme
    hex anywhere else. Flat design: 1px borders, small shadow, no
    backdrop-blur, no webfonts (system font stacks only).
@@ -190,6 +190,47 @@ html[data-theme="matcha"] {
   --info-rgb: 74 122 140;
 }
 
+html[data-theme="matcha-dark"] {
+  color-scheme: dark;
+
+  --bg: #10160f;
+  --surface: #161e14;
+  --surface-2: #1d2718;
+  --surface-3: #26301f;
+  --border: #2c3826;
+  --border-strong: #3d4c34;
+  --text: #e9efe2;
+  --muted: #9aa78c;
+  --accent: #8ba573;
+  --accent-strong: #a4bd8d;
+  --on-accent: #141b10;
+  --accent-soft: rgba(139, 165, 115, 0.14);
+  --success: #7fb685;
+  --warning: #d9a441;
+  --danger: #d96a5f;
+  --info: #8fb8c9;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --radius: 10px;
+
+  --gloss: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 45%);
+  --overlay: rgba(0, 0, 0, 0.6);
+
+  --bg-rgb: 16 22 15;
+  --surface-rgb: 22 30 20;
+  --surface-2-rgb: 29 39 24;
+  --surface-3-rgb: 38 48 31;
+  --border-rgb: 44 56 38;
+  --text-rgb: 233 239 226;
+  --muted-rgb: 154 167 140;
+  --accent-rgb: 139 165 115;
+  --accent-strong-rgb: 164 189 141;
+  --on-accent-rgb: 20 27 16;
+  --success-rgb: 127 182 133;
+  --warning-rgb: 217 164 65;
+  --danger-rgb: 217 106 95;
+  --info-rgb: 143 184 201;
+}
+
 /* ===============================
    2. LEGACY --alpha-* VARIABLE MAPPING
    Pages and shadcn ui components outside the redesign scope still read
@@ -273,6 +314,12 @@ html[data-theme="matcha"] {
   --alpha-hover-soft: rgba(44, 51, 36, 0.05);
   --alpha-shadow-inset: inset 0 1px 2px rgba(50, 70, 40, 0.08);
   --alpha-danger-press: color-mix(in srgb, var(--danger) 88%, #000000);
+}
+
+html[data-theme="matcha-dark"] {
+  --alpha-hover-soft: rgba(233, 239, 226, 0.05);
+  --alpha-shadow-inset: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+  --alpha-danger-press: color-mix(in srgb, var(--danger) 85%, #000000);
 }
 
 /* ===============================
@@ -809,7 +856,7 @@ select,
   text-decoration: underline;
 }
 
-/* Theme switcher (4 options) — used in the sidebar and on auth pages. */
+/* Theme switcher (5 options) — used in the sidebar and on auth pages. */
 .theme-switcher {
   display: inline-flex;
   gap: 0.35rem;
