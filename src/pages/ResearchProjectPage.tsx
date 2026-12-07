@@ -36,7 +36,7 @@ export function ResearchProjectPage() {
 
   return (
     <DashboardLayout>
-      <div className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8">
+      <div className="w-full px-4 py-6 sm:px-6 lg:px-8">
         <section className="mb-6">
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px] xl:items-end">
             <div>

@@ -151,7 +151,7 @@ export function DeployToolsPage() {
 
   return (
     <DashboardLayout disableMonochrome>
-      <div className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8">
+      <div className="w-full px-4 py-6 sm:px-6 lg:px-8">
         <div className="mb-6">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
             <Rocket className="h-3.5 w-3.5" />

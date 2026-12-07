@@ -120,7 +120,7 @@ export function ProjectTableContainer({
   }, [airdrops, filters]);
 
   return (
-    <div className="mx-auto w-full max-w-[calc(100vw-32px)] space-y-3 md:max-w-[calc(100vw-48px)] xl:max-w-[1500px] min-[1600px]:max-w-[1800px] min-[1920px]:max-w-[calc(100vw-48px)]">
+    <div className="w-full space-y-3">
       <ProjectFilterBar
         filters={filters}
         onFiltersChange={setFilters}
