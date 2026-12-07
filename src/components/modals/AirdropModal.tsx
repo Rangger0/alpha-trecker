@@ -263,9 +263,9 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent
         showCloseButton={false}
-        className="max-h-[90vh] max-w-[880px] overflow-y-auto border-0 bg-transparent p-0 shadow-none"
+        className="max-h-[90vh] max-w-[min(1200px,94vw)] overflow-y-auto border-0 bg-transparent p-0 shadow-none sm:!max-w-[min(1200px,94vw)]"
       >
-        <div className="card glossy relative p-5 sm:p-6">
+        <div className="card glossy relative p-6 sm:p-8">
           <div className="flex items-start justify-between gap-3">
             <DialogHeader className="flex-1 gap-0 text-left">
               <DialogTitle className="text-xl font-semibold text-[var(--text)]">
@@ -311,10 +311,10 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
             </p>
           ) : null}
 
-          <form id="airdrop-form" onSubmit={handleSubmit} className="mt-6 space-y-8">
+          <form id="airdrop-form" onSubmit={handleSubmit} className="mt-8 space-y-10">
 
             {/* INFORMASI DASAR */}
-            <section className="space-y-5">
+            <section className="space-y-6">
               <div className="flex items-center gap-3">
                 <h4 className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                   {t('airdropModal.section.basic')}
@@ -322,7 +322,7 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
                 <div className="h-px flex-1 bg-[var(--border)]" />
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 <div className="space-y-2">
                   <Label htmlFor="projectName" className="text-[13px] font-medium text-[var(--text)]">
                     {t('airdropModal.projectName')} <span className="text-[var(--danger)]">*</span>
@@ -516,7 +516,7 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 <div className="flex min-h-10 items-center gap-3 rounded-[10px] border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5">
                   <Checkbox
                     id="airdropConfirmed"
@@ -542,7 +542,7 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
             </section>
 
             {/* TAUTAN */}
-            <section className="space-y-5">
+            <section className="space-y-6">
               <div className="flex items-center gap-3">
                 <h4 className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                   {t('airdropModal.section.links')}
@@ -563,7 +563,7 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
                 />
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="twitterUsername" className="text-[13px] font-medium text-[var(--text)]">
                     X Link
@@ -607,7 +607,7 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
             </section>
 
             {/* TUGAS */}
-            <section className="space-y-5">
+            <section className="space-y-6">
               <div className="flex items-center gap-3">
                 <h4 className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                   {t('airdropModal.section.tasks')}
@@ -668,7 +668,7 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
             </section>
 
             {/* CATATAN */}
-            <section className="space-y-5">
+            <section className="space-y-6">
               <div className="flex items-center gap-3">
                 <h4 className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
                   {t('airdropModal.notes')}
