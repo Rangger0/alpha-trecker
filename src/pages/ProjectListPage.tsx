@@ -106,23 +106,23 @@ export function ProjectListPage() {
 
   return (
     <DashboardLayout disableMonochrome>
-      <div className="macos-root macos-page-shell">
-        <header className="macos-page-header macos-animate-up">
-          <div className="macos-page-kicker">
+      <div className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8">
+        <header className="mb-6">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
             <List className="h-3.5 w-3.5" />
             Workspace directory
           </div>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h1 className="macos-page-title">Project List</h1>
-              <p className="macos-page-subtitle">
+              <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--text)]">Project List</h1>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
                 Semua project dalam satu daftar kerja. Cari, filter, edit, hapus, dan tandai prioritas dari sini.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setIsAddModalOpen(true)}
-              className="macos-btn macos-btn--primary inline-flex h-10 items-center justify-center gap-2 rounded-[0.9rem] px-4 text-[11px] font-semibold uppercase tracking-[0.16em]"
+              className="btn-primary inline-flex h-10 items-center justify-center gap-2 rounded-[0.9rem] px-4 text-[11px] font-semibold uppercase tracking-[0.16em]"
             >
               <Plus className="h-4 w-4" />
               Add Project

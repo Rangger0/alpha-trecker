@@ -9,27 +9,25 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="manifest" href="/manifest.json" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-
     <script>
       (function() {
         globalThis.__DEFINES__ = globalThis.__DEFINES__ || {};
-        const saved = localStorage.getItem('alpha-tracker-theme') ||
+        var stored = localStorage.getItem('alpha-tracker-theme') ||
+          localStorage.getItem('alpha-theme') ||
           localStorage.getItem('alpha_tracker_theme') ||
           localStorage.getItem('alpha_trecker_theme') ||
-          'obsidian';
-        const parsed = { dark: 'obsidian', light: 'slate', ocean: 'slate', sunset: 'deep-navy', obsidian: 'obsidian', slate: 'slate', graphite: 'graphite', 'deep-navy': 'deep-navy', telegram: 'telegram' }[saved] || 'obsidian';
-        document.documentElement.dataset.theme = parsed;
-        document.documentElement.classList.remove('dark', 'light', 'ocean', 'sunset', 'obsidian', 'slate', 'graphite', 'deep-navy', 'telegram');
-        document.documentElement.classList.add(parsed);
-        document.documentElement.style.colorScheme = 'dark';
+          'mocha';
+        var mapped = { mocha: 'mocha', black: 'black', cream: 'cream', obsidian: 'mocha', graphite: 'mocha', 'deep-navy': 'mocha', telegram: 'mocha', dark: 'mocha', slate: 'cream', ivory: 'cream', sage: 'cream', light: 'cream', ocean: 'cream', sunset: 'mocha' }[stored] || 'mocha';
+        document.documentElement.dataset.theme = mapped;
+        document.documentElement.classList.remove('dark', 'light', 'ocean', 'sunset', 'obsidian', 'slate', 'graphite', 'deep-navy', 'telegram', 'ivory', 'sage');
+        document.documentElement.classList.add(mapped);
+        if (mapped !== 'cream') document.documentElement.classList.add('dark');
+        document.documentElement.style.colorScheme = mapped === 'cream' ? 'light' : 'dark';
       })();
     </script>
 
     <style>
-      html { background: #0d0f12; }
+      html { background: #171310; }
       body { margin: 0; min-height: 100vh; }
       #root { min-height: 100vh; }
     </style>

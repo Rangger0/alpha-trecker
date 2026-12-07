@@ -39,7 +39,6 @@ const lazyDefault = <T extends ComponentType<unknown>>(loader: () => Promise<{ d
   return Component;
 };
 
-const LandingPage = lazyNamed(() => import('@/pages/LandingPage'), 'LandingPage');
 const AuthPage = lazyNamed(() => import('@/pages/AuthPage'), 'AuthPage');
 const LoginPage = lazyNamed(() => import('@/pages/LoginPage'), 'LoginPage');
 const RegisterPage = lazyNamed(() => import('@/pages/RegisterPage'), 'RegisterPage');
@@ -223,9 +222,7 @@ function AppRoutes() {
         <Suspense fallback={<AppLoader />}>
           <Routes>
           <Route element={<GuestRuntimeShell />}>
-            <Route path="/" element={
-              <PageTransition><LandingPage /></PageTransition>
-            } />
+            <Route path="/" element={<Navigate to="/login" replace />} />
           </Route>
 
           <Route element={<GuestRuntimeShell />}>

@@ -1,8 +1,8 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, type CSSProperties, type ReactNode } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useI18n } from "@/contexts/LanguageContext";
-import { useTheme } from "@/contexts/ThemeContext";
+import { useTheme, type Theme } from "@/contexts/ThemeContext";
 import { isFeedbackInboxOwner } from "@/lib/feedback-access";
 import {
   ArrowLeftRight,
@@ -19,7 +19,6 @@ import {
   Image,
   LogIn,
   LogOut,
-  Moon,
   Palette,
   Radio,
   Rocket,
@@ -40,10 +39,6 @@ interface SidebarProps {
   open: boolean;
   onClose: () => void;
   isDesktop: boolean;
-  topOffset: number;
-  bottomOffset: number;
-  leftOffset: number;
-  width: number;
 }
 
 interface PreferenceButtonProps {
@@ -60,17 +55,24 @@ interface PreferenceGroupProps {
   children: ReactNode;
 }
 
+const THEME_OPTIONS: { id: Theme; label: string }[] = [
+  { id: "mocha", label: "Mocha" },
+  { id: "black", label: "Black" },
+  { id: "cream", label: "Cream" },
+];
+
 function PreferenceButton({ active, icon: Icon, label, onClick }: PreferenceButtonProps) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`flex flex-1 items-center justify-center gap-1.5 rounded-full border px-3 py-2 text-[11px] font-display font-semibold transition-all duration-200 ${
-        active
-          ? "border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight)] text-[color:var(--alpha-accent-contrast)] shadow-[var(--alpha-shadow)]"
-          : "border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] alpha-text hover:bg-[color:var(--alpha-hover-soft)]"
-      }`}
+      className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-[11px] font-semibold transition-colors duration-150"
+      style={{
+        borderColor: active ? "transparent" : "var(--border)",
+        background: active ? "var(--accent)" : "var(--surface-2)",
+        color: active ? "var(--on-accent)" : "var(--text)",
+      }}
     >
       {Icon ? <Icon className="h-3.5 w-3.5" /> : null}
       <span>{label}</span>
@@ -81,25 +83,19 @@ function PreferenceButton({ active, icon: Icon, label, onClick }: PreferenceButt
 function PreferenceGroup({ icon: Icon, label, value, children }: PreferenceGroupProps) {
   return (
     <div
-      className="rounded-[1.15rem] border p-3"
-      style={{
-        borderColor: "color-mix(in srgb, var(--alpha-border) 88%, transparent)",
-        background: "color-mix(in srgb, var(--alpha-surface) 82%, transparent)",
-      }}
+      className="rounded-[10px] border p-3"
+      style={{ borderColor: "var(--border)", background: "var(--surface-2)" }}
     >
       <div className="mb-3 flex items-center gap-3">
         <div
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border"
-          style={{
-            borderColor: "color-mix(in srgb, var(--alpha-border) 90%, transparent)",
-            background: "color-mix(in srgb, var(--alpha-hover-soft) 72%, transparent)",
-          }}
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border"
+          style={{ borderColor: "var(--border)", background: "var(--surface-3)" }}
         >
-          <Icon className="h-4 w-4 alpha-text" />
+          <Icon className="h-4 w-4" style={{ color: "var(--text)" }} />
         </div>
         <div className="min-w-0">
-          <p className="text-sm font-semibold alpha-text">{label}</p>
-          <p className="text-[11px] alpha-text-muted">{value}</p>
+          <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>{label}</p>
+          <p className="text-[11px]" style={{ color: "var(--muted)" }}>{value}</p>
         </div>
       </div>
       <div className="grid grid-cols-2 gap-2">{children}</div>
@@ -107,25 +103,9 @@ function PreferenceGroup({ icon: Icon, label, value, children }: PreferenceGroup
   );
 }
 
-export function Sidebar({
-  open,
-  onClose,
-  isDesktop,
-  leftOffset,
-  width,
-}: SidebarProps) {
+export function Sidebar({ open, onClose, isDesktop }: SidebarProps) {
   const { logout, isAuthenticated, session } = useAuth();
   const { theme, setTheme } = useTheme();
-  const normalizeTheme = (value: string) => {
-    if (value === 'obsidian' || value === 'dark') return 'obsidian';
-    if (value === 'slate' || value === 'light' || value === 'ocean') return 'slate';
-    if (value === 'graphite') return 'graphite';
-    if (value === 'deep-navy' || value === 'sunset') return 'deep-navy';
-    if (value === 'telegram') return 'telegram';
-    if (value === 'ivory') return 'ivory';
-    if (value === 'sage') return 'sage';
-    return 'obsidian';
-  };
   const { language, setLanguage, t } = useI18n();
   const location = useLocation();
   const showFeedbackInbox = isFeedbackInboxOwner(session?.user?.email);
@@ -194,23 +174,8 @@ export function Sidebar({
   const isLinkActive = (to: string) =>
     location.pathname === to || (to !== "/" && location.pathname.startsWith(`${to}/`));
 
-  const getEntryStyle = (delay: number) => ({
-    transitionDelay: open ? `${delay}ms` : "0ms",
-  });
-
-  const currentThemeLabel = {
-    obsidian: "Obsidian",
-    slate: "Slate",
-    graphite: "Graphite",
-    'deep-navy': "Deep Navy",
-    telegram: "Telegram",
-    ivory: "Ivory",
-    sage: "Sage",
-    dark: "Obsidian",
-    light: "Slate",
-    ocean: "Slate",
-    sunset: "Deep Navy",
-  }[normalizeTheme(theme)];
+  const currentThemeLabel =
+    THEME_OPTIONS.find((option) => option.id === theme)?.label ?? "Mocha";
   const currentLanguageLabel = language.toUpperCase();
 
   useEffect(() => {
@@ -226,26 +191,6 @@ export function Sidebar({
     return () => window.removeEventListener("keydown", handleEscape);
   }, [onClose, open]);
 
-  const panelStyle = isDesktop
-    ? {
-        top: "max(24px, calc((100dvh - 780px) / 2))",
-        left: `${leftOffset}px`,
-        width: `${width}px`,
-        height: "min(780px, calc(100dvh - 48px))",
-        borderColor: "var(--alpha-shell-border)",
-        transform: open ? "translate3d(0, 0, 0) scale(1)" : "translate3d(calc(-100% - 28px), 0, 0) scale(0.96)",
-        opacity: open ? 1 : 0,
-      }
-    : {
-        top: "max(20px, calc((100dvh - 780px) / 2))",
-        left: "12px",
-        width: "min(340px, calc(100vw - 24px))",
-        height: "min(780px, calc(100dvh - 40px))",
-        borderColor: "var(--alpha-shell-border)",
-        transform: open ? "translate3d(0, 0, 0) scale(1)" : "translate3d(calc(-100% - 24px), 0, 0) scale(0.96)",
-        opacity: open ? 1 : 0,
-      };
-
   useEffect(() => {
     // prevent body from scrolling while the sidebar is open
     const prev = document.body.style.overflow;
@@ -260,51 +205,66 @@ export function Sidebar({
     };
   }, [open]);
 
+  const panelStyle: CSSProperties = isDesktop
+    ? {
+        top: 16,
+        left: 16,
+        bottom: 16,
+        width: 264,
+        transform: open ? "translateX(0)" : "translateX(calc(-100% - 20px))",
+        opacity: open ? 1 : 0,
+      }
+    : {
+        top: 12,
+        left: 12,
+        bottom: 12,
+        width: "min(340px, calc(100vw - 24px))",
+        transform: open ? "translateX(0)" : "translateX(calc(-100% - 16px))",
+        opacity: open ? 1 : 0,
+      };
+
   return (
     <>
       <div
         aria-hidden={!open}
         onClick={open ? onClose : undefined}
-        className={`alpha-sidebar-backdrop fixed inset-0 z-[40] backdrop-blur-[3px] transition-[opacity,backdrop-filter] duration-300 ease-out ${
+        className={`fixed inset-0 z-[40] transition-opacity duration-200 ${
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}
-        style={{ background: "color-mix(in srgb, var(--alpha-overlay) 72%, transparent)" }}
+        style={{ background: "var(--overlay)" }}
       />
 
       <aside
-        className={`alpha-sidebar-panel fixed z-[50] flex flex-col macos-panel overflow-hidden rounded-[1.65rem] border will-change-transform transition-[transform,opacity,box-shadow] duration-300 [transition-timing-function:cubic-bezier(.22,1,.36,1)] ${
+        className={`card fixed z-[50] flex flex-col overflow-hidden transition-[transform,opacity] duration-200 ease-out ${
           open ? "pointer-events-auto" : "pointer-events-none"
         }`}
-        onPointerMove={(e) => e.stopPropagation()}
-        onMouseMove={(e) => e.stopPropagation()}
-        style={{
-          ...panelStyle,
-          transitionDuration: "420ms",
-          background: "color-mix(in srgb, var(--alpha-shell-gradient) 88%, var(--alpha-surface) 12%)",
-          borderColor: "var(--alpha-shell-border)",
-          backdropFilter: "blur(24px) saturate(1.35)",
-          WebkitBackdropFilter: "blur(24px) saturate(1.35)",
-          boxShadow: open ? "0 28px 80px rgba(0, 0, 0, 0.38), 0 4px 18px rgba(0, 0, 0, 0.16)" : "0 16px 40px rgba(0, 0, 0, 0.18)",
-        }}
+        style={panelStyle}
       >
         <div
           className="flex h-16 flex-shrink-0 items-center justify-between border-b px-4"
-          style={{ borderColor: "var(--alpha-border)" }}
+          style={{ borderColor: "var(--border)" }}
         >
-          <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="Alpha Tracker" className="alpha-brand-logo h-8 w-8" />
-            <span className="font-display text-[1.06rem] font-bold alpha-text tracking-[-0.04em]">
-              ALPHA<span className="alpha-text-muted">_TRACKER</span>
+          <div className="flex items-center gap-2.5">
+            <span
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-sm font-extrabold"
+              style={{ background: "var(--accent)", color: "var(--on-accent)" }}
+              aria-hidden="true"
+            >
+              A
+            </span>
+            <span className="text-[1.05rem] font-bold tracking-[-0.04em]" style={{ color: "var(--text)" }}>
+              ALPHA<span style={{ color: "var(--muted)" }}>_TRACKER</span>
             </span>
           </div>
 
           <button
             onClick={onClose}
-            className="rounded-md p-1 transition-colors duration-150 hover:bg-[color:var(--alpha-hover-soft)]"
+            className="rounded-lg p-1.5 transition-colors duration-150"
+            style={{ color: "var(--text)" }}
             type="button"
             aria-label={t("common.close")}
           >
-            <X className="h-5 w-5 alpha-text" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
@@ -313,39 +273,33 @@ export function Sidebar({
             {sections.map((section, sectionIndex) => (
               <div key={section.id} className="space-y-0.5">
                 {sectionIndex > 0 ? (
-                  <div className="my-3 border-t" style={{ borderColor: "var(--alpha-border)" }} />
+                  <div className="my-3 border-t" style={{ borderColor: "var(--border)" }} />
                 ) : null}
 
                 <p
-                  className={`px-3 pb-1 text-[10px] font-display font-bold uppercase tracking-[0.22em] text-[color:var(--alpha-accent)] transition-[opacity,transform] duration-300 [transition-timing-function:cubic-bezier(.22,1,.36,1)] ${
-                    open ? "translate-x-0 opacity-100" : "-translate-x-3 opacity-0"
-                  }`}
-                  style={getEntryStyle(sectionIndex * 45)}
+                  className="px-3 pb-1 text-[10px] font-bold uppercase tracking-[0.22em]"
+                  style={{ color: "var(--accent)" }}
                 >
                   {section.title}
                 </p>
 
-                {section.links.map((link, linkIndex) => {
+                {section.links.map((link) => {
                   const isActive = isLinkActive(link.to);
-                  const delay = sectionIndex * 45 + linkIndex * 28 + 30;
 
                   return (
                     <NavLink
                       key={link.to}
                       to={link.to}
                       onClick={onClose}
-                      style={getEntryStyle(delay)}
-                      className={`flex min-h-10 items-center gap-3 rounded-[0.85rem] px-3 py-2.5 text-[14px] font-display font-semibold tracking-[-0.005em] transition-[background-color,color,transform,box-shadow,opacity] duration-300 [transition-timing-function:cubic-bezier(.22,1,.36,1)] active:scale-[0.99] ${
-                          open ? "translate-x-0 opacity-100" : "-translate-x-3 opacity-0"
-                        } ${
-                          isActive
-                            ? "border border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)] text-[color:var(--alpha-highlight)] font-bold shadow-[0_0_24px_color-mix(in_srgb,var(--alpha-highlight)_18%,transparent)]"
-                            : "alpha-text-muted hover:bg-[color:var(--alpha-hover-soft)] hover:text-[color:var(--alpha-text)]"
-                        }`}
+                      className={`flex min-h-10 items-center gap-3 rounded-[10px] border px-3 py-2.5 text-[14px] font-semibold tracking-[-0.005em] transition-colors duration-150 ${
+                        isActive
+                          ? "border-[color:var(--accent)] bg-[color:var(--accent-soft)] text-[color:var(--accent)]"
+                          : "border-transparent text-[color:var(--muted)] hover:bg-[color:var(--surface-2)] hover:text-[color:var(--text)]"
+                      }`}
                     >
                       <link.icon
                         className={`h-[17px] w-[17px] ${
-                          isActive ? "text-[color:var(--alpha-highlight)]" : "alpha-text-muted"
+                          isActive ? "text-[color:var(--accent)]" : ""
                         }`}
                       />
                       <span>{link.label}</span>
@@ -356,19 +310,16 @@ export function Sidebar({
             ))}
           </div>
 
-          <div className="my-4 border-t" style={{ borderColor: "var(--alpha-border)" }} />
+          <div className="my-4 border-t" style={{ borderColor: "var(--border)" }} />
 
           <NavLink
             to="/about"
             onClick={onClose}
-            style={getEntryStyle(sections.length * 55 + 10)}
             className={({ isActive }) =>
-              `flex items-center gap-3 rounded-xl px-3 py-3 text-[15px] font-display font-semibold tracking-[-0.015em] transition-[background-color,color,transform,box-shadow,opacity] duration-300 [transition-timing-function:cubic-bezier(.22,1,.36,1)] active:scale-[0.99] ${
-                open ? "translate-x-0 opacity-100" : "-translate-x-3 opacity-0"
-              } ${
+              `flex items-center gap-3 rounded-[10px] px-3 py-3 text-[15px] font-semibold tracking-[-0.015em] transition-colors duration-150 ${
                 isActive
-                  ? "border border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight)] text-[color:var(--alpha-accent-contrast)] font-bold shadow-[var(--alpha-shadow)]"
-                  : "alpha-text hover:bg-[color:var(--alpha-hover-soft)]"
+                  ? "bg-[color:var(--accent)] text-[color:var(--on-accent)]"
+                  : "text-[color:var(--text)] hover:bg-[color:var(--surface-2)]"
               }`
             }
           >
@@ -379,10 +330,7 @@ export function Sidebar({
           {isAuthenticated ? (
             <button
               onClick={logout}
-              style={getEntryStyle(sections.length * 55 + 40)}
-              className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-[15px] font-display font-semibold tracking-[-0.015em] text-[var(--alpha-danger)] transition-[background-color,color,transform,box-shadow,opacity] duration-300 [transition-timing-function:cubic-bezier(.22,1,.36,1)] hover:bg-[color:var(--alpha-danger-soft)] active:scale-[0.99] ${
-                open ? "translate-x-0 opacity-100" : "-translate-x-3 opacity-0"
-              }`}
+              className="flex w-full items-center gap-3 rounded-[10px] px-3 py-3 text-[15px] font-semibold tracking-[-0.015em] text-[color:var(--danger)] transition-colors duration-150 hover:bg-[color:var(--surface-2)]"
               type="button"
             >
               <LogOut className="h-[17px] w-[17px]" />
@@ -392,14 +340,11 @@ export function Sidebar({
             <NavLink
               to="/login"
               onClick={onClose}
-              style={getEntryStyle(sections.length * 55 + 40)}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-xl px-3 py-3 text-[15px] font-display font-semibold tracking-[-0.015em] transition-[background-color,color,transform,box-shadow,opacity] duration-300 [transition-timing-function:cubic-bezier(.22,1,.36,1)] active:scale-[0.99] ${
-                  open ? "translate-x-0 opacity-100" : "-translate-x-3 opacity-0"
-                } ${
+                `flex items-center gap-3 rounded-[10px] px-3 py-3 text-[15px] font-semibold tracking-[-0.015em] transition-colors duration-150 ${
                   isActive
-                    ? "border border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight)] text-[color:var(--alpha-accent-contrast)] font-bold shadow-[var(--alpha-shadow)]"
-                    : "alpha-text hover:bg-[color:var(--alpha-hover-soft)]"
+                    ? "bg-[color:var(--accent)] text-[color:var(--on-accent)]"
+                    : "text-[color:var(--text)] hover:bg-[color:var(--surface-2)]"
                 }`
               }
             >
@@ -409,30 +354,21 @@ export function Sidebar({
           )}
 
           <div
-            className={`mt-5 rounded-[1.5rem] border p-3.5 transition-[opacity,transform] duration-300 [transition-timing-function:cubic-bezier(.22,1,.36,1)] ${
-              open ? "translate-x-0 opacity-100" : "-translate-x-3 opacity-0"
-            }`}
-            style={{
-              ...getEntryStyle(sections.length * 55 + 70),
-              borderColor: "var(--alpha-border)",
-              background: "color-mix(in srgb, var(--alpha-hover-soft) 72%, transparent)",
-            }}
+            className="mt-5 rounded-[10px] border p-3.5"
+            style={{ borderColor: "var(--border)", background: "var(--surface-2)" }}
           >
             <div className="flex items-center gap-3">
               <div
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border"
-                style={{
-                  borderColor: "color-mix(in srgb, var(--alpha-border) 90%, transparent)",
-                  background: "color-mix(in srgb, var(--alpha-surface) 84%, transparent)",
-                }}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border"
+                style={{ borderColor: "var(--border)", background: "var(--surface-3)" }}
               >
-                <Settings2 className="h-4.5 w-4.5 alpha-text" />
+                <Settings2 className="h-4 w-4" style={{ color: "var(--text)" }} />
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] font-display font-bold uppercase tracking-[0.24em] alpha-text-muted">
+                <p className="text-[11px] font-bold uppercase tracking-[0.24em]" style={{ color: "var(--muted)" }}>
                   {t("sidebar.section.preferences")}
                 </p>
-                <p className="text-xs alpha-text-muted">
+                <p className="text-xs" style={{ color: "var(--muted)" }}>
                   {currentLanguageLabel} · {currentThemeLabel}
                 </p>
               </div>
@@ -453,13 +389,14 @@ export function Sidebar({
                 label={t("sidebar.preference.themeLabel")}
                 value={currentThemeLabel}
               >
-                <PreferenceButton active={normalizeTheme(theme) === "obsidian"} icon={Moon} label="Obsidian" onClick={() => setTheme("obsidian")} />
-                <PreferenceButton active={normalizeTheme(theme) === "slate"} label="Slate" onClick={() => setTheme("slate")} />
-                <PreferenceButton active={normalizeTheme(theme) === "graphite"} label="Graphite" onClick={() => setTheme("graphite")} />
-                <PreferenceButton active={normalizeTheme(theme) === "deep-navy"} label="Deep Navy" onClick={() => setTheme("deep-navy")} />
-                <PreferenceButton active={normalizeTheme(theme) === "telegram"} label="Telegram" onClick={() => setTheme("telegram")} />
-                <PreferenceButton active={normalizeTheme(theme) === "ivory"} label="Ivory" onClick={() => setTheme("ivory")} />
-                <PreferenceButton active={normalizeTheme(theme) === "sage"} label="Sage" onClick={() => setTheme("sage")} />
+                {THEME_OPTIONS.map((option) => (
+                  <PreferenceButton
+                    key={option.id}
+                    active={theme === option.id}
+                    label={option.label}
+                    onClick={() => setTheme(option.id)}
+                  />
+                ))}
               </PreferenceGroup>
             </div>
           </div>

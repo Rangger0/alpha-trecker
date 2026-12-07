@@ -29,45 +29,45 @@ type Tone = { name: string; bg: string; text: string; border: string; color: str
 const TONES = {
   green: {
     name: "green",
-    bg: "bg-[color:var(--alpha-success-soft)]",
-    text: "text-[color:var(--alpha-success)]",
-    border: "border-[color:var(--alpha-success-border)]",
-    color: "var(--alpha-success)", background: "var(--alpha-success-soft)", borderColor: "var(--alpha-success-border)",
+    bg: "bg-[color-mix(in_srgb,_var(--success)_12%,_transparent)]",
+    text: "text-[var(--success)]",
+    border: "border-[color-mix(in_srgb,_var(--success)_40%,_var(--border)_60%)]",
+    color: "var(--success)", background: "color-mix(in srgb, var(--success) 12%, transparent)", borderColor: "color-mix(in srgb, var(--success) 40%, var(--border) 60%)",
   },
   yellow: {
     name: "yellow",
-    bg: "bg-[color:var(--alpha-warning-soft)]",
-    text: "text-[color:var(--alpha-warning)]",
-    border: "border-[color:var(--alpha-warning-border)]",
-    color: "var(--alpha-warning)", background: "var(--alpha-warning-soft)", borderColor: "var(--alpha-warning-border)",
+    bg: "bg-[color-mix(in_srgb,_var(--warning)_12%,_transparent)]",
+    text: "text-[var(--warning)]",
+    border: "border-[color-mix(in_srgb,_var(--warning)_40%,_var(--border)_60%)]",
+    color: "var(--warning)", background: "color-mix(in srgb, var(--warning) 12%, transparent)", borderColor: "color-mix(in srgb, var(--warning) 40%, var(--border) 60%)",
   },
   red: {
     name: "red",
-    bg: "bg-[color:var(--alpha-danger-soft)]",
-    text: "text-[color:var(--alpha-danger)]",
-    border: "border-[color:var(--alpha-danger-border)]",
-    color: "var(--alpha-danger)", background: "var(--alpha-danger-soft)", borderColor: "var(--alpha-danger-border)",
+    bg: "bg-[color-mix(in_srgb,_var(--danger)_12%,_transparent)]",
+    text: "text-[var(--danger)]",
+    border: "border-[color-mix(in_srgb,_var(--danger)_40%,_var(--border)_60%)]",
+    color: "var(--danger)", background: "color-mix(in srgb, var(--danger) 12%, transparent)", borderColor: "color-mix(in srgb, var(--danger) 40%, var(--border) 60%)",
   },
   gray: {
     name: "gray",
-    bg: "bg-[color:var(--alpha-hover-soft)]",
-    text: "text-[color:var(--alpha-text-muted)]",
-    border: "border-[color:var(--alpha-border-strong)]",
-    color: "var(--alpha-text-muted)", background: "var(--alpha-hover-soft)", borderColor: "var(--alpha-border-strong)",
+    bg: "bg-[var(--surface-2)]",
+    text: "text-[var(--muted)]",
+    border: "border-[var(--border-strong)]",
+    color: "var(--muted)", background: "var(--surface-2)", borderColor: "var(--border-strong)",
   },
   orange: {
     name: "orange",
-    bg: "bg-[color:var(--alpha-highlight-soft)]",
-    text: "text-[color:var(--alpha-highlight)]",
-    border: "border-[color:var(--alpha-highlight-border)]",
-    color: "var(--alpha-highlight)", background: "var(--alpha-highlight-soft)", borderColor: "var(--alpha-highlight-border)",
+    bg: "bg-[var(--accent-soft)]",
+    text: "text-[var(--accent)]",
+    border: "border-[var(--border-strong)]",
+    color: "var(--accent)", background: "var(--accent-soft)", borderColor: "var(--border-strong)",
   },
   teal: {
     name: "teal",
-    bg: "bg-[color:var(--alpha-info-soft)]",
-    text: "text-[color:var(--alpha-info)]",
-    border: "border-[color:var(--alpha-info-border)]",
-    color: "var(--alpha-info)", background: "var(--alpha-info-soft)", borderColor: "var(--alpha-info-border)",
+    bg: "bg-[color-mix(in_srgb,_var(--info)_12%,_transparent)]",
+    text: "text-[var(--info)]",
+    border: "border-[color-mix(in_srgb,_var(--info)_40%,_var(--border)_60%)]",
+    color: "var(--info)", background: "color-mix(in srgb, var(--info) 12%, transparent)", borderColor: "color-mix(in srgb, var(--info) 40%, var(--border) 60%)",
   },
 } satisfies Record<string, Tone>;
 
@@ -134,7 +134,7 @@ const priorityMeta = (priority?: string) => {
 
 const badgeClass = (tone: Tone) =>
   cn(
-    `project-badge project-badge-${tone.name} inline-flex h-6 max-w-full items-center rounded-full border px-2.5 text-[11px] font-semibold leading-none`,
+    `inline-flex h-6 max-w-full items-center rounded-full border px-2.5 text-[11px] font-semibold leading-none`,
     tone.bg,
     tone.text,
     tone.border
@@ -162,7 +162,7 @@ function ProjectAvatar({
 
   return (
     <div
-      className="flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-alpha-border bg-[color:var(--alpha-surface)]"
+      className="flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]"
       aria-hidden="true"
     >
       {!hasLogoError ? (
@@ -186,7 +186,7 @@ function ProjectAvatar({
           onError={() => setTwitterError(true)}
         />
       ) : (
-        <span className="text-[13px] font-semibold alpha-text">
+        <span className="text-[13px] font-semibold text-[var(--text)]">
           {airdrop.projectName[0]?.toUpperCase()}
         </span>
       )}
@@ -219,9 +219,9 @@ function ActionButton({
       title={label}
       onClick={onClick}
       className={cn(
-        "alpha-action-button h-8 w-8 rounded-lg border border-alpha-border bg-[color:var(--alpha-surface)] text-[color:var(--alpha-text)] shadow-none transition-[background,border-color,color,transform] duration-150 hover:-translate-y-px hover:bg-[color:var(--alpha-hover-soft)] hover:text-[color:var(--alpha-text)] disabled:cursor-not-allowed disabled:opacity-40",
-        danger && "hover:border-[color:var(--alpha-danger-border)] hover:bg-[color:var(--alpha-danger-soft)] hover:text-[color:var(--alpha-danger)]",
-        active && "border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)] text-[color:var(--alpha-highlight)]"
+        "h-8 w-8 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-none transition-[background,border-color,color,transform] duration-150 hover:bg-[var(--surface-2)] hover:text-[var(--text)] disabled:cursor-not-allowed disabled:opacity-40",
+        danger && "hover:border-[color-mix(in_srgb,_var(--danger)_40%,_var(--border)_60%)] hover:bg-[color-mix(in_srgb,_var(--danger)_12%,_transparent)] hover:text-[var(--danger)]",
+        active && "border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent)]"
       )}
     >
       {children}
@@ -238,8 +238,8 @@ export function DesktopProjectTable({
   onPriority,
 }: DesktopProjectTableProps) {
   return (
-    <div className="project-list-frame rounded-xl border border-alpha-border bg-[color:var(--alpha-panel)] shadow-[0_8px_28px_rgba(0,0,0,0.16)]">
-      <div className="project-list-scroll">
+    <div className="card rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-sm)]">
+      <div className="overflow-x-auto">
         <table className="w-full min-w-[1040px] table-fixed border-separate border-spacing-0 min-[1600px]:min-w-[1540px] min-[1920px]:min-w-[1760px]">
           <colgroup>
             <col className="w-[220px] min-[1600px]:w-[250px] min-[1920px]:w-[280px]" />
@@ -256,7 +256,7 @@ export function DesktopProjectTable({
             <col className="w-[228px]" />
           </colgroup>
           <thead>
-            <tr className="sticky top-0 z-30 h-11 bg-[color:var(--alpha-surface-strong)]">
+            <tr className="sticky top-0 z-30 h-11 bg-[var(--bg)]">
               {[
                 "Project",
                 "Ecosystem",
@@ -274,8 +274,8 @@ export function DesktopProjectTable({
                 <th
                   key={heading}
                   className={cn(
-                    "border-b border-alpha-border px-4 text-left text-[13px] font-semibold leading-none alpha-text-muted",
-                    index === 0 && "sticky left-0 z-40 border-r border-alpha-border bg-[color:var(--alpha-surface-strong)]",
+                    "border-b border-[var(--border)] px-4 text-left text-[13px] font-semibold leading-none text-[var(--muted)]",
+                    index === 0 && "sticky left-0 z-40 border-r border-[var(--border)] bg-[var(--bg)]",
                     index >= 7 && index <= 9 && "hidden min-[1600px]:table-cell",
                     index === 10 && "text-center"
                   )}
@@ -340,11 +340,11 @@ const DesktopTableRow = memo(function DesktopTableRow({
   return (
     <tr
       className={cn(
-        "group h-10 border-b border-alpha-border transition-colors duration-150 hover:bg-[color:var(--alpha-hover-soft)]",
-        index % 2 === 1 && "bg-[color:var(--alpha-surface-soft)]"
+        "group h-10 border-b border-[var(--border)] transition-colors duration-150 hover:bg-[var(--surface-2)]",
+        index % 2 === 1 && "bg-[var(--surface-2)]"
       )}
     >
-      <td className="sticky left-0 z-20 border-b border-r border-alpha-border bg-[color:var(--alpha-panel)] px-2.5 py-1 transition-colors duration-150 group-hover:bg-[color:var(--alpha-surface-soft)]">
+      <td className="sticky left-0 z-20 border-b border-r border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 transition-colors duration-150 group-hover:bg-[var(--surface-2)]">
         <div className="flex min-w-0 items-center gap-2">
           <ProjectAvatar
             airdrop={airdrop}
@@ -353,100 +353,100 @@ const DesktopTableRow = memo(function DesktopTableRow({
           />
           <div className="min-w-0 flex-1">
             <div className="flex min-w-0 items-center gap-2">
-              <p className="truncate text-[13px] font-semibold leading-5 alpha-text" title={airdrop.projectName}>
+              <p className="truncate text-[13px] font-semibold leading-5 text-[var(--text)]" title={airdrop.projectName}>
                 {airdrop.projectName}
               </p>
-              {isPriority && <Star className="h-3.5 w-3.5 flex-shrink-0" style={{ color: 'var(--alpha-danger)', fill: 'var(--alpha-danger)' }} />}
+              {isPriority && <Star className="h-3.5 w-3.5 flex-shrink-0" style={{ color: 'var(--danger)', fill: 'var(--danger)' }} />}
             </div>
-            <p className="truncate text-[11px] leading-4 alpha-text-muted" title={airdrop.twitterUsername || undefined}>
+            <p className="truncate text-[11px] leading-4 text-[var(--muted)]" title={airdrop.twitterUsername || undefined}>
               {airdrop.twitterUsername ? `@${airdrop.twitterUsername.replace("@", "")}` : formatProjectDate(airdrop.deadline ?? airdrop.createdAt)}
             </p>
-            <p className="truncate text-[10px] leading-4 alpha-text-muted" title="Tanggal dan waktu dibuat">
+            <p className="truncate text-[10px] leading-4 text-[var(--muted)]" title="Tanggal dan waktu dibuat">
               {formatProjectDateTime(airdrop.createdAt)}
             </p>
           </div>
         </div>
       </td>
 
-      <td className="border-b border-alpha-border px-4 py-2">
-        <span className="block truncate text-[12px] font-semibold alpha-text" title={ecosystem}>
+      <td className="border-b border-[var(--border)] px-4 py-2">
+        <span className="block truncate text-[12px] font-semibold text-[var(--text)]" title={ecosystem}>
           {ecosystem || "--"}
         </span>
       </td>
 
-      <td className="border-b border-alpha-border px-4 py-2">
+      <td className="border-b border-[var(--border)] px-4 py-2">
         <Badge
           variant="outline"
           title={category}
-          className="max-w-full truncate border-alpha-border bg-[color:var(--alpha-hover-soft)] text-[11px] font-semibold text-[color:var(--alpha-text-muted)]"
+          className="max-w-full truncate border-[var(--border)] bg-[var(--surface-2)] text-[11px] font-semibold text-[var(--muted)]"
         >
           {category}
         </Badge>
       </td>
 
-      <td className="border-b border-alpha-border px-4 py-2">
+      <td className="border-b border-[var(--border)] px-4 py-2">
         <span className={badgeClass(status.tone)} style={badgeStyle(status.tone)} title={airdrop.status}>
           {status.label}
         </span>
       </td>
 
-      <td className="border-b border-alpha-border px-4 py-2">
+      <td className="border-b border-[var(--border)] px-4 py-2">
         <span className={badgeClass(potential.tone)} style={badgeStyle(potential.tone)} title={airdrop.potential ?? "No potential set"}>
           {potential.label}
         </span>
       </td>
 
-      <td className="border-b border-alpha-border px-4 py-2">
+      <td className="border-b border-[var(--border)] px-4 py-2">
         <span className={badgeClass(priority.tone)} style={badgeStyle(priority.tone)} title={airdrop.priority ?? "No priority set"}>
           {priority.label}
         </span>
       </td>
 
-      <td className="border-b border-alpha-border px-4 py-2">
-        <span className="block truncate text-[13px] font-semibold tabular-nums alpha-text" title={funding || undefined}>
+      <td className="border-b border-[var(--border)] px-4 py-2">
+        <span className="block truncate text-[13px] font-semibold tabular-nums text-[var(--text)]" title={funding || undefined}>
           {funding || "--"}
         </span>
       </td>
 
-      <td className="border-b border-alpha-border px-4 py-2">
+      <td className="border-b border-[var(--border)] px-4 py-2">
         {wallet ? (
-          <span className="flex min-w-0 items-center gap-1.5 text-[12px] font-medium alpha-text" title={wallet}>
-            <Wallet className="h-3.5 w-3.5 flex-shrink-0 alpha-text-muted" />
+          <span className="flex min-w-0 items-center gap-1.5 text-[12px] font-medium text-[var(--text)]" title={wallet}>
+            <Wallet className="h-3.5 w-3.5 flex-shrink-0 text-[var(--muted)]" />
             <span className="truncate">{formatWallet(wallet)}</span>
           </span>
         ) : (
-          <span className="text-[12px] alpha-text-muted">--</span>
+          <span className="text-[12px] text-[var(--muted)]">--</span>
         )}
       </td>
 
-      <td className="hidden border-b border-alpha-border px-4 py-2 min-[1600px]:table-cell">
+      <td className="hidden border-b border-[var(--border)] px-4 py-2 min-[1600px]:table-cell">
         <Badge
           variant="outline"
           title={strategy}
-          className="max-w-full truncate border-alpha-border bg-[color:var(--alpha-hover-soft)] text-[11px] font-semibold text-[color:var(--alpha-text-muted)]"
+          className="max-w-full truncate border-[var(--border)] bg-[var(--surface-2)] text-[11px] font-semibold text-[var(--muted)]"
         >
           {strategy}
         </Badge>
       </td>
 
-      <td className="hidden border-b border-alpha-border px-4 py-2 min-[1600px]:table-cell">
+      <td className="hidden border-b border-[var(--border)] px-4 py-2 min-[1600px]:table-cell">
         {email ? (
-          <span className="flex min-w-0 items-center gap-1.5 text-[12px] alpha-text" title={email}>
-            <Mail className="h-3.5 w-3.5 flex-shrink-0 alpha-text-muted" />
+          <span className="flex min-w-0 items-center gap-1.5 text-[12px] text-[var(--text)]" title={email}>
+            <Mail className="h-3.5 w-3.5 flex-shrink-0 text-[var(--muted)]" />
             <span className="truncate">{email}</span>
           </span>
         ) : (
-          <span className="text-[12px] alpha-text-muted">--</span>
+          <span className="text-[12px] text-[var(--muted)]">--</span>
         )}
       </td>
 
-      <td className="hidden border-b border-alpha-border px-4 py-2 min-[1600px]:table-cell">
-        <span className="text-[13px] font-semibold tabular-nums alpha-text">
+      <td className="hidden border-b border-[var(--border)] px-4 py-2 min-[1600px]:table-cell">
+        <span className="text-[13px] font-semibold tabular-nums text-[var(--text)]">
           {airdrop.waitlistCount != null ? airdrop.waitlistCount : "--"}
         </span>
       </td>
 
-      <td className="border-b border-alpha-border px-4 py-2">
+      <td className="border-b border-[var(--border)] px-4 py-2">
         <div className="flex items-center justify-center gap-1.5">
           <ActionButton
             label="View"
@@ -462,7 +462,7 @@ const DesktopTableRow = memo(function DesktopTableRow({
               onPriority(airdrop);
             }}
           >
-            <Star className="h-3.5 w-3.5" style={isPriority ? { color: 'var(--alpha-danger)', fill: 'var(--alpha-danger)' } : undefined} />
+            <Star className="h-3.5 w-3.5" style={isPriority ? { color: 'var(--danger)', fill: 'var(--danger)' } : undefined} />
           </ActionButton>
           <ActionButton label="Edit" onClick={() => onEdit(airdrop)}>
             <Edit2 className="h-3.5 w-3.5" />

@@ -45,7 +45,7 @@ import type { TradingPlan, TradingPlanInput } from "@/types";
 type Direction = "Long" | "Short";
 type Conviction = "wait" | "valid" | "aggressive";
 
-const NUMBER_INPUT_CLASS = "macos-input";
+const NUMBER_INPUT_CLASS = "input";
 const CONFLUENCE_OPTIONS = [
   "Support",
   "Resistance",
@@ -231,20 +231,20 @@ function MetricCard({
   tone?: "neutral" | "accent" | "soft" | "caution" | "danger";
 }) {
   const toneClass = {
-    neutral: "border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)]",
-    accent: "border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)]",
-    soft: "border-[color:var(--alpha-secondary-border)] bg-[color:var(--alpha-secondary-soft)]",
-    caution: "border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-signal-softest)]",
-    danger: "border-[color:var(--alpha-danger-border)] bg-[color:var(--alpha-danger-soft)]",
+    neutral: "border-[var(--border)] bg-[var(--surface)]",
+    accent: "border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent-soft)]",
+    soft: "border-[var(--border)] bg-[var(--surface-2)]",
+    caution: "border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent-soft)]",
+    danger: "border-[color-mix(in_srgb,var(--danger)_42%,var(--border)_58%)] bg-[color-mix(in_srgb,var(--danger)_12%,transparent)]",
   }[tone];
 
   return (
     <div className={`rounded-[1.15rem] border p-4 ${toneClass}`}>
-      <p className="text-[11px] font-display font-bold uppercase tracking-[0.2em] alpha-text-muted">
+      <p className="text-[11px] font-display font-bold uppercase tracking-[0.2em] text-[var(--muted)]">
         {label}
       </p>
-      <p className="mt-2 text-2xl font-display font-bold alpha-text">{value}</p>
-      <p className="mt-1 text-xs alpha-text-muted">{hint}</p>
+      <p className="mt-2 text-2xl font-display font-bold text-[var(--text)]">{value}</p>
+      <p className="mt-1 text-xs text-[var(--muted)]">{hint}</p>
     </div>
   );
 }
@@ -252,7 +252,7 @@ function MetricCard({
 function FieldShell({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="space-y-2">
-      <Label className="text-xs font-display font-bold uppercase tracking-[0.18em] alpha-text-muted">
+      <Label className="text-xs font-display font-bold uppercase tracking-[0.18em] text-[var(--muted)]">
         {label}
       </Label>
       {children}
@@ -275,15 +275,15 @@ function ChecklistItem({
       onClick={() => onChange(!checked)}
       className={`flex w-full items-center gap-3 rounded-xl border px-3 py-3 text-left transition-all duration-200 ${
         checked
-          ? "border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)]"
-          : "border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] hover:bg-[color:var(--alpha-hover-soft)]"
+          ? "border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent-soft)]"
+          : "border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-2)]"
       }`}
       aria-pressed={checked}
     >
       <CheckCircle2
-        className={`h-4 w-4 shrink-0 ${checked ? "text-[color:var(--alpha-highlight)]" : "alpha-text-muted"}`}
+        className={`h-4 w-4 shrink-0 ${checked ? "text-[var(--accent)]" : "text-[var(--muted)]"}`}
       />
-      <span className="text-sm font-medium alpha-text">{label}</span>
+      <span className="text-sm font-medium text-[var(--text)]">{label}</span>
     </button>
   );
 }
@@ -604,28 +604,28 @@ export function TradingPlanPage() {
   return (
     <DashboardLayout>
       <div className="space-y-5">
-        <section className="overflow-hidden rounded-[1.35rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)]">
+        <section className="overflow-hidden rounded-[1.35rem] border border-[var(--border)] bg-[var(--surface)]">
           <div className="grid gap-5 p-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(320px,0.6fr)] lg:p-6">
             <div className="min-w-0">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)] px-3 py-1.5 text-[11px] font-display font-bold uppercase tracking-[0.18em] alpha-text">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent-soft)] px-3 py-1.5 text-[11px] font-display font-bold uppercase tracking-[0.18em] text-[var(--text)]">
                 <ClipboardList className="h-3.5 w-3.5" />
                 {t("tradingPlan.badge")}
               </div>
-              <h1 className="mt-4 text-3xl font-display font-bold tracking-normal alpha-text sm:text-4xl">
+              <h1 className="mt-4 text-3xl font-display font-bold tracking-normal text-[var(--text)] sm:text-4xl">
                 {t("tradingPlan.title")}
               </h1>
-              <p className="mt-3 max-w-3xl text-sm leading-6 alpha-text-muted sm:text-base">
+              <p className="mt-3 max-w-3xl text-sm leading-6 text-[var(--muted)] sm:text-base">
                 {t("tradingPlan.subtitle")}
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[color:var(--alpha-border)] px-3 py-1.5 text-xs alpha-text-muted">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--muted)]">
                   <CalendarDays className="h-3.5 w-3.5" />
                   {currentDateLabel}
                 </span>
-                <span className="inline-flex items-center gap-2 rounded-full border border-[color:var(--alpha-border)] px-3 py-1.5 text-xs alpha-text-muted">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--muted)]">
                   {currentTimeLabel} {timezoneLabel}
                 </span>
-                <span className="inline-flex items-center gap-2 rounded-full border border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)] px-3 py-1.5 text-xs alpha-text">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent-soft)] px-3 py-1.5 text-xs text-[var(--text)]">
                   Real Supabase Data
                 </span>
               </div>
@@ -633,21 +633,21 @@ export function TradingPlanPage() {
 
             <div className={`rounded-[1.15rem] border p-4 ${
               convictionMeta.tone === "accent"
-                ? "border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)]"
-                : "border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-signal-softest)]"
+                ? "border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent-soft)]"
+                : "border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent-soft)]"
             }`}>
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)]">
-                  <ConvictionIcon className="h-5 w-5 alpha-text" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+                  <ConvictionIcon className="h-5 w-5 text-[var(--text)]" />
                 </div>
                 <div>
-                  <p className="text-[11px] font-display font-bold uppercase tracking-[0.2em] alpha-text-muted">
+                  <p className="text-[11px] font-display font-bold uppercase tracking-[0.2em] text-[var(--muted)]">
                     {t("tradingPlan.decision")}
                   </p>
-                  <p className="text-xl font-display font-bold alpha-text">{convictionMeta.label}</p>
+                  <p className="text-xl font-display font-bold text-[var(--text)]">{convictionMeta.label}</p>
                 </div>
               </div>
-              <p className="mt-3 text-sm alpha-text-muted">
+              <p className="mt-3 text-sm text-[var(--muted)]">
                 {t("tradingPlan.checklistScore", { score: checklistScore })}
               </p>
             </div>
@@ -655,7 +655,7 @@ export function TradingPlanPage() {
         </section>
 
         {schemaError ? (
-          <div className="rounded-[1.15rem] border border-[color:var(--alpha-danger-border)] bg-[color:var(--alpha-danger-soft)] p-4 text-sm alpha-text">
+          <div className="rounded-[1.15rem] border border-[color-mix(in_srgb,var(--danger)_42%,var(--border)_58%)] bg-[color-mix(in_srgb,var(--danger)_12%,transparent)] p-4 text-sm text-[var(--text)]">
             {schemaError}
           </div>
         ) : null}
@@ -674,15 +674,15 @@ export function TradingPlanPage() {
           <MetricCard label="Checklist" value={`${tradeChecklistCompletion}%`} hint="Trade plan completion" tone={tradeChecklistCompletion >= 80 ? "accent" : "caution"} />
         </section>
 
-        <section className="rounded-[1.35rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] p-5">
+        <section className="rounded-[1.35rem] border border-[var(--border)] bg-[var(--surface)] p-5">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-xl font-display font-bold alpha-text">Trading History</h2>
-              <p className="text-sm alpha-text-muted">
+              <h2 className="text-xl font-display font-bold text-[var(--text)]">Trading History</h2>
+              <p className="text-sm text-[var(--muted)]">
                 {isLoadingPlans ? "Loading plans from Supabase..." : `${plans.length} saved plans in your account`}
               </p>
             </div>
-            <Button type="button" variant="outline" className="macos-btn rounded-[1rem]" onClick={handleReset}>
+            <Button type="button" variant="outline" className="btn-ghost rounded-[1rem]" onClick={handleReset}>
               <RotateCcw className="mr-2 h-4 w-4" />
               New Plan
             </Button>
@@ -694,16 +694,16 @@ export function TradingPlanPage() {
                   key={item.id}
                   className={`rounded-xl border p-3 text-left transition-all ${
                     activePlanId === item.id
-                      ? "border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)]"
-                      : "border-[color:var(--alpha-border)] hover:bg-[color:var(--alpha-hover-soft)]"
+                      ? "border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent-soft)]"
+                      : "border-[var(--border)] hover:bg-[var(--surface-2)]"
                   }`}
                 >
                   <button type="button" onClick={() => handleSelectPlan(item)} className="w-full text-left">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-display font-bold alpha-text">{item.coin} {item.direction}</span>
-                      <span className="text-xs alpha-text-muted">{item.tradeDate}</span>
+                      <span className="text-sm font-display font-bold text-[var(--text)]">{item.coin} {item.direction}</span>
+                      <span className="text-xs text-[var(--muted)]">{item.tradeDate}</span>
                     </div>
-                    <div className="mt-2 flex flex-wrap gap-2 text-xs alpha-text-muted">
+                    <div className="mt-2 flex flex-wrap gap-2 text-xs text-[var(--muted)]">
                       <span>{item.exchange}</span>
                       <span>{item.timeframe}</span>
                       <span>{item.tradeStatus}</span>
@@ -714,7 +714,7 @@ export function TradingPlanPage() {
                     <Button
                       type="button"
                       variant="outline"
-                      className="macos-btn h-8 rounded-[0.75rem] px-3 text-xs"
+                      className="btn-ghost h-8 rounded-[0.75rem] px-3 text-xs"
                       onClick={() => handleSelectPlan(item)}
                     >
                       <Pencil className="mr-1.5 h-3.5 w-3.5" />
@@ -723,7 +723,7 @@ export function TradingPlanPage() {
                     <Button
                       type="button"
                       variant="outline"
-                      className="macos-btn h-8 rounded-[0.75rem] px-3 text-xs text-[color:var(--alpha-danger)]"
+                      className="btn-ghost h-8 rounded-[0.75rem] px-3 text-xs text-[var(--danger)]"
                       onClick={() => handleDelete(item.id)}
                     >
                       <Trash2 className="mr-1.5 h-3.5 w-3.5" />
@@ -734,7 +734,7 @@ export function TradingPlanPage() {
               ))}
             </div>
           ) : (
-            <div className="rounded-xl border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] p-4 text-sm alpha-text-muted">
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4 text-sm text-[var(--muted)]">
               Belum ada trading plan tersimpan di database. Isi form lalu klik Save Trading Plan.
             </div>
           )}
@@ -742,21 +742,21 @@ export function TradingPlanPage() {
 
         <section className="grid gap-5 xl:grid-cols-[minmax(0,1.1fr)_minmax(360px,0.9fr)]">
           <div className="space-y-5">
-            <div className="rounded-[1.35rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] p-5">
+            <div className="rounded-[1.35rem] border border-[var(--border)] bg-[var(--surface)] p-5">
               <div className="mb-5 flex items-center gap-3">
-                <Coins className="h-5 w-5 alpha-text" />
-                <h2 className="text-xl font-display font-bold alpha-text">{t("tradingPlan.panel.asset")}</h2>
+                <Coins className="h-5 w-5 text-[var(--text)]" />
+                <h2 className="text-xl font-display font-bold text-[var(--text)]">{t("tradingPlan.panel.asset")}</h2>
               </div>
               <div className="grid gap-4 md:grid-cols-3">
                 <FieldShell label="Trade Date">
-                  <Input className="macos-input" type="date" value={plan.tradeDate} onChange={(event) => updatePlan("tradeDate", event.target.value)} />
+                  <Input className="input" type="date" value={plan.tradeDate} onChange={(event) => updatePlan("tradeDate", event.target.value)} />
                 </FieldShell>
                 <FieldShell label="Trade Time">
-                  <Input className="macos-input" type="time" value={plan.tradeTime} onChange={(event) => updatePlan("tradeTime", event.target.value)} />
+                  <Input className="input" type="time" value={plan.tradeTime} onChange={(event) => updatePlan("tradeTime", event.target.value)} />
                 </FieldShell>
                 <FieldShell label={t("tradingPlan.field.coin")}>
                   <Select value={plan.coin} onValueChange={(value) => updatePlan("coin", value)}>
-                    <SelectTrigger className="macos-input">
+                    <SelectTrigger className="input">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -768,12 +768,12 @@ export function TradingPlanPage() {
                 </FieldShell>
                 {plan.coin === "Custom" ? (
                   <FieldShell label="Coin Name">
-                    <Input className="macos-input" value={plan.customCoin} onChange={(event) => updatePlan("customCoin", event.target.value.toUpperCase())} placeholder="TOKEN" />
+                    <Input className="input" value={plan.customCoin} onChange={(event) => updatePlan("customCoin", event.target.value.toUpperCase())} placeholder="TOKEN" />
                   </FieldShell>
                 ) : null}
                 <FieldShell label={t("tradingPlan.field.market")}>
                   <Select value={plan.market} onValueChange={(value) => updatePlan("market", value)}>
-                    <SelectTrigger className="macos-input">
+                    <SelectTrigger className="input">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -787,7 +787,7 @@ export function TradingPlanPage() {
                 </FieldShell>
                 <FieldShell label="Exchange">
                   <Select value={plan.exchange} onValueChange={(value) => updatePlan("exchange", value)}>
-                    <SelectTrigger className="macos-input">
+                    <SelectTrigger className="input">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -799,7 +799,7 @@ export function TradingPlanPage() {
                 </FieldShell>
                 <FieldShell label={t("tradingPlan.field.direction")}>
                   <Select value={plan.direction} onValueChange={(value) => updatePlan("direction", value as Direction)}>
-                    <SelectTrigger className="macos-input">
+                    <SelectTrigger className="input">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -810,7 +810,7 @@ export function TradingPlanPage() {
                 </FieldShell>
                 <FieldShell label={t("tradingPlan.field.tradeType")}>
                   <Select value={plan.tradeType} onValueChange={(value) => updatePlan("tradeType", value)}>
-                    <SelectTrigger className="macos-input">
+                    <SelectTrigger className="input">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -823,7 +823,7 @@ export function TradingPlanPage() {
                 </FieldShell>
                 <FieldShell label="Timeframe">
                   <Select value={plan.timeframe} onValueChange={(value) => updatePlan("timeframe", value)}>
-                    <SelectTrigger className="macos-input">
+                    <SelectTrigger className="input">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -835,21 +835,21 @@ export function TradingPlanPage() {
                 </FieldShell>
                 <div className="md:col-span-3">
                   <FieldShell label={t("tradingPlan.field.setup")}>
-                    <Input className="macos-input" value={plan.setup} onChange={(event) => updatePlan("setup", event.target.value)} placeholder="Breakout, pullback, S/R flip" />
+                    <Input className="input" value={plan.setup} onChange={(event) => updatePlan("setup", event.target.value)} placeholder="Breakout, pullback, S/R flip" />
                   </FieldShell>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-[1.35rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] p-5">
+            <div className="rounded-[1.35rem] border border-[var(--border)] bg-[var(--surface)] p-5">
               <div className="mb-5 flex items-center gap-3">
-                <BarChart3 className="h-5 w-5 alpha-text" />
-                <h2 className="text-xl font-display font-bold alpha-text">Market Analysis</h2>
+                <BarChart3 className="h-5 w-5 text-[var(--text)]" />
+                <h2 className="text-xl font-display font-bold text-[var(--text)]">Market Analysis</h2>
               </div>
               <div className="grid gap-4 md:grid-cols-2">
                 <FieldShell label="Trend">
                   <Select value={plan.marketTrend} onValueChange={(value) => updatePlan("marketTrend", value)}>
-                    <SelectTrigger className="macos-input"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="input"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       {["Bullish", "Bearish", "Sideway"].map((item) => <SelectItem key={item} value={item}>{item}</SelectItem>)}
                     </SelectContent>
@@ -857,7 +857,7 @@ export function TradingPlanPage() {
                 </FieldShell>
                 <FieldShell label="Volume">
                   <Select value={plan.volume} onValueChange={(value) => updatePlan("volume", value)}>
-                    <SelectTrigger className="macos-input"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="input"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       {["Strong", "Normal", "Weak"].map((item) => <SelectItem key={item} value={item}>{item}</SelectItem>)}
                     </SelectContent>
@@ -865,7 +865,7 @@ export function TradingPlanPage() {
                 </FieldShell>
                 <FieldShell label="Liquidity">
                   <Select value={plan.liquidity} onValueChange={(value) => updatePlan("liquidity", value)}>
-                    <SelectTrigger className="macos-input"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="input"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       {["Above High", "Below Low", "Equal High", "Equal Low"].map((item) => <SelectItem key={item} value={item}>{item}</SelectItem>)}
                     </SelectContent>
@@ -873,7 +873,7 @@ export function TradingPlanPage() {
                 </FieldShell>
                 <FieldShell label="Market Structure">
                   <Select value={plan.marketStructure} onValueChange={(value) => updatePlan("marketStructure", value)}>
-                    <SelectTrigger className="macos-input"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="input"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       {["HH HL", "LH LL", "Range", "Breakout", "BOS", "CHOCH"].map((item) => <SelectItem key={item} value={item}>{item}</SelectItem>)}
                     </SelectContent>
@@ -881,15 +881,15 @@ export function TradingPlanPage() {
                 </FieldShell>
                 <FieldShell label="Bias">
                   <Select value={plan.bias} onValueChange={(value) => updatePlan("bias", value)}>
-                    <SelectTrigger className="macos-input"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="input"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       {["Bullish", "Bearish", "Neutral"].map((item) => <SelectItem key={item} value={item}>{item}</SelectItem>)}
                     </SelectContent>
                   </Select>
                 </FieldShell>
-                <div className="rounded-xl border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] p-3">
-                  <p className="text-[11px] font-display font-bold uppercase tracking-[0.18em] alpha-text-muted">Confluence Completion</p>
-                  <p className="mt-2 text-lg font-display font-bold alpha-text">{confluenceCompletion}%</p>
+                <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-3">
+                  <p className="text-[11px] font-display font-bold uppercase tracking-[0.18em] text-[var(--muted)]">Confluence Completion</p>
+                  <p className="mt-2 text-lg font-display font-bold text-[var(--text)]">{confluenceCompletion}%</p>
                 </div>
               </div>
               <div className="mt-5 flex flex-wrap gap-2">
@@ -902,8 +902,8 @@ export function TradingPlanPage() {
                       onClick={() => toggleListValue("confluences", item)}
                       className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
                         checked
-                          ? "border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)] alpha-text"
-                          : "border-[color:var(--alpha-border)] alpha-text-muted hover:bg-[color:var(--alpha-hover-soft)]"
+                          ? "border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent-soft)] text-[var(--text)]"
+                          : "border-[var(--border)] text-[var(--muted)] hover:bg-[var(--surface-2)]"
                       }`}
                     >
                       {item}
@@ -913,10 +913,10 @@ export function TradingPlanPage() {
               </div>
             </div>
 
-            <div className="rounded-[1.35rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] p-5">
+            <div className="rounded-[1.35rem] border border-[var(--border)] bg-[var(--surface)] p-5">
               <div className="mb-5 flex items-center gap-3">
-                <BadgeDollarSign className="h-5 w-5 alpha-text" />
-                <h2 className="text-xl font-display font-bold alpha-text">{t("tradingPlan.panel.risk")}</h2>
+                <BadgeDollarSign className="h-5 w-5 text-[var(--text)]" />
+                <h2 className="text-xl font-display font-bold text-[var(--text)]">{t("tradingPlan.panel.risk")}</h2>
               </div>
               <div className="grid gap-4 md:grid-cols-3">
                 <FieldShell label={t("tradingPlan.field.capital")}>
@@ -955,29 +955,29 @@ export function TradingPlanPage() {
                 <FieldShell label="Confidence (%)">
                   <Input className={NUMBER_INPUT_CLASS} inputMode="decimal" value={plan.confidence} onChange={(event) => updatePlan("confidence", event.target.value)} />
                 </FieldShell>
-                <div className="rounded-xl border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] p-3">
-                  <p className="text-[11px] font-display font-bold uppercase tracking-[0.18em] alpha-text-muted">
+                <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-3">
+                  <p className="text-[11px] font-display font-bold uppercase tracking-[0.18em] text-[var(--muted)]">
                     {t("tradingPlan.field.margin")}
                   </p>
-                  <p className="mt-2 text-lg font-display font-bold alpha-text">{formatUsd(marginNeeded)}</p>
+                  <p className="mt-2 text-lg font-display font-bold text-[var(--text)]">{formatUsd(marginNeeded)}</p>
                 </div>
               </div>
             </div>
           </div>
 
           <div className="space-y-5">
-            <div className="rounded-[1.35rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] p-5">
+            <div className="rounded-[1.35rem] border border-[var(--border)] bg-[var(--surface)] p-5">
               <div className="mb-5 flex items-center gap-3">
-                <BarChart3 className="h-5 w-5 alpha-text" />
-                <h2 className="text-xl font-display font-bold alpha-text">{t("tradingPlan.panel.execution")}</h2>
+                <BarChart3 className="h-5 w-5 text-[var(--text)]" />
+                <h2 className="text-xl font-display font-bold text-[var(--text)]">{t("tradingPlan.panel.execution")}</h2>
               </div>
               <div className="grid gap-3">
-                <div className="flex items-center justify-between rounded-xl border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] p-3">
+                <div className="flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-3">
                   <div className="flex items-center gap-3">
-                    <DirectionIcon className="h-4 w-4 alpha-text" />
-                    <span className="text-sm font-semibold alpha-text">{plan.direction.toUpperCase()} {plan.coin}</span>
+                    <DirectionIcon className="h-4 w-4 text-[var(--text)]" />
+                    <span className="text-sm font-semibold text-[var(--text)]">{plan.direction.toUpperCase()} {plan.coin}</span>
                   </div>
-                  <span className="text-sm alpha-text-muted">{plan.tradeType}</span>
+                  <span className="text-sm text-[var(--muted)]">{plan.tradeType}</span>
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <MetricCard label="TP1 PnL" value={formatUsd(targetOneProfit - feeEstimate)} hint={`${formatNumber(targetOneRr, 2)}R`} tone={targetOneProfit > 0 ? "accent" : "caution"} />
@@ -988,36 +988,36 @@ export function TradingPlanPage() {
               </div>
             </div>
 
-            <div className="rounded-[1.35rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] p-5">
+            <div className="rounded-[1.35rem] border border-[var(--border)] bg-[var(--surface)] p-5">
               <div className="mb-5 flex items-center gap-3">
-                <BrainCircuit className="h-5 w-5 alpha-text" />
-                <h2 className="text-xl font-display font-bold alpha-text">{t("tradingPlan.panel.reason")}</h2>
+                <BrainCircuit className="h-5 w-5 text-[var(--text)]" />
+                <h2 className="text-xl font-display font-bold text-[var(--text)]">{t("tradingPlan.panel.reason")}</h2>
               </div>
               <div className="space-y-4">
                 <FieldShell label={t("tradingPlan.field.reason")}>
-                  <Textarea className="macos-input min-h-[110px]" value={plan.reason} onChange={(event) => updatePlan("reason", event.target.value)} />
+                  <Textarea className="input min-h-[110px]" value={plan.reason} onChange={(event) => updatePlan("reason", event.target.value)} />
                 </FieldShell>
                 <FieldShell label={t("tradingPlan.field.invalidation")}>
-                  <Textarea className="macos-input min-h-[90px]" value={plan.invalidation} onChange={(event) => updatePlan("invalidation", event.target.value)} />
+                  <Textarea className="input min-h-[90px]" value={plan.invalidation} onChange={(event) => updatePlan("invalidation", event.target.value)} />
                 </FieldShell>
                 <FieldShell label={t("tradingPlan.field.notes")}>
-                  <Textarea className="macos-input min-h-[90px]" value={plan.notes} onChange={(event) => updatePlan("notes", event.target.value)} />
+                  <Textarea className="input min-h-[90px]" value={plan.notes} onChange={(event) => updatePlan("notes", event.target.value)} />
                 </FieldShell>
                 <FieldShell label="Additional Notes">
-                  <Textarea className="macos-input min-h-[80px]" value={plan.additionalNotes} onChange={(event) => updatePlan("additionalNotes", event.target.value)} />
+                  <Textarea className="input min-h-[80px]" value={plan.additionalNotes} onChange={(event) => updatePlan("additionalNotes", event.target.value)} />
                 </FieldShell>
               </div>
             </div>
 
-            <div className="rounded-[1.35rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] p-5">
+            <div className="rounded-[1.35rem] border border-[var(--border)] bg-[var(--surface)] p-5">
               <div className="mb-5 flex items-center gap-3">
-                <BrainCircuit className="h-5 w-5 alpha-text" />
-                <h2 className="text-xl font-display font-bold alpha-text">Psychology & News</h2>
+                <BrainCircuit className="h-5 w-5 text-[var(--text)]" />
+                <h2 className="text-xl font-display font-bold text-[var(--text)]">Psychology & News</h2>
               </div>
               <div className="space-y-4">
                 <FieldShell label="Current Emotion">
                   <Select value={plan.emotion} onValueChange={(value) => updatePlan("emotion", value)}>
-                    <SelectTrigger className="macos-input"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="input"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       {["Calm", "Confident", "Neutral", "Fear", "Greed", "FOMO", "Revenge Trading", "Overconfident"].map((item) => (
                         <SelectItem key={item} value={item}>{item}</SelectItem>
@@ -1026,7 +1026,7 @@ export function TradingPlanPage() {
                   </Select>
                 </FieldShell>
                 {badEmotion ? (
-                  <div className="rounded-xl border border-[color:var(--alpha-danger-border)] bg-[color:var(--alpha-danger-soft)] p-3 text-sm font-semibold alpha-text">
+                  <div className="rounded-xl border border-[color-mix(in_srgb,var(--danger)_42%,var(--border)_58%)] bg-[color-mix(in_srgb,var(--danger)_12%,transparent)] p-3 text-sm font-semibold text-[var(--text)]">
                     You should reconsider taking this trade.
                   </div>
                 ) : null}
@@ -1041,11 +1041,11 @@ export function TradingPlanPage() {
                   ))}
                 </div>
                 <FieldShell label="Important News">
-                  <Textarea className="macos-input min-h-[90px]" value={plan.news} onChange={(event) => updatePlan("news", event.target.value)} placeholder="FOMC, CPI, listing, unlock, exploit, partnership..." />
+                  <Textarea className="input min-h-[90px]" value={plan.news} onChange={(event) => updatePlan("news", event.target.value)} placeholder="FOMC, CPI, listing, unlock, exploit, partnership..." />
                 </FieldShell>
                 <FieldShell label="News Impact">
                   <Select value={plan.newsImpact} onValueChange={(value) => updatePlan("newsImpact", value)}>
-                    <SelectTrigger className="macos-input"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="input"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       {["High Impact", "Medium Impact", "Low Impact"].map((item) => <SelectItem key={item} value={item}>{item}</SelectItem>)}
                     </SelectContent>
@@ -1054,19 +1054,19 @@ export function TradingPlanPage() {
               </div>
             </div>
 
-            <div className="rounded-[1.35rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] p-5">
+            <div className="rounded-[1.35rem] border border-[var(--border)] bg-[var(--surface)] p-5">
               <div className="mb-5 flex items-center gap-3">
-                <Target className="h-5 w-5 alpha-text" />
-                <h2 className="text-xl font-display font-bold alpha-text">{t("tradingPlan.panel.checklist")}</h2>
+                <Target className="h-5 w-5 text-[var(--text)]" />
+                <h2 className="text-xl font-display font-bold text-[var(--text)]">{t("tradingPlan.panel.checklist")}</h2>
               </div>
-              <div className="mb-4 h-2 overflow-hidden rounded-full bg-[color:var(--alpha-hover-soft)]">
+              <div className="mb-4 h-2 overflow-hidden rounded-full bg-[var(--surface-2)]">
                 <div
-                  className="h-full rounded-full bg-[color:var(--alpha-highlight)] transition-all duration-300"
+                  className="h-full rounded-full bg-[var(--accent)] transition-all duration-200"
                   style={{ width: `${tradeChecklistCompletion}%` }}
                 />
               </div>
               {tradeChecklistCompletion < 80 ? (
-                <div className="mb-4 rounded-xl border border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-signal-softest)] p-3 text-sm alpha-text">
+                <div className="mb-4 rounded-xl border border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent-soft)] p-3 text-sm text-[var(--text)]">
                   Trading Plan Incomplete.
                 </div>
               ) : null}
@@ -1082,15 +1082,15 @@ export function TradingPlanPage() {
               </div>
             </div>
 
-            <div className="rounded-[1.35rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] p-5">
+            <div className="rounded-[1.35rem] border border-[var(--border)] bg-[var(--surface)] p-5">
               <div className="mb-5 flex items-center gap-3">
-                <ClipboardList className="h-5 w-5 alpha-text" />
-                <h2 className="text-xl font-display font-bold alpha-text">Trade Journal</h2>
+                <ClipboardList className="h-5 w-5 text-[var(--text)]" />
+                <h2 className="text-xl font-display font-bold text-[var(--text)]">Trade Journal</h2>
               </div>
               <div className="grid gap-4 md:grid-cols-2">
                 <FieldShell label="Trade Status">
                   <Select value={plan.tradeStatus} onValueChange={(value) => updatePlan("tradeStatus", value)}>
-                    <SelectTrigger className="macos-input"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="input"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       {["Pending", "Running", "Closed"].map((item) => <SelectItem key={item} value={item}>{item}</SelectItem>)}
                     </SelectContent>
@@ -1098,7 +1098,7 @@ export function TradingPlanPage() {
                 </FieldShell>
                 <FieldShell label="Trade Result">
                   <Select value={plan.tradeResult} onValueChange={(value) => updatePlan("tradeResult", value)}>
-                    <SelectTrigger className="macos-input"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="input"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       {["Pending", "Win", "Loss", "Break Even"].map((item) => <SelectItem key={item} value={item}>{item}</SelectItem>)}
                     </SelectContent>
@@ -1108,16 +1108,16 @@ export function TradingPlanPage() {
                   <Input className={NUMBER_INPUT_CLASS} inputMode="decimal" value={plan.pnl} onChange={(event) => updatePlan("pnl", event.target.value)} />
                 </FieldShell>
                 <FieldShell label="Tags">
-                  <Input className="macos-input" value={plan.tags} onChange={(event) => updatePlan("tags", event.target.value)} placeholder="breakout, btc, london" />
+                  <Input className="input" value={plan.tags} onChange={(event) => updatePlan("tags", event.target.value)} placeholder="breakout, btc, london" />
                 </FieldShell>
                 <div className="md:col-span-2">
                   <FieldShell label="Lessons Learned">
-                    <Textarea className="macos-input min-h-[90px]" value={plan.lessonsLearned} onChange={(event) => updatePlan("lessonsLearned", event.target.value)} />
+                    <Textarea className="input min-h-[90px]" value={plan.lessonsLearned} onChange={(event) => updatePlan("lessonsLearned", event.target.value)} />
                   </FieldShell>
                 </div>
                 <div className="md:col-span-2">
                   <FieldShell label="Mistakes">
-                    <Textarea className="macos-input min-h-[90px]" value={plan.mistakes} onChange={(event) => updatePlan("mistakes", event.target.value)} />
+                    <Textarea className="input min-h-[90px]" value={plan.mistakes} onChange={(event) => updatePlan("mistakes", event.target.value)} />
                   </FieldShell>
                 </div>
               </div>
@@ -1126,25 +1126,25 @@ export function TradingPlanPage() {
         </section>
 
         <div className="flex flex-wrap justify-end gap-3">
-          <Button type="button" variant="outline" className="macos-btn rounded-[1rem]" onClick={handleReset}>
+          <Button type="button" variant="outline" className="btn-ghost rounded-[1rem]" onClick={handleReset}>
             <RotateCcw className="mr-2 h-4 w-4" />
             {t("tradingPlan.action.reset")}
           </Button>
-          <Button type="button" variant="outline" className="macos-btn rounded-[1rem]" onClick={handleExport}>
+          <Button type="button" variant="outline" className="btn-ghost rounded-[1rem]" onClick={handleExport}>
             <Download className="mr-2 h-4 w-4" />
             {t("tradingPlan.action.export")}
           </Button>
-          <Button type="button" variant="outline" className="macos-btn rounded-[1rem]" onClick={handleDuplicate} disabled={isSavingPlan}>
+          <Button type="button" variant="outline" className="btn-ghost rounded-[1rem]" onClick={handleDuplicate} disabled={isSavingPlan}>
             <Copy className="mr-2 h-4 w-4" />
             Duplicate
           </Button>
           {activePlanId ? (
-            <Button type="button" variant="outline" className="macos-btn rounded-[1rem] text-[color:var(--alpha-danger)]" onClick={() => handleDelete()}>
+            <Button type="button" variant="outline" className="btn-ghost rounded-[1rem] text-[var(--danger)]" onClick={() => handleDelete()}>
               <Trash2 className="mr-2 h-4 w-4" />
               Delete
             </Button>
           ) : null}
-          <Button type="button" className="macos-btn macos-btn--primary rounded-[1rem]" onClick={handleSave} disabled={isSavingPlan}>
+          <Button type="button" className="btn-primary rounded-[1rem]" onClick={handleSave} disabled={isSavingPlan}>
             <Save className="mr-2 h-4 w-4" />
             {isSavingPlan ? "Saving..." : activePlanId ? "Update Trading Plan" : t("tradingPlan.action.save")}
           </Button>

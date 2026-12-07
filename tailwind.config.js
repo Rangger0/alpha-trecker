@@ -4,11 +4,11 @@ module.exports = {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
-      // FONT FAMILY
+      // FONT FAMILY — system stacks only, no webfonts.
       fontFamily: {
-        sans: ['SF Pro Text', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Helvetica Neue', 'Arial', 'sans-serif'],
-        mono: ['SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', 'monospace'],
-        display: ['SF Pro Display', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        display: ['Inter', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
       },
       fontWeight: {
         normal: 400,
@@ -18,69 +18,73 @@ module.exports = {
         extrabold: 800,
       },
       colors: {
-        border: "var(--alpha-border)",
-        input: "var(--alpha-border)",
-        ring: "rgb(var(--main) / <alpha-value>)",
-        background: "rgb(var(--background) / <alpha-value>)",
-        foreground: "rgb(var(--headline) / <alpha-value>)",
+        border: "rgb(var(--border-rgb) / <alpha-value>)",
+        input: "rgb(var(--border-rgb) / <alpha-value>)",
+        ring: "rgb(var(--accent-rgb) / <alpha-value>)",
+        background: "rgb(var(--bg-rgb) / <alpha-value>)",
+        foreground: "rgb(var(--text-rgb) / <alpha-value>)",
         primary: {
-          DEFAULT: "rgb(var(--main) / <alpha-value>)",
-          foreground: "rgb(var(--headline) / <alpha-value>)",
+          DEFAULT: "rgb(var(--accent-rgb) / <alpha-value>)",
+          foreground: "rgb(var(--on-accent-rgb) / <alpha-value>)",
         },
         secondary: {
-          DEFAULT: "rgb(var(--secondary) / <alpha-value>)",
-          foreground: "rgb(var(--headline) / <alpha-value>)",
+          DEFAULT: "rgb(var(--surface-2-rgb) / <alpha-value>)",
+          foreground: "rgb(var(--text-rgb) / <alpha-value>)",
         },
         destructive: {
-          DEFAULT: "rgb(var(--highlight) / <alpha-value>)",
-          foreground: "rgb(var(--card) / <alpha-value>)",
+          DEFAULT: "rgb(var(--danger-rgb) / <alpha-value>)",
+          foreground: "rgb(var(--on-accent-rgb) / <alpha-value>)",
         },
         muted: {
-          DEFAULT: "rgb(var(--paragraph) / <alpha-value>)",
-          foreground: "rgb(var(--paragraph) / <alpha-value>)",
+          DEFAULT: "rgb(var(--muted-rgb) / <alpha-value>)",
+          foreground: "rgb(var(--muted-rgb) / <alpha-value>)",
         },
         accent: {
-          DEFAULT: "rgb(var(--main) / <alpha-value>)",
-          foreground: "rgb(var(--headline) / <alpha-value>)",
+          DEFAULT: "rgb(var(--accent-rgb) / <alpha-value>)",
+          foreground: "rgb(var(--on-accent-rgb) / <alpha-value>)",
         },
         popover: {
-          DEFAULT: "rgb(var(--card) / <alpha-value>)",
-          foreground: "rgb(var(--headline) / <alpha-value>)",
+          DEFAULT: "rgb(var(--surface-rgb) / <alpha-value>)",
+          foreground: "rgb(var(--text-rgb) / <alpha-value>)",
         },
         card: {
-          DEFAULT: "rgb(var(--card) / <alpha-value>)",
-          foreground: "rgb(var(--headline) / <alpha-value>)",
+          DEFAULT: "rgb(var(--surface-rgb) / <alpha-value>)",
+          foreground: "rgb(var(--text-rgb) / <alpha-value>)",
         },
         sidebar: {
-          DEFAULT: "hsl(var(--sidebar-background))",
-          foreground: "hsl(var(--sidebar-foreground))",
-          primary: "hsl(var(--sidebar-primary))",
-          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
-          accent: "hsl(var(--sidebar-accent))",
-          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
-          border: "hsl(var(--sidebar-border))",
-          ring: "hsl(var(--sidebar-ring))",
+          DEFAULT: "rgb(var(--surface-rgb) / <alpha-value>)",
+          foreground: "rgb(var(--text-rgb) / <alpha-value>)",
+          primary: "rgb(var(--accent-rgb) / <alpha-value>)",
+          "primary-foreground": "rgb(var(--on-accent-rgb) / <alpha-value>)",
+          accent: "rgb(var(--surface-2-rgb) / <alpha-value>)",
+          "accent-foreground": "rgb(var(--text-rgb) / <alpha-value>)",
+          border: "rgb(var(--border-rgb) / <alpha-value>)",
+          ring: "rgb(var(--accent-rgb) / <alpha-value>)",
         },
-        // Custom colors - Premium Dark + Monochrome Accent
+        success: "rgb(var(--success-rgb) / <alpha-value>)",
+        warning: "rgb(var(--warning-rgb) / <alpha-value>)",
+        danger: "rgb(var(--danger-rgb) / <alpha-value>)",
+        info: "rgb(var(--info-rgb) / <alpha-value>)",
+        // Legacy aliases kept for existing markup.
         dark: {
-          bg: 'rgb(var(--theme-dark-bg) / <alpha-value>)',
-          secondary: 'rgb(var(--theme-dark-secondary) / <alpha-value>)',
-          hover: 'rgb(var(--theme-dark-hover) / <alpha-value>)',
+          bg: 'rgb(var(--bg-rgb) / <alpha-value>)',
+          secondary: 'rgb(var(--surface-2-rgb) / <alpha-value>)',
+          hover: 'rgb(var(--surface-3-rgb) / <alpha-value>)',
         },
         gold: {
-          DEFAULT: 'rgb(var(--theme-accent) / <alpha-value>)',
-          hover: 'rgb(var(--theme-accent-hover) / <alpha-value>)',
-          light: 'rgb(var(--theme-accent-soft) / <alpha-value>)',
+          DEFAULT: 'rgb(var(--accent-rgb) / <alpha-value>)',
+          hover: 'rgb(var(--accent-strong-rgb) / <alpha-value>)',
+          light: 'var(--accent-soft)',
         },
         light: {
-          DEFAULT: 'rgb(var(--theme-light) / <alpha-value>)',
-          muted: 'rgb(var(--theme-light-muted) / <alpha-value>)',
+          DEFAULT: 'rgb(var(--text-rgb) / <alpha-value>)',
+          muted: 'rgb(var(--muted-rgb) / <alpha-value>)',
         },
         alpha: {
-          orange: "rgb(var(--theme-accent) / <alpha-value>)",
-          "orange-light": "rgb(var(--theme-accent-soft) / <alpha-value>)",
-          dark: "rgb(var(--theme-dark-bg) / <alpha-value>)",
-          card: "rgb(var(--theme-dark-secondary) / <alpha-value>)",
+          orange: "rgb(var(--accent-rgb) / <alpha-value>)",
+          "orange-light": "var(--accent-soft)",
+          dark: "rgb(var(--bg-rgb) / <alpha-value>)",
+          card: "rgb(var(--surface-rgb) / <alpha-value>)",
         },
       },
       borderRadius: {
@@ -91,10 +95,8 @@ module.exports = {
         xs: "calc(var(--radius) - 6px)",
       },
       boxShadow: {
-        xs: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
-        neumorphism: "6px 6px 12px rgba(0, 0, 0, 0.5), -4px -4px 10px rgba(255, 255, 255, 0.03)",
-        "neumorphism-lg": "8px 8px 16px rgba(0, 0, 0, 0.6), -5px -5px 12px rgba(255, 255, 255, 0.04)",
-        "neumorphism-inset": "inset 2px 2px 6px rgba(0, 0, 0, 0.6), inset -2px -2px 6px rgba(255, 255, 255, 0.03)",
+        xs: "var(--shadow-sm)",
+        sm: "var(--shadow-sm)",
       },
       keyframes: {
         "accordion-down": {

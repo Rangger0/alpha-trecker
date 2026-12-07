@@ -1,0 +1,1320 @@
+/* ==========================================================================
+   ALPHA TRACKER — SINGLE TOKEN SYSTEM
+   --------------------------------------------------------------------------
+   The only theme stylesheet. Three themes, selected via
+   html[data-theme="mocha" | "black" | "cream"] (default: mocha).
+   All theme colors come from the --* variables below — no hardcoded theme
+   hex anywhere else. Flat design: 1px borders, small shadow, no
+   backdrop-blur, no webfonts (system font stacks only).
+   --------------------------------------------------------------------------
+   Sections:
+     1. Theme tokens (per data-theme)
+     2. Legacy --alpha-* variable mapping (compat for untouched pages and
+        shadcn ui components that still reference --alpha-* vars)
+     3. Base / resets
+     4. Base classes: .card, .btn-primary, .btn-ghost, .btn-danger, .input
+     5. .glossy utility
+     6. Auth layout classes
+     7. Legacy class shims (alpha-*, macos-*, hud-*, terminal-*) so pages
+        outside the redesign scope keep their styling
+   ========================================================================== */
+
+/* ===============================
+   1. THEME TOKENS
+   =============================== */
+
+:root,
+html[data-theme="mocha"] {
+  color-scheme: dark;
+
+  --bg: #171310;
+  --surface: #211a15;
+  --surface-2: #2a211a;
+  --surface-3: #332820;
+  --border: #3a2f26;
+  --border-strong: #4a3d31;
+  --text: #f3ebe2;
+  --muted: #a8988a;
+  --accent: #c89b6a;
+  --accent-strong: #dcb98a;
+  --on-accent: #1d150f;
+  --accent-soft: rgba(200, 155, 106, 0.12);
+  --success: #7fb685;
+  --warning: #d9a441;
+  --danger: #d96a5f;
+  --info: #8fb8c9;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --radius: 10px;
+
+  --gloss: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 45%);
+  --overlay: rgba(0, 0, 0, 0.6);
+
+  /* RGB mirrors of the tokens above (same palette, for Tailwind opacity
+     modifiers such as bg-primary/20 — rgb(var(--x-rgb) / <alpha-value>)). */
+  --bg-rgb: 23 19 16;
+  --surface-rgb: 33 26 21;
+  --surface-2-rgb: 42 33 26;
+  --surface-3-rgb: 51 40 32;
+  --border-rgb: 58 47 38;
+  --text-rgb: 243 235 226;
+  --muted-rgb: 168 152 138;
+  --accent-rgb: 200 155 106;
+  --accent-strong-rgb: 220 185 138;
+  --on-accent-rgb: 29 21 15;
+  --success-rgb: 127 182 133;
+  --warning-rgb: 217 164 65;
+  --danger-rgb: 217 106 95;
+  --info-rgb: 143 184 201;
+}
+
+html[data-theme="black"] {
+  color-scheme: dark;
+
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface-2: #1c1c1c;
+  --surface-3: #242424;
+  --border: #262626;
+  --border-strong: #383838;
+  --text: #f5f5f2;
+  --muted: #a3a3a3;
+  --accent: #d6c9a8;
+  --accent-strong: #e8dcc0;
+  --on-accent: #141310;
+  --accent-soft: rgba(214, 201, 168, 0.12);
+  --success: #7fb685;
+  --warning: #d9a441;
+  --danger: #d96a5f;
+  --info: #8fb8c9;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --radius: 10px;
+
+  --gloss: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 45%);
+  --overlay: rgba(0, 0, 0, 0.65);
+
+  --bg-rgb: 10 10 10;
+  --surface-rgb: 20 20 20;
+  --surface-2-rgb: 28 28 28;
+  --surface-3-rgb: 36 36 36;
+  --border-rgb: 38 38 38;
+  --text-rgb: 245 245 242;
+  --muted-rgb: 163 163 163;
+  --accent-rgb: 214 201 168;
+  --accent-strong-rgb: 232 220 192;
+  --on-accent-rgb: 20 19 16;
+  --success-rgb: 127 182 133;
+  --warning-rgb: 217 164 65;
+  --danger-rgb: 217 106 95;
+  --info-rgb: 143 184 201;
+}
+
+html[data-theme="cream"] {
+  color-scheme: light;
+
+  --bg: #faf6ef;
+  --surface: #fffdf8;
+  --surface-2: #f4ecdd;
+  --surface-3: #ece1cd;
+  --border: #e8dfd0;
+  --border-strong: #d8cbb2;
+  --text: #2b2118;
+  --muted: #7a6a58;
+  --accent: #6b4f2e;
+  --accent-strong: #8a6a42;
+  --on-accent: #fffdf8;
+  --accent-soft: rgba(107, 79, 46, 0.1);
+  --success: #4e7d55;
+  --warning: #a97a1f;
+  --danger: #b4453a;
+  --info: #4a7a8c;
+  --shadow-sm: 0 1px 2px rgba(60, 40, 20, 0.1);
+  --radius: 10px;
+
+  --gloss: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 45%);
+  --overlay: rgba(43, 33, 24, 0.35);
+
+  --bg-rgb: 250 246 239;
+  --surface-rgb: 255 253 248;
+  --surface-2-rgb: 244 236 221;
+  --surface-3-rgb: 236 225 205;
+  --border-rgb: 232 223 208;
+  --text-rgb: 43 33 24;
+  --muted-rgb: 122 106 88;
+  --accent-rgb: 107 79 46;
+  --accent-strong-rgb: 138 106 66;
+  --on-accent-rgb: 255 253 248;
+  --success-rgb: 78 125 85;
+  --warning-rgb: 169 122 31;
+  --danger-rgb: 180 69 58;
+  --info-rgb: 74 122 140;
+}
+
+/* ===============================
+   2. LEGACY --alpha-* VARIABLE MAPPING
+   Pages and shadcn ui components outside the redesign scope still read
+   these variables; every one of them now resolves to a token above.
+   =============================== */
+
+:root {
+  --alpha-bg: var(--bg);
+  --alpha-panel: var(--surface);
+  --alpha-card: var(--surface);
+  --alpha-surface: var(--surface);
+  --alpha-surface-2: var(--surface-2);
+  --alpha-surface-soft: var(--surface-2);
+  --alpha-surface-strong: var(--bg);
+  --alpha-sidebar: var(--surface);
+  --alpha-shell: var(--surface);
+  --alpha-shell-soft: var(--surface);
+  --alpha-text: var(--text);
+  --alpha-text-muted: var(--muted);
+  --alpha-meta: var(--muted);
+  --alpha-accent: var(--accent);
+  --alpha-main: var(--accent);
+  --alpha-accent-hover: var(--accent-strong);
+  --alpha-accent-contrast: var(--on-accent);
+  --alpha-accent-from: var(--accent);
+  --alpha-accent-to: var(--accent-strong);
+  --alpha-highlight: var(--accent);
+  --alpha-highlight-soft: var(--accent-soft);
+  --alpha-highlight-border: color-mix(in srgb, var(--accent) 42%, var(--border) 58%);
+  --alpha-signal: var(--accent);
+  --alpha-signal-soft: var(--accent-soft);
+  --alpha-signal-softest: color-mix(in srgb, var(--accent) 6%, transparent);
+  --alpha-signal-border: color-mix(in srgb, var(--accent) 42%, var(--border) 58%);
+  --alpha-signal-strong: var(--accent-strong);
+  --alpha-signal-press: var(--accent-strong);
+  --alpha-signal-glow: var(--accent-soft);
+  --alpha-hover-soft: color-mix(in srgb, var(--text) 6%, transparent);
+  --alpha-overlay: var(--overlay);
+  --alpha-shadow: var(--shadow-sm);
+  --alpha-shadow-strong: var(--shadow-sm);
+  --alpha-shadow-inset: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+  --alpha-border: var(--border);
+  --alpha-border-strong: var(--border-strong);
+  --alpha-border-hover: var(--border-strong);
+  --alpha-secondary-border: var(--border);
+  --alpha-secondary-soft: var(--surface-2);
+  --alpha-success: var(--success);
+  --alpha-success-soft: color-mix(in srgb, var(--success) 12%, transparent);
+  --alpha-success-border: color-mix(in srgb, var(--success) 38%, var(--border) 62%);
+  --alpha-warning: var(--warning);
+  --alpha-warning-soft: color-mix(in srgb, var(--warning) 12%, transparent);
+  --alpha-warning-border: color-mix(in srgb, var(--warning) 38%, var(--border) 62%);
+  --alpha-danger: var(--danger);
+  --alpha-danger-soft: color-mix(in srgb, var(--danger) 12%, transparent);
+  --alpha-danger-softest: color-mix(in srgb, var(--danger) 6%, transparent);
+  --alpha-danger-border: color-mix(in srgb, var(--danger) 42%, var(--border) 58%);
+  --alpha-danger-strong: var(--danger);
+  --alpha-danger-press: color-mix(in srgb, var(--danger) 85%, #000000);
+  --alpha-info: var(--info);
+  --alpha-info-soft: color-mix(in srgb, var(--info) 12%, transparent);
+  --alpha-info-border: color-mix(in srgb, var(--info) 42%, var(--border) 58%);
+  --alpha-violet: var(--accent);
+  --alpha-violet-soft: var(--accent-soft);
+  --alpha-violet-softest: color-mix(in srgb, var(--accent) 6%, transparent);
+  --alpha-violet-border: color-mix(in srgb, var(--accent) 42%, var(--border) 58%);
+  --alpha-chrome: linear-gradient(135deg, var(--accent-strong), var(--accent));
+  --alpha-chrome-soft: var(--accent-soft);
+  --alpha-shell-border: var(--border);
+  --alpha-shell-gradient: linear-gradient(180deg, var(--surface), var(--bg));
+  --alpha-topbar-chip-border: var(--border);
+  --alpha-topbar-gradient: linear-gradient(180deg, var(--surface), var(--bg));
+}
+
+html[data-theme="cream"] {
+  --alpha-hover-soft: rgba(43, 33, 24, 0.05);
+  --alpha-shadow-inset: inset 0 1px 2px rgba(60, 40, 20, 0.08);
+  --alpha-danger-press: color-mix(in srgb, var(--danger) 88%, #000000);
+}
+
+/* ===============================
+   3. BASE / RESETS
+   =============================== */
+
+html,
+body,
+#root {
+  background: var(--bg);
+  color: var(--text);
+}
+
+button,
+input,
+textarea,
+select,
+a {
+  color: inherit;
+}
+
+/* No backdrop blur anywhere in the flat design — neutralise the utility
+   classes outright so legacy markup cannot reintroduce it. */
+.backdrop-blur,
+.backdrop-blur-sm,
+.backdrop-blur-md,
+.backdrop-blur-lg,
+.backdrop-blur-xl,
+.backdrop-blur-2xl,
+.backdrop-blur-3xl,
+[class*="backdrop-blur"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.blur,
+.blur-sm,
+.blur-md,
+.blur-lg,
+.blur-xl,
+.blur-2xl,
+.blur-3xl {
+  filter: none !important;
+}
+
+.text-glow,
+.text-glow-gold {
+  text-shadow: none;
+}
+
+.border-glow {
+  box-shadow: none;
+}
+
+.theme-switching * {
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    fill 180ms ease,
+    stroke 180ms ease !important;
+}
+
+/* Shared interactive transition (150–200ms ease). */
+a,
+button,
+input,
+textarea,
+select,
+[role="button"] {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Scrollbars, tinted with the token border. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* ===============================
+   4. BASE CLASSES
+   =============================== */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    opacity 180ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-strong);
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--danger);
+  color: var(--on-accent);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    opacity 180ms ease;
+}
+
+.btn-danger:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.input {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  padding: 0.625rem 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.input::placeholder {
+  color: var(--muted);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ===============================
+   5. GLOSS UTILITY
+   Subtle top highlight — "glossy-clear" surface. Layer over a .card or
+   any surface background.
+   =============================== */
+
+.glossy {
+  background-image: var(--gloss);
+}
+
+/* ===============================
+   6. AUTH PAGES
+   Centered clean card, pure CSS + text logo, no images/mascot.
+   =============================== */
+
+.auth-page {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+}
+
+.auth-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-size: 1.05rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.auth-brand .auth-brand-accent {
+  color: var(--accent);
+}
+
+.auth-brand .auth-brand-sub {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.auth-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.auth-nav-link {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.auth-nav-link:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}
+
+.auth-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.auth-intro {
+  text-align: center;
+  max-width: 30rem;
+  margin-bottom: 1.5rem;
+}
+
+.auth-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.5rem;
+}
+
+.auth-intro h1 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0 0 0.5rem;
+}
+
+.auth-intro p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0;
+}
+
+.auth-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.auth-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.auth-features li svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 26rem;
+  padding: 1.5rem;
+}
+
+.auth-card-header {
+  margin-bottom: 1.25rem;
+}
+
+.auth-card-header p {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.35rem;
+}
+
+.auth-card-header h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0 0 0.35rem;
+}
+
+.auth-card-header span {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.auth-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.auth-field-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.auth-field-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .auth-field-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.auth-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-input-wrap > svg {
+  position: absolute;
+  left: 0.75rem;
+  height: 1rem;
+  width: 1rem;
+  color: var(--muted);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.auth-input-wrap .input {
+  padding-left: 2.35rem;
+}
+
+.auth-input-wrap .auth-input-toggle {
+  position: absolute;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.75rem;
+  width: 1.75rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.auth-input-wrap .auth-input-toggle:hover {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+.auth-input-wrap:has(.auth-input-toggle) .input {
+  padding-right: 2.5rem;
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.auth-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem 0.875rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.auth-alert svg {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.auth-alert--error {
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--border) 55%);
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface-2));
+  color: var(--text);
+}
+
+.auth-alert--error svg {
+  color: var(--danger);
+}
+
+.auth-alert--success {
+  border-color: color-mix(in srgb, var(--success) 45%, var(--border) 55%);
+  background: color-mix(in srgb, var(--success) 10%, var(--surface-2));
+  color: var(--text);
+}
+
+.auth-alert--success svg {
+  color: var(--success);
+}
+
+.auth-footer-copy {
+  margin: 1.25rem 0 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.auth-footer-copy a {
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.auth-footer-copy a:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}
+
+/* Theme switcher (3 options) — used in the sidebar and on auth pages. */
+.theme-switcher {
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0.2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.theme-switcher button {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.theme-switcher button:hover {
+  color: var(--text);
+  background: var(--surface-3);
+}
+
+.theme-switcher button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ===============================
+   7. LEGACY CLASS SHIMS
+   Flat re-definitions for classes used by pages outside the redesign
+   scope, so deleting the old stylesheets does not unstyle them.
+   =============================== */
+
+/* Text / muted */
+.alpha-text {
+  color: var(--text);
+}
+
+.alpha-text-muted,
+.alpha-text-subtle,
+.text-muted,
+.text-muted-foreground,
+[class*="text-muted"] {
+  color: var(--muted);
+}
+
+.alpha-muted {
+  color: var(--muted);
+}
+
+.alpha-terminal-eta {
+  color: var(--muted);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+}
+
+/* Backgrounds / surfaces */
+.alpha-bg {
+  background-color: var(--bg);
+}
+
+.alpha-surface {
+  background-color: var(--surface);
+}
+
+.alpha-surface-2 {
+  background-color: var(--surface-2);
+}
+
+.alpha-surface-soft {
+  background-color: var(--surface-2);
+}
+
+.alpha-surface-strong {
+  background-color: var(--bg);
+}
+
+.alpha-panel,
+.alpha-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.alpha-hover-soft {
+  background-color: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+.alpha-overlay {
+  background: var(--overlay);
+}
+
+/* Borders */
+.alpha-border {
+  border-color: var(--border);
+}
+
+.alpha-border-strong {
+  border-color: var(--border-strong);
+}
+
+.border-alpha-border,
+.border-border {
+  border-color: var(--border);
+}
+
+/* Accent / signal / highlight */
+.alpha-accent,
+.alpha-main,
+.alpha-signal,
+.alpha-highlight {
+  color: var(--accent);
+}
+
+.alpha-accent-contrast {
+  color: var(--on-accent);
+}
+
+.alpha-accent-from {
+  color: var(--accent);
+}
+
+.alpha-accent-to {
+  color: var(--accent-strong);
+}
+
+.alpha-signal-soft,
+.alpha-highlight-soft {
+  background-color: var(--accent-soft);
+}
+
+.alpha-signal-softest {
+  background-color: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.alpha-signal-border,
+.alpha-highlight-border {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border) 58%);
+}
+
+.alpha-signal-strong {
+  color: var(--accent-strong);
+}
+
+.alpha-signal-press {
+  color: var(--accent-strong);
+}
+
+.alpha-signal-glow {
+  background-color: var(--accent-soft);
+}
+
+/* Status colors */
+.alpha-success {
+  color: var(--success);
+}
+
+.alpha-warning {
+  color: var(--warning);
+}
+
+.alpha-danger {
+  color: var(--danger);
+}
+
+.alpha-info {
+  color: var(--info);
+}
+
+.alpha-violet {
+  color: var(--accent);
+}
+
+.alpha-violet-soft {
+  background-color: var(--accent-soft);
+}
+
+.alpha-violet-softest {
+  background-color: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.alpha-violet-border {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border) 58%);
+}
+
+.alpha-success-soft {
+  background-color: color-mix(in srgb, var(--success) 12%, transparent);
+}
+
+.alpha-warning-soft {
+  background-color: color-mix(in srgb, var(--warning) 12%, transparent);
+}
+
+.alpha-danger-soft {
+  background-color: color-mix(in srgb, var(--danger) 12%, transparent);
+}
+
+.alpha-danger-border {
+  border-color: color-mix(in srgb, var(--danger) 42%, var(--border) 58%);
+}
+
+.alpha-warning-border {
+  border-color: color-mix(in srgb, var(--warning) 38%, var(--border) 62%);
+}
+
+.alpha-info-soft {
+  background-color: color-mix(in srgb, var(--info) 12%, transparent);
+}
+
+.alpha-info-border {
+  border-color: color-mix(in srgb, var(--info) 42%, var(--border) 58%);
+}
+
+.alpha-success-border {
+  border-color: color-mix(in srgb, var(--success) 38%, var(--border) 62%);
+}
+
+/* Chrome gradient (legacy decorative) */
+.alpha-chrome {
+  background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.alpha-chrome-soft {
+  background-color: var(--accent-soft);
+}
+
+.alpha-shadow {
+  box-shadow: var(--shadow-sm);
+}
+
+.alpha-brand-logo {
+  height: 2rem;
+  width: 2rem;
+  object-fit: contain;
+}
+
+/* Topbar chip */
+.alpha-topbar-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+/* Cards / panels from the old macOS kit — now flat. */
+.macos-card,
+.macos-panel,
+.macos-premium-card,
+.terminal-card,
+.hud-panel,
+.eco-card,
+.eco-block,
+.eco-hero,
+[data-slot="card"],
+[role="dialog"] {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.macos-card:hover,
+.macos-panel:hover,
+.terminal-card:hover,
+.hud-panel:hover {
+  border-color: var(--border-strong);
+}
+
+.macos-root,
+.macos-app-shell {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.macos-theme-monochrome {
+  filter: none;
+}
+
+/* Legacy buttons */
+.macos-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.macos-btn:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+.macos-btn--primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--on-accent);
+}
+
+.macos-btn--primary:hover {
+  background: var(--accent-strong);
+}
+
+.macos-btn--ghost {
+  background: transparent;
+}
+
+.macos-btn--danger {
+  background: var(--danger);
+  border-color: transparent;
+  color: var(--on-accent);
+}
+
+/* Legacy inputs */
+.macos-input,
+.macos-modal-input {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  padding: 0.625rem 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.macos-input::placeholder,
+.macos-modal-input::placeholder {
+  color: var(--muted);
+}
+
+.macos-input:focus,
+.macos-modal-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Legacy page chrome */
+.macos-page-shell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.macos-page-header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.macos-page-kicker,
+.macos-section-label,
+.macos-modal-section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.macos-page-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.macos-page-subtitle {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Legacy modal / popover */
+.macos-modal,
+.macos-modal-block,
+.macos-modal-compact,
+.macos-delete-modal,
+.macos-popover {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+}
+
+.macos-modal-header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.macos-modal-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.macos-modal-description,
+.macos-modal-note {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.macos-modal-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.macos-modal-submit {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.macos-delete-icon {
+  color: var(--danger);
+}
+
+/* Legacy misc */
+.macos-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.macos-focus:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.macos-empty-state {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+
+.macos-card-entry {
+  animation: macos-animate-up 200ms ease-out;
+}
+
+.macos-animate-up {
+  animation: macos-animate-up 200ms ease-out;
+}
+
+@keyframes macos-animate-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hud-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  padding: 0.25rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+
+.hud-badge-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.hud-metric-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  min-width: 8rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.hud-metric-badge strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Tables (legacy macos-table) */
+table.macos-table th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+}
+
+table.macos-table td,
+table.macos-table th {
+  padding: 6px 8px;
+  vertical-align: middle;
+}
+
+table.macos-table tr:hover td {
+  background: var(--surface-2);
+}
+
+/* Logo marquee fade edges */
+.alpha-logo-marquee::before,
+.alpha-logo-marquee::after {
+  background: linear-gradient(90deg, var(--bg) 0%, transparent 100%);
+}

@@ -56,10 +56,10 @@ function FilterSelect({
 }) {
   return (
     <Select value={value} onValueChange={onValueChange}>
-      <SelectTrigger className="h-10 min-w-[132px] flex-1 rounded-lg border-alpha-border bg-[color:var(--alpha-surface)] px-3 text-[13px] font-medium alpha-text shadow-none transition-colors duration-150 hover:border-[color:var(--alpha-border-strong)] focus:ring-0 sm:flex-none">
+      <SelectTrigger className="h-10 min-w-[132px] flex-1 rounded-lg border-[var(--border)] bg-[var(--surface)] px-3 text-[13px] font-medium text-[var(--text)] shadow-none transition-colors duration-150 hover:border-[var(--border-strong)] focus:ring-0 sm:flex-none">
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
-      <SelectContent className="macos-popover border-alpha-border">
+      <SelectContent className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)] border-[var(--border)]">
         {children}
       </SelectContent>
     </Select>
@@ -94,24 +94,24 @@ export function ProjectFilterBar({
   return (
     <section className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-        <div className="inline-flex items-center gap-2 rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] alpha-text-muted">
-          <Filter className="h-3.5 w-3.5 text-[color:var(--alpha-highlight)]" />
+        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+          <Filter className="h-3.5 w-3.5 text-[var(--accent)]" />
           Project finder
         </div>
-        <span className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] alpha-text-muted">
+        <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
           {resultCount} of {totalCount}
         </span>
       </div>
 
-      <div className="rounded-xl border border-alpha-border bg-[color:var(--alpha-panel)] p-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
+      <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-sm)]">
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
-          <label className="flex h-10 min-w-0 flex-1 items-center gap-3 rounded-lg border border-alpha-border bg-[color:var(--alpha-surface)] px-3 transition-colors duration-150 focus-within:border-[color:var(--alpha-highlight-border)]">
-            <Search className="h-4 w-4 shrink-0 alpha-text-muted" />
+          <label className="flex h-10 min-w-0 flex-1 items-center gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 transition-colors duration-150 focus-within:border-[var(--border-strong)]">
+            <Search className="h-4 w-4 shrink-0 text-[var(--muted)]" />
             <Input
               placeholder="Search projects, wallet, email..."
               value={filters.search}
               onChange={handleSearchChange}
-              className="h-auto border-0 bg-transparent p-0 text-[13px] font-medium shadow-none alpha-text placeholder:text-[color:var(--alpha-text-muted)] focus-visible:ring-0"
+              className="h-auto border-0 bg-transparent p-0 text-[13px] font-medium shadow-none text-[var(--text)] placeholder:text-[var(--muted)] focus-visible:ring-0"
             />
           </label>
 
@@ -193,7 +193,7 @@ export function ProjectFilterBar({
               variant="ghost"
               onClick={handleReset}
               disabled={!hasActiveFilters}
-              className="h-10 rounded-lg border border-alpha-border bg-[color:var(--alpha-surface)] px-3 text-[13px] font-semibold alpha-text-muted transition-colors duration-150 hover:bg-[color:var(--alpha-hover-soft)] hover:alpha-text disabled:cursor-not-allowed disabled:opacity-45"
+              className="h-10 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-[13px] font-semibold text-[var(--muted)] transition-colors duration-150 hover:bg-[var(--surface-2)] hover:text-[var(--text)] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <RotateCcw className="mr-2 h-3.5 w-3.5" />
               Reset Filter

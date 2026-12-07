@@ -29,7 +29,7 @@ export function LiveAirdropPage() {
       chain: item.source || 'Airdrops.io',
       category: item.tag || 'Airdrop',
       status: 'Live',
-      accent: 'var(--alpha-info)',
+      accent: 'var(--info)',
       logo: item.image || '/logos/airdrops.png',
       portalUrl: item.link,
       sourceUrl: item.link,
@@ -59,27 +59,27 @@ export function LiveAirdropPage() {
 
   return (
     <DashboardLayout disableMonochrome>
-      <div className="macos-root macos-page-shell">
-        <div className="macos-page-header macos-animate-up p-5 sm:p-6">
+      <div className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8">
+        <div className="mb-6 p-5 sm:p-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <div className="macos-page-kicker">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
                 <Radio className="h-3.5 w-3.5" />
                 Live Airdrop
               </div>
-              <h1 className="macos-page-title mt-3">Live Airdrop</h1>
-              <p className="macos-page-subtitle mt-2">
+              <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--text)] mt-3">Live Airdrop</h1>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] mt-2">
                 Feed peluang airdrop terbaru dari Airdrops.io, dipisah dari halaman check eligibility.
               </p>
             </div>
 
-            <label className="flex h-12 w-full items-center gap-3 rounded-[1rem] border border-[color:var(--alpha-border-strong)] bg-[color:var(--alpha-surface)] px-4 lg:max-w-[360px]">
-              <Search className="h-4 w-4 alpha-text-muted" />
+            <label className="flex h-12 w-full items-center gap-3 rounded-[1rem] border border-[var(--border-strong)] bg-[var(--surface)] px-4 lg:max-w-[360px]">
+              <Search className="h-4 w-4 text-[var(--muted)]" />
               <input
                 value={query}
                 onChange={handleSearchChange}
                 placeholder="Cari airdrop..."
-                className="w-full border-0 bg-transparent p-0 text-[15px] alpha-text outline-none placeholder:text-[color:var(--alpha-text-muted)]"
+                className="w-full border-0 bg-transparent p-0 text-[15px] text-[var(--text)] outline-none placeholder:text-[var(--muted)]"
               />
             </label>
           </div>
@@ -88,8 +88,8 @@ export function LiveAirdropPage() {
         <section className="mt-5">
           <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-sm font-semibold alpha-text">Airdrop live</h2>
-              <p className="text-sm alpha-text-muted">
+              <h2 className="text-sm font-semibold text-[var(--text)]">Airdrop live</h2>
+              <p className="text-sm text-[var(--muted)]">
                 Daftar campaign dan guide terbaru. Official checker tetap ada di menu Check Eligibility.
               </p>
             </div>
@@ -97,7 +97,7 @@ export function LiveAirdropPage() {
               href={sourceUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex text-sm font-medium alpha-text-muted underline-offset-4 hover:text-[color:var(--alpha-text)] hover:underline"
+              className="inline-flex text-sm font-medium text-[var(--muted)] underline-offset-4 hover:text-[var(--text)] hover:underline"
             >
               Source Airdrops.io
             </a>
@@ -106,13 +106,13 @@ export function LiveAirdropPage() {
           {loading && liveAirdrops.length === 0 ? (
             <div className="mb-3 grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
               {Array.from({ length: 3 }).map((_, index) => (
-                <div key={index} className="macos-card rounded-[1.15rem] p-4 shadow-none">
+                <div key={index} className="card glossy rounded-[1.15rem] p-4 shadow-none">
                   <div className="flex gap-4">
-                    <div className="h-16 w-16 rounded-[1rem] bg-[color:var(--alpha-hover-soft)]" />
+                    <div className="h-16 w-16 rounded-[1rem] bg-[var(--surface-2)]" />
                     <div className="flex-1">
-                      <div className="h-4 w-2/3 rounded-full bg-[color:var(--alpha-hover-soft)]" />
-                      <div className="mt-3 h-3 w-1/2 rounded-full bg-[color:var(--alpha-hover-soft)]" />
-                      <div className="mt-4 h-3 w-full rounded-full bg-[color:var(--alpha-hover-soft)]" />
+                      <div className="h-4 w-2/3 rounded-full bg-[var(--surface-2)]" />
+                      <div className="mt-3 h-3 w-1/2 rounded-full bg-[var(--surface-2)]" />
+                      <div className="mt-4 h-3 w-full rounded-full bg-[var(--surface-2)]" />
                     </div>
                   </div>
                 </div>
@@ -121,7 +121,7 @@ export function LiveAirdropPage() {
           ) : null}
 
           {error && liveAirdrops.length === 0 ? (
-            <div className="mb-3 rounded-[1rem] border border-[color:var(--alpha-danger-border)] bg-[color:var(--alpha-danger-soft)] px-4 py-3 text-sm text-[color:var(--alpha-danger)]">
+            <div className="mb-3 rounded-[1rem] border border-[color-mix(in_srgb,var(--danger)_42%,var(--border)_58%)] bg-[color-mix(in_srgb,var(--danger)_12%,transparent)] px-4 py-3 text-sm text-[var(--danger)]">
               Live airdrop dari Airdrops.io sedang gagal dimuat.
             </div>
           ) : null}
@@ -133,11 +133,11 @@ export function LiveAirdropPage() {
               return (
                 <article
                   key={entry.id}
-                  className="macos-card group rounded-[1.15rem] p-4 shadow-none"
+                  className="card glossy group rounded-[1.15rem] p-4 shadow-none"
                 >
                   <div className="flex items-start gap-4">
                     <div
-                      className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[1rem] border border-[color:var(--alpha-border-strong)] bg-[color:var(--alpha-panel)]"
+                      className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[1rem] border border-[var(--border-strong)] bg-[var(--surface)]"
                       style={{ boxShadow: 'none' }}
                     >
                       {showLogo ? (
@@ -149,7 +149,7 @@ export function LiveAirdropPage() {
                           onError={() => setLogoError((current) => ({ ...current, [entry.id]: true }))}
                         />
                       ) : (
-                        <span className="text-lg font-bold alpha-text">
+                        <span className="text-lg font-bold text-[var(--text)]">
                           {entry.name.slice(0, 2).toUpperCase()}
                         </span>
                       )}
@@ -158,18 +158,18 @@ export function LiveAirdropPage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <h2 className="truncate text-lg font-semibold alpha-text">{entry.name}</h2>
-                          <p className="mt-1 text-sm alpha-text-muted">{entry.chain} / {entry.category}</p>
+                          <h2 className="truncate text-lg font-semibold text-[var(--text)]">{entry.name}</h2>
+                          <p className="mt-1 text-sm text-[var(--muted)]">{entry.chain} / {entry.category}</p>
                         </div>
-                        <span className="rounded-full border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] px-2.5 py-1 text-xs font-medium alpha-text-muted">
+                        <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-xs font-medium text-[var(--muted)]">
                           {entry.category}
                         </span>
                       </div>
 
-                      <p className="mt-3 line-clamp-2 text-sm leading-6 alpha-text-muted">
+                      <p className="mt-3 line-clamp-2 text-sm leading-6 text-[var(--muted)]">
                         {entry.note || entry.summary}
                       </p>
-                      <p className="mt-2 text-xs alpha-text-muted">
+                      <p className="mt-2 text-xs text-[var(--muted)]">
                         Update {formatPublishedAt(entry.verifiedAt)}
                       </p>
                     </div>
@@ -180,7 +180,7 @@ export function LiveAirdropPage() {
                       href={entry.portalUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="macos-btn macos-btn--primary inline-flex flex-1 items-center justify-center gap-2 px-4 py-2.5 text-sm"
+                      className="btn-primary inline-flex flex-1 items-center justify-center gap-2 px-4 py-2.5 text-sm"
                     >
                       <ArrowUpRight className="h-4 w-4" />
                       Open airdrop
@@ -189,7 +189,7 @@ export function LiveAirdropPage() {
                       href={entry.sourceUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="macos-btn macos-btn--ghost inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm"
+                      className="btn-ghost inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm"
                     >
                       <Link2 className="h-4 w-4" />
                       Source
@@ -201,8 +201,8 @@ export function LiveAirdropPage() {
           </div>
 
           {filteredAirdrops.length === 0 && !loading ? (
-            <div className="macos-empty-state mt-4 flex min-h-[180px] items-center justify-center p-6">
-              <p className="text-sm alpha-text-muted">Tidak ada airdrop yang cocok dengan kata kunci ini.</p>
+            <div className="card mt-4 flex min-h-[180px] items-center justify-center p-6">
+              <p className="text-sm text-[var(--muted)]">Tidak ada airdrop yang cocok dengan kata kunci ini.</p>
             </div>
           ) : null}
         </section>

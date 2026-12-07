@@ -81,43 +81,26 @@ export function TopBar({ onToggleSidebar }: TopBarProps) {
 
   return (
     <>
-      <header
-        className="alpha-app-topbar fixed inset-x-0 top-0 z-[120] px-2 pt-2 sm:px-3 sm:pt-3 lg:px-4 lg:pt-4"
-      >
-        <div
-          className="alpha-topbar-shell macos-panel grid h-12 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center rounded-[1.25rem] px-3.5 lg:px-4"
-          style={{
-            borderColor: 'var(--alpha-shell-border)',
-            boxShadow: 'var(--alpha-shadow)',
-            background: 'var(--alpha-topbar-gradient)',
-          }}
-        >
+      <header className="fixed inset-x-0 top-0 z-[120] px-2 pt-2 sm:px-3 sm:pt-3 lg:px-4 lg:pt-4">
+        <div className="card grid h-12 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center px-3.5 lg:px-4">
           <div className="flex min-w-0 items-center gap-3 justify-self-start">
             <button
               onClick={onToggleSidebar}
               aria-label={t('topbar.openSidebar')}
-              className="macos-icon macos-focus flex h-9 w-9 items-center justify-center rounded-[1rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] transition-transform duration-150 ease-out active:scale-95"
+              className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[color:var(--border)] bg-[color:var(--surface-2)] text-[color:var(--text)] transition-colors duration-150 hover:border-[color:var(--border-strong)] active:scale-95"
               type="button"
             >
               <Menu className="h-4 w-4" />
             </button>
 
-            <div className="alpha-topbar-chip hidden px-3 py-1.5 text-[11px] font-display font-semibold uppercase tracking-[0.18em] md:flex">
-              <span
-                className="h-2 w-2 rounded-full bg-[color:var(--alpha-text-muted)]"
-                style={{ boxShadow: 'none' }}
-              />
+            <div className="alpha-topbar-chip hidden px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] md:flex">
+              <span className="h-2 w-2 rounded-full bg-[color:var(--muted)]" />
               {currentSectionLabel}
             </div>
           </div>
 
-          <div
-            className="alpha-topbar-chip hidden items-center gap-2 justify-self-center px-3.5 py-1.5 text-[11.5px] font-display font-bold tracking-[0.08em] alpha-text lg:flex"
-            style={{
-              borderColor: 'var(--alpha-topbar-chip-border)',
-            }}
-          >
-            <Clock3 className="h-3.5 w-3.5 alpha-text-muted" />
+          <div className="alpha-topbar-chip hidden items-center gap-2 justify-self-center px-3.5 py-1.5 text-[11.5px] font-bold tracking-[0.08em] lg:flex">
+            <Clock3 className="h-3.5 w-3.5" />
             {formattedTime}
           </div>
 
@@ -125,7 +108,7 @@ export function TopBar({ onToggleSidebar }: TopBarProps) {
             <button
               type="button"
               onClick={toggleTheme}
-              className="alpha-topbar-theme-toggle macos-icon macos-focus flex h-9 w-9 items-center justify-center rounded-[1rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] transition-transform duration-150 ease-out active:scale-95"
+              className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[color:var(--border)] bg-[color:var(--surface-2)] text-[color:var(--text)] transition-colors duration-150 hover:border-[color:var(--border-strong)] active:scale-95"
               aria-label={isDark ? 'Switch to day mode' : 'Switch to night mode'}
               title={isDark ? 'Day mode' : 'Night mode'}
             >
@@ -135,7 +118,7 @@ export function TopBar({ onToggleSidebar }: TopBarProps) {
             {session?.user ? (
               <button
                 onClick={() => setIsAddModalOpen(true)}
-                className="macos-btn macos-btn--primary inline-flex items-center gap-2 rounded-[1rem] px-3.5 py-2 text-[11px] font-display font-semibold uppercase tracking-[0.18em] md:px-4"
+                className="btn-primary rounded-[10px] px-3.5 py-2 text-[11px] uppercase tracking-[0.18em] md:px-4"
                 title={t('topbar.addAirdrop')}
               >
                 <Plus className="h-4 w-4" />

@@ -32,45 +32,45 @@ type Tone = { name: string; bg: string; text: string; border: string; color: str
 const TONES = {
   green: {
     name: "green",
-    bg: "bg-[color:var(--alpha-success-soft)]",
-    text: "text-[color:var(--alpha-success)]",
-    border: "border-[color:var(--alpha-success-border)]",
-    color: "var(--alpha-success)", background: "var(--alpha-success-soft)", borderColor: "var(--alpha-success-border)",
+    bg: "bg-[color-mix(in_srgb,_var(--success)_12%,_transparent)]",
+    text: "text-[var(--success)]",
+    border: "border-[color-mix(in_srgb,_var(--success)_40%,_var(--border)_60%)]",
+    color: "var(--success)", background: "color-mix(in srgb, var(--success) 12%, transparent)", borderColor: "color-mix(in srgb, var(--success) 40%, var(--border) 60%)",
   },
   yellow: {
     name: "yellow",
-    bg: "bg-[color:var(--alpha-warning-soft)]",
-    text: "text-[color:var(--alpha-warning)]",
-    border: "border-[color:var(--alpha-warning-border)]",
-    color: "var(--alpha-warning)", background: "var(--alpha-warning-soft)", borderColor: "var(--alpha-warning-border)",
+    bg: "bg-[color-mix(in_srgb,_var(--warning)_12%,_transparent)]",
+    text: "text-[var(--warning)]",
+    border: "border-[color-mix(in_srgb,_var(--warning)_40%,_var(--border)_60%)]",
+    color: "var(--warning)", background: "color-mix(in srgb, var(--warning) 12%, transparent)", borderColor: "color-mix(in srgb, var(--warning) 40%, var(--border) 60%)",
   },
   red: {
     name: "red",
-    bg: "bg-[color:var(--alpha-danger-soft)]",
-    text: "text-[color:var(--alpha-danger)]",
-    border: "border-[color:var(--alpha-danger-border)]",
-    color: "var(--alpha-danger)", background: "var(--alpha-danger-soft)", borderColor: "var(--alpha-danger-border)",
+    bg: "bg-[color-mix(in_srgb,_var(--danger)_12%,_transparent)]",
+    text: "text-[var(--danger)]",
+    border: "border-[color-mix(in_srgb,_var(--danger)_40%,_var(--border)_60%)]",
+    color: "var(--danger)", background: "color-mix(in srgb, var(--danger) 12%, transparent)", borderColor: "color-mix(in srgb, var(--danger) 40%, var(--border) 60%)",
   },
   gray: {
     name: "gray",
-    bg: "bg-[color:var(--alpha-hover-soft)]",
-    text: "text-[color:var(--alpha-text-muted)]",
-    border: "border-[color:var(--alpha-border-strong)]",
-    color: "var(--alpha-text-muted)", background: "var(--alpha-hover-soft)", borderColor: "var(--alpha-border-strong)",
+    bg: "bg-[var(--surface-2)]",
+    text: "text-[var(--muted)]",
+    border: "border-[var(--border-strong)]",
+    color: "var(--muted)", background: "var(--surface-2)", borderColor: "var(--border-strong)",
   },
   orange: {
     name: "orange",
-    bg: "bg-[color:var(--alpha-highlight-soft)]",
-    text: "text-[color:var(--alpha-highlight)]",
-    border: "border-[color:var(--alpha-highlight-border)]",
-    color: "var(--alpha-highlight)", background: "var(--alpha-highlight-soft)", borderColor: "var(--alpha-highlight-border)",
+    bg: "bg-[var(--accent-soft)]",
+    text: "text-[var(--accent)]",
+    border: "border-[var(--border-strong)]",
+    color: "var(--accent)", background: "var(--accent-soft)", borderColor: "var(--border-strong)",
   },
   teal: {
     name: "teal",
-    bg: "bg-[color:var(--alpha-info-soft)]",
-    text: "text-[color:var(--alpha-info)]",
-    border: "border-[color:var(--alpha-info-border)]",
-    color: "var(--alpha-info)", background: "var(--alpha-info-soft)", borderColor: "var(--alpha-info-border)",
+    bg: "bg-[color-mix(in_srgb,_var(--info)_12%,_transparent)]",
+    text: "text-[var(--info)]",
+    border: "border-[color-mix(in_srgb,_var(--info)_40%,_var(--border)_60%)]",
+    color: "var(--info)", background: "color-mix(in srgb, var(--info) 12%, transparent)", borderColor: "color-mix(in srgb, var(--info) 40%, var(--border) 60%)",
   },
 } satisfies Record<string, Tone>;
 
@@ -120,7 +120,7 @@ const priorityMeta = (priority?: string) => {
 
 const badgeClass = (tone: Tone) =>
   cn(
-    `project-badge project-badge-${tone.name} inline-flex h-6 items-center rounded-full border px-2.5 text-[11px] font-semibold leading-none`,
+    `inline-flex h-6 items-center rounded-full border px-2.5 text-[11px] font-semibold leading-none`,
     tone.bg,
     tone.text,
     tone.border
@@ -148,7 +148,7 @@ function ProjectCardAvatar({
 
   return (
     <div
-      className="flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-xl border border-alpha-border bg-[color:var(--alpha-surface)]"
+      className="flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]"
       aria-hidden="true"
     >
       {!hasLogoError ? (
@@ -172,7 +172,7 @@ function ProjectCardAvatar({
           onError={() => setTwitterError(true)}
         />
       ) : (
-        <span className="text-lg font-semibold alpha-text">
+        <span className="text-lg font-semibold text-[var(--text)]">
           {airdrop.projectName[0]?.toUpperCase()}
         </span>
       )}
@@ -205,9 +205,9 @@ function IconAction({
       title={label}
       onClick={onClick}
       className={cn(
-        "h-9 w-9 rounded-lg border border-alpha-border bg-[color:var(--alpha-surface)] alpha-text-muted transition-all duration-150 hover:-translate-y-px hover:bg-[color:var(--alpha-hover-soft)] hover:text-[color:var(--alpha-text)] disabled:opacity-40",
-        danger && "hover:border-[color:var(--alpha-danger-border)] hover:bg-[color:var(--alpha-danger-soft)] hover:text-[color:var(--alpha-danger)]",
-        active && "border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)] text-[color:var(--alpha-highlight)]"
+        "h-9 w-9 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] transition-all duration-150 hover:bg-[var(--surface-2)] hover:text-[var(--text)] disabled:opacity-40",
+        danger && "hover:border-[color-mix(in_srgb,_var(--danger)_40%,_var(--border)_60%)] hover:bg-[color-mix(in_srgb,_var(--danger)_12%,_transparent)] hover:text-[var(--danger)]",
+        active && "border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent)]"
       )}
     >
       {children}
@@ -227,12 +227,12 @@ function MetaRow({
   title?: string;
 }) {
   return (
-    <div className="min-w-0 rounded-lg border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-2">
-      <div className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] alpha-text-muted">
+    <div className="min-w-0 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2">
+      <div className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
         {icon}
         {label}
       </div>
-      <div className="truncate text-[13px] font-semibold alpha-text" title={title}>
+      <div className="truncate text-[13px] font-semibold text-[var(--text)]" title={title}>
         {value}
       </div>
     </div>
@@ -271,7 +271,7 @@ const ProjectMobileCard = memo(function ProjectMobileCard({
 
   return (
     <article
-      className="overflow-hidden rounded-xl border border-alpha-border bg-[color:var(--alpha-panel)] shadow-[0_8px_24px_rgba(0,0,0,0.14)] transition-[border-color,transform,background] duration-200 hover:-translate-y-0.5 hover:border-[color:var(--alpha-border-strong)]"
+      className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-sm)] transition-[border-color,transform,background] duration-200 hover:border-[var(--border-strong)]"
       style={{ animationDelay: `${Math.min(index, 6) * 24}ms` }}
     >
       <div className="space-y-3 p-3">
@@ -283,17 +283,17 @@ const ProjectMobileCard = memo(function ProjectMobileCard({
           />
           <div className="min-w-0 flex-1">
             <div className="flex min-w-0 items-center gap-2">
-              <h3 className="truncate text-[15px] font-semibold leading-5 alpha-text" title={airdrop.projectName}>
+              <h3 className="truncate text-[15px] font-semibold leading-5 text-[var(--text)]" title={airdrop.projectName}>
                 {airdrop.projectName}
               </h3>
               {isPriority && (
-                <Star className="h-3.5 w-3.5 flex-shrink-0" style={{ color: 'var(--alpha-danger)', fill: 'var(--alpha-danger)' }} />
+                <Star className="h-3.5 w-3.5 flex-shrink-0" style={{ color: 'var(--danger)', fill: 'var(--danger)' }} />
               )}
             </div>
-            <p className="mt-0.5 truncate text-[12px] alpha-text-muted" title={airdrop.twitterUsername || undefined}>
+            <p className="mt-0.5 truncate text-[12px] text-[var(--muted)]" title={airdrop.twitterUsername || undefined}>
               {airdrop.twitterUsername ? `@${airdrop.twitterUsername.replace("@", "")}` : airdrop.projectCategory ?? "Other"}
             </p>
-            <p className="mt-1 truncate text-[10px] alpha-text-muted" title="Tanggal dan waktu dibuat">
+            <p className="mt-1 truncate text-[10px] text-[var(--muted)]" title="Tanggal dan waktu dibuat">
               {formatProjectDateTime(airdrop.createdAt)}
             </p>
           </div>
@@ -311,7 +311,7 @@ const ProjectMobileCard = memo(function ProjectMobileCard({
           </span>
           <Badge
             variant="outline"
-            className="h-6 max-w-full truncate border-alpha-border bg-[color:var(--alpha-hover-soft)] text-[11px] font-semibold text-[color:var(--alpha-text-muted)]"
+            className="h-6 max-w-full truncate border-[var(--border)] bg-[var(--surface-2)] text-[11px] font-semibold text-[var(--muted)]"
           >
             {airdrop.projectCategory ?? "Other"}
           </Badge>
@@ -341,7 +341,7 @@ const ProjectMobileCard = memo(function ProjectMobileCard({
                 onPriority(airdrop);
               }}
             >
-              <Star className="h-3.5 w-3.5" style={isPriority ? { color: 'var(--alpha-danger)', fill: 'var(--alpha-danger)' } : undefined} />
+              <Star className="h-3.5 w-3.5" style={isPriority ? { color: 'var(--danger)', fill: 'var(--danger)' } : undefined} />
             </IconAction>
             <IconAction label="Edit" onClick={() => onEdit(airdrop)}>
               <Edit2 className="h-3.5 w-3.5" />
@@ -375,7 +375,7 @@ const ProjectMobileCard = memo(function ProjectMobileCard({
             size="sm"
             onClick={() => setIsExpanded((value) => !value)}
             aria-expanded={isExpanded}
-            className="h-9 rounded-lg border border-alpha-border bg-[color:var(--alpha-surface)] px-3 text-[12px] font-semibold alpha-text-muted hover:bg-[color:var(--alpha-hover-soft)] hover:alpha-text"
+            className="h-9 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-[12px] font-semibold text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
           >
             More
             <ChevronDown
@@ -389,7 +389,7 @@ const ProjectMobileCard = memo(function ProjectMobileCard({
       </div>
 
       <div
-        className="overflow-hidden border-t border-alpha-border transition-[max-height,opacity] duration-200"
+        className="overflow-hidden border-t border-[var(--border)] transition-[max-height,opacity] duration-200"
         style={{ maxHeight: isExpanded ? 420 : 0, opacity: isExpanded ? 1 : 0 }}
       >
         <div className="grid gap-2 p-4 pt-3">
@@ -429,7 +429,7 @@ export function MobileProjectCards({
   onPriority,
 }: MobileProjectCardProps) {
   return (
-    <div className="project-list-scroll space-y-2 lg:hidden">
+    <div className="overflow-x-auto space-y-2 lg:hidden">
       {airdrops.map((airdrop, index) => (
         <ProjectMobileCard
           key={airdrop.id}

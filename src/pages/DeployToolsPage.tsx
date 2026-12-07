@@ -89,7 +89,7 @@ export function DeployToolsPage() {
     const customEntry: CustomDeployTool = {
       id: `manual-${Date.now()}`,
       name: trimmedName,
-      accent: selectedChain?.accent ?? 'var(--alpha-highlight)',
+      accent: selectedChain?.accent ?? 'var(--accent)',
       badge: createToolBadge(trimmedName),
       logo: normalizedLogo || selectedChain?.logo,
       description: `${trimmedName} ditambah manual untuk flow deploy ${manualForm.assetType.toLowerCase()} yang belum ada di directory utama.`,
@@ -151,17 +151,17 @@ export function DeployToolsPage() {
 
   return (
     <DashboardLayout disableMonochrome>
-      <div className="macos-root macos-page-shell">
-        <div className="macos-page-header macos-animate-up">
-          <div className="macos-page-kicker">
+      <div className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8">
+        <div className="mb-6">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
             <Rocket className="h-3.5 w-3.5" />
             Deploy deck
           </div>
 
           <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px] xl:items-start">
             <div>
-              <h1 className="macos-page-title">Deploy Token / NFT</h1>
-              <p className="macos-page-subtitle">
+              <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--text)]">Deploy Token / NFT</h1>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
                 Halaman internal untuk kumpulan tool deploy token, NFT, dan contract yang gratis atau punya free tier,
                 lengkap dengan cakupan chain dan mode no-code sampai builder docs.
               </p>
@@ -176,11 +176,11 @@ export function DeployToolsPage() {
               ].map((stat, index) => (
                 <div
                   key={stat.label}
-                  className="macos-card macos-card-entry rounded-[1.35rem] px-4 py-3"
+                  className="card glossy rounded-[1.35rem] px-4 py-3"
                   style={{ '--mac-delay': `${index * 40}ms` } as MacDelayStyle}
                 >
-                  <p className="text-[10px] uppercase tracking-[0.24em] alpha-text-muted">{stat.label}</p>
-                  <p className="mt-2 text-2xl font-bold alpha-text">{stat.value}</p>
+                  <p className="text-[10px] uppercase tracking-[0.24em] text-[var(--muted)]">{stat.label}</p>
+                  <p className="mt-2 text-2xl font-bold text-[var(--text)]">{stat.value}</p>
                 </div>
               ))}
             </div>
@@ -196,8 +196,8 @@ export function DeployToolsPage() {
                 onClick={() => setAssetFilter(filter)}
                 className={`rounded-full border px-3 py-1.5 text-[11px] font-mono uppercase tracking-[0.22em] transition-colors duration-150 ${
                   assetFilter === filter
-                    ? 'border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)] text-[color:var(--alpha-highlight)]'
-                    : 'border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] alpha-text-muted hover:border-[color:var(--alpha-border-strong)] hover:text-[color:var(--alpha-text)]'
+                    ? 'border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]'
                 }`}
               >
                 {filter}
@@ -214,8 +214,8 @@ export function DeployToolsPage() {
                   onClick={() => setEnvironmentFilter(filter)}
                   className={`rounded-full border px-3 py-1.5 text-[11px] font-mono uppercase tracking-[0.22em] transition-colors duration-150 ${
                     environmentFilter === filter
-                      ? 'border-[color:var(--alpha-signal-border)] bg-[color:var(--alpha-signal-soft)] text-[color:var(--alpha-signal)]'
-                      : 'border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] alpha-text-muted hover:border-[color:var(--alpha-border-strong)] hover:text-[color:var(--alpha-text)]'
+                      ? 'border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                      : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]'
                   }`}
                 >
                   {filter}
@@ -224,8 +224,8 @@ export function DeployToolsPage() {
             </div>
 
             <div className="flex w-full flex-col gap-3 sm:flex-row xl:max-w-[620px]">
-              <label className="flex flex-1 items-center gap-3 rounded-[1.2rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] px-4 py-3">
-                <Search className="h-4 w-4 alpha-text-muted" />
+              <label className="flex flex-1 items-center gap-3 rounded-[1.2rem] border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+                <Search className="h-4 w-4 text-[var(--muted)]" />
                 <input
                   value={query}
                   onChange={(event) => {
@@ -233,14 +233,14 @@ export function DeployToolsPage() {
                     startTransition(() => setQuery(value));
                   }}
                   placeholder="Cari tool deploy, docs, atau flow token/NFT..."
-                  className="w-full border-0 bg-transparent p-0 text-sm alpha-text outline-none placeholder:text-[color:var(--alpha-text-muted)]"
+                  className="w-full border-0 bg-transparent p-0 text-sm text-[var(--text)] outline-none placeholder:text-[var(--muted)]"
                 />
               </label>
 
               <select
                 value={chainFilter}
                 onChange={(event) => setChainFilter(event.target.value)}
-                className="rounded-[1.2rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] px-4 py-3 text-sm alpha-text outline-none"
+                className="rounded-[1.2rem] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--text)] outline-none"
               >
                 <option value="All">All chains</option>
                 {Object.values(chainDirectoryMap).map((entry) => (
@@ -256,8 +256,8 @@ export function DeployToolsPage() {
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
           <section>
             <div className="mb-3 flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[color:var(--alpha-highlight)]" />
-              <h2 className="text-xs font-mono uppercase tracking-[0.24em] alpha-text-muted">Deploy tools</h2>
+              <Sparkles className="h-4 w-4 text-[var(--accent)]" />
+              <h2 className="text-xs font-mono uppercase tracking-[0.24em] text-[var(--muted)]">Deploy tools</h2>
             </div>
 
             <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
@@ -269,13 +269,13 @@ export function DeployToolsPage() {
                 return (
                   <article
                     key={entry.id}
-                    className="macos-premium-card macos-card-entry group rounded-[1.7rem] p-4"
+                    className="card group rounded-[1.7rem] p-4"
                     style={{ '--mac-delay': `${index * 26}ms` } as MacDelayStyle}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
                         <div
-                          className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[1rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)] text-sm font-semibold"
+                          className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[1rem] border border-[var(--border)] bg-[var(--surface-2)] text-sm font-semibold"
                           style={{
                             boxShadow: `inset 0 1px 0 color-mix(in srgb, ${entry.accent} 16%, transparent)`,
                             color: entry.accent,
@@ -295,8 +295,8 @@ export function DeployToolsPage() {
                         </div>
 
                         <div className="min-w-0">
-                          <p className="truncate text-base font-semibold alpha-text">{entry.name}</p>
-                          <p className="truncate text-[11px] uppercase tracking-[0.22em] alpha-text-muted">
+                          <p className="truncate text-base font-semibold text-[var(--text)]">{entry.name}</p>
+                          <p className="truncate text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]">
                             {entry.mode}
                           </p>
                         </div>
@@ -304,14 +304,14 @@ export function DeployToolsPage() {
 
                       <div className="flex items-center gap-2">
                         {entry.isCustom ? (
-                          <span className="inline-flex rounded-full border border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)] px-2 py-0.5 text-[10px] font-medium text-[color:var(--alpha-highlight)]">
+                          <span className="inline-flex rounded-full border border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-medium text-[var(--accent)]">
                             Manual
                           </span>
                         ) : null}
                         <span
                           className="inline-flex rounded-full border px-2 py-0.5 text-[10px] font-medium"
                           style={{
-                            borderColor: `color-mix(in srgb, ${entry.accent} 48%, var(--alpha-border))`,
+                            borderColor: `color-mix(in srgb, ${entry.accent} 48%, var(--border))`,
                             backgroundColor: `color-mix(in srgb, ${entry.accent} 14%, transparent)`,
                             color: entry.accent,
                           }}
@@ -321,13 +321,13 @@ export function DeployToolsPage() {
                       </div>
                     </div>
 
-                    <p className="mt-4 text-sm leading-6 alpha-text">{entry.description}</p>
+                    <p className="mt-4 text-sm leading-6 text-[var(--text)]">{entry.description}</p>
 
-                    <div className="mt-4 flex flex-wrap gap-2 text-[11px] alpha-text-muted">
+                    <div className="mt-4 flex flex-wrap gap-2 text-[11px] text-[var(--muted)]">
                       {entry.assetTypes.map((type) => (
                         <span
                           key={type}
-                          className="rounded-full border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] px-2 py-0.5"
+                          className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5"
                         >
                           {type}
                         </span>
@@ -335,7 +335,7 @@ export function DeployToolsPage() {
                       {entry.environments.map((type) => (
                         <span
                           key={type}
-                          className="rounded-full border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] px-2 py-0.5"
+                          className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5"
                         >
                           {type}
                         </span>
@@ -352,7 +352,7 @@ export function DeployToolsPage() {
                         return (
                           <span
                             key={`${entry.id}-${chainId}`}
-                            className="inline-flex items-center gap-2 rounded-full border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] px-2.5 py-1 text-[11px] alpha-text-muted"
+                            className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-[11px] text-[var(--muted)]"
                           >
                             <img src={chain.logo} alt={chain.name} className="h-3.5 w-3.5 object-contain" />
                             {chain.name}
@@ -361,14 +361,14 @@ export function DeployToolsPage() {
                       })}
                     </div>
 
-                    <p className="mt-4 text-[12px] leading-5 alpha-text-muted">{entry.note}</p>
+                    <p className="mt-4 text-[12px] leading-5 text-[var(--muted)]">{entry.note}</p>
 
                     <div className="mt-4 flex items-center gap-2">
                       <a
                         href={entry.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="macos-btn macos-btn--primary inline-flex flex-1 items-center justify-center gap-2 px-3 py-2 text-sm"
+                        className="btn-primary inline-flex flex-1 items-center justify-center gap-2 px-3 py-2 text-sm"
                       >
                         <ArrowUpRight className="h-4 w-4" />
                         Open tool
@@ -377,7 +377,7 @@ export function DeployToolsPage() {
                         href={entry.sourceUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="macos-btn macos-btn--ghost inline-flex items-center justify-center gap-2 px-3 py-2 text-sm"
+                        className="btn-ghost inline-flex items-center justify-center gap-2 px-3 py-2 text-sm"
                       >
                         <Link2 className="h-4 w-4" />
                         Source
@@ -388,10 +388,10 @@ export function DeployToolsPage() {
                           variant="ghost"
                           size="icon"
                           onClick={() => handleRemoveManualTool(entry.id)}
-                          className="macos-btn macos-btn--ghost h-10 w-10 shrink-0"
+                          className="btn-ghost h-10 w-10 shrink-0"
                           aria-label={`Delete ${entry.name}`}
                         >
-                          <Trash2 className="h-4 w-4 text-[color:var(--alpha-danger)]" />
+                          <Trash2 className="h-4 w-4 text-[var(--danger)]" />
                         </Button>
                       ) : null}
                     </div>
@@ -400,8 +400,8 @@ export function DeployToolsPage() {
               })}
 
               {filteredTools.length === 0 ? (
-                <div className="macos-empty-state flex min-h-[200px] items-center justify-center p-6 md:col-span-2 2xl:col-span-3">
-                  <p className="text-sm alpha-text-muted">
+                <div className="card flex min-h-[200px] items-center justify-center p-6 md:col-span-2 2xl:col-span-3">
+                  <p className="text-sm text-[var(--muted)]">
                     Tidak ada tool deploy yang cocok. Coba ubah chain, asset type, atau keyword.
                   </p>
                 </div>
@@ -410,61 +410,61 @@ export function DeployToolsPage() {
           </section>
 
           <aside className="space-y-4">
-            <section className="macos-card rounded-[1.7rem] p-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.24em] alpha-text-muted">
-                <Plus className="h-3.5 w-3.5 text-[color:var(--alpha-highlight)]" />
+            <section className="card glossy rounded-[1.7rem] p-4">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.24em] text-[var(--muted)]">
+                <Plus className="h-3.5 w-3.5 text-[var(--accent)]" />
                 Manual entry
               </div>
 
-              <h3 className="mt-3 text-lg font-semibold alpha-text">Tambah deploy tool manual</h3>
-              <p className="mt-2 text-sm leading-6 alpha-text-muted">
+              <h3 className="mt-3 text-lg font-semibold text-[var(--text)]">Tambah deploy tool manual</h3>
+              <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
                 Simpan tool deploy tambahan dengan nama web, link, dan logo sendiri. Data ini disimpan lokal di browser kamu.
               </p>
 
               <div className="mt-4 space-y-3">
                 <div className="space-y-1.5">
-                  <p className="text-[10px] uppercase tracking-[0.2em] alpha-text-muted">Nama web</p>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">Nama web</p>
                   <Input
                     value={manualForm.name}
                     onChange={(event) => updateManualForm('name', event.target.value)}
                     placeholder="Contoh: Mintlify Studio"
-                    className="macos-input"
+                    className="input"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <p className="text-[10px] uppercase tracking-[0.2em] alpha-text-muted">Link tool</p>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">Link tool</p>
                   <Input
                     value={manualForm.url}
                     onChange={(event) => updateManualForm('url', event.target.value)}
                     placeholder="https://..."
-                    className="macos-input"
+                    className="input"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <p className="text-[10px] uppercase tracking-[0.2em] alpha-text-muted">Link source / docs</p>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">Link source / docs</p>
                   <Input
                     value={manualForm.sourceUrl}
                     onChange={(event) => updateManualForm('sourceUrl', event.target.value)}
                     placeholder="Optional. Kalau kosong, pakai link tool."
-                    className="macos-input"
+                    className="input"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <p className="text-[10px] uppercase tracking-[0.2em] alpha-text-muted">Logo web</p>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">Logo web</p>
                   <Input
                     value={manualForm.logo}
                     onChange={(event) => updateManualForm('logo', event.target.value)}
                     placeholder="/logos/custom.png atau https://..."
-                    className="macos-input"
+                    className="input"
                   />
                 </div>
 
-                    <div className="rounded-[1rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] px-3 py-3">
+                    <div className="rounded-[1rem] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-[0.9rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)]">
+                        <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-[0.9rem] border border-[var(--border)] bg-[var(--surface)]">
                       {manualPreviewLogo ? (
                         <img
                           src={manualPreviewLogo}
@@ -472,14 +472,14 @@ export function DeployToolsPage() {
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <Globe className="h-4 w-4 alpha-text-muted" />
+                        <Globe className="h-4 w-4 text-[var(--muted)]" />
                       )}
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold alpha-text">
+                      <p className="truncate text-sm font-semibold text-[var(--text)]">
                         {manualForm.name.trim() || 'Preview deploy tool'}
                       </p>
-                      <p className="truncate text-[11px] alpha-text-muted">
+                      <p className="truncate text-[11px] text-[var(--muted)]">
                         {manualForm.url.trim() || 'Link tool akan tampil di sini'}
                       </p>
                     </div>
@@ -488,11 +488,11 @@ export function DeployToolsPage() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1.5">
-                    <p className="text-[10px] uppercase tracking-[0.2em] alpha-text-muted">Asset</p>
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">Asset</p>
                     <select
                       value={manualForm.assetType}
                       onChange={(event) => updateManualForm('assetType', event.target.value as DeployAssetType)}
-                      className="macos-input w-full text-sm alpha-text outline-none"
+                      className="input w-full text-sm text-[var(--text)] outline-none"
                     >
                       {assetFilters.filter((filter): filter is DeployAssetType => filter !== 'All').map((filter) => (
                         <option key={filter} value={filter}>{filter}</option>
@@ -501,11 +501,11 @@ export function DeployToolsPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <p className="text-[10px] uppercase tracking-[0.2em] alpha-text-muted">Chain</p>
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">Chain</p>
                     <select
                       value={manualForm.chainId}
                       onChange={(event) => updateManualForm('chainId', event.target.value)}
-                      className="macos-input w-full text-sm alpha-text outline-none"
+                      className="input w-full text-sm text-[var(--text)] outline-none"
                     >
                       {Object.values(chainDirectoryMap).map((entry) => (
                         <option key={entry.id} value={entry.id}>{entry.name}</option>
@@ -514,11 +514,11 @@ export function DeployToolsPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <p className="text-[10px] uppercase tracking-[0.2em] alpha-text-muted">Environment</p>
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">Environment</p>
                     <select
                       value={manualForm.environment}
                       onChange={(event) => updateManualForm('environment', event.target.value as DeployEnvironment)}
-                      className="macos-input w-full text-sm alpha-text outline-none"
+                      className="input w-full text-sm text-[var(--text)] outline-none"
                     >
                       {environmentFilters.filter((filter): filter is DeployEnvironment => filter !== 'All').map((filter) => (
                         <option key={filter} value={filter}>{filter}</option>
@@ -527,11 +527,11 @@ export function DeployToolsPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <p className="text-[10px] uppercase tracking-[0.2em] alpha-text-muted">Pricing</p>
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">Pricing</p>
                     <select
                       value={manualForm.pricing}
                       onChange={(event) => updateManualForm('pricing', event.target.value as PricingFilter)}
-                      className="macos-input w-full text-sm alpha-text outline-none"
+                      className="input w-full text-sm text-[var(--text)] outline-none"
                     >
                       {deployPricing.map((entry) => (
                         <option key={entry} value={entry}>{entry}</option>
@@ -541,7 +541,7 @@ export function DeployToolsPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <p className="text-[10px] uppercase tracking-[0.2em] alpha-text-muted">Mode</p>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">Mode</p>
                   <div className="flex flex-wrap gap-2">
                     {deployModes.map((mode) => (
                       <button
@@ -551,8 +551,8 @@ export function DeployToolsPage() {
                         className={cn(
                           'rounded-full border px-3 py-1.5 text-[11px] font-mono transition-colors duration-150',
                           manualForm.mode === mode
-                            ? 'border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)] text-[color:var(--alpha-highlight)]'
-                            : 'border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] alpha-text-muted hover:border-[color:var(--alpha-border-strong)] hover:text-[color:var(--alpha-text)]'
+                            ? 'border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                            : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]'
                         )}
                       >
                         {mode}
@@ -562,12 +562,12 @@ export function DeployToolsPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <p className="text-[10px] uppercase tracking-[0.2em] alpha-text-muted">Catatan</p>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">Catatan</p>
                   <Textarea
                     value={manualForm.note}
                     onChange={(event) => updateManualForm('note', event.target.value)}
                     placeholder="Opsional. Misal: deploy token cepat tanpa wallet extension tertentu."
-                    className="macos-input min-h-[96px]"
+                    className="input min-h-[96px]"
                   />
                 </div>
 
@@ -575,7 +575,7 @@ export function DeployToolsPage() {
                   type="button"
                   onClick={handleAddManualTool}
                   disabled={!manualForm.name.trim() || !manualForm.url.trim()}
-                  className="macos-btn macos-btn--primary w-full justify-center"
+                  className="btn-primary w-full justify-center"
                 >
                   <Plus className="h-4 w-4" />
                   Simpan manual tool
@@ -583,27 +583,27 @@ export function DeployToolsPage() {
               </div>
             </section>
 
-            <section className="macos-card rounded-[1.7rem] p-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.24em] alpha-text-muted">
-                <Rocket className="h-3.5 w-3.5 text-[color:var(--alpha-highlight)]" />
+            <section className="card glossy rounded-[1.7rem] p-4">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.24em] text-[var(--muted)]">
+                <Rocket className="h-3.5 w-3.5 text-[var(--accent)]" />
                 Suggested flow
               </div>
 
-              <h3 className="mt-3 text-lg font-semibold alpha-text">Stack yang paling praktis</h3>
+              <h3 className="mt-3 text-lg font-semibold text-[var(--text)]">Stack yang paling praktis</h3>
               <div className="mt-4 space-y-3">
-                <div className="rounded-[1rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] px-3 py-3">
-                  <p className="text-[10px] uppercase tracking-[0.22em] alpha-text-muted">Fast no-code</p>
-                  <p className="mt-2 text-sm alpha-text">thirdweb Dashboard untuk deploy cepat di banyak chain EVM.</p>
+                <div className="rounded-[1rem] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--muted)]">Fast no-code</p>
+                  <p className="mt-2 text-sm text-[var(--text)]">thirdweb Dashboard untuk deploy cepat di banyak chain EVM.</p>
                 </div>
-                <div className="rounded-[1rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] px-3 py-3">
-                  <p className="text-[10px] uppercase tracking-[0.22em] alpha-text-muted">Safer contract template</p>
-                  <p className="mt-2 text-sm alpha-text">
+                <div className="rounded-[1rem] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--muted)]">Safer contract template</p>
+                  <p className="mt-2 text-sm text-[var(--text)]">
                     OpenZeppelin Wizard + Remix buat generate dan deploy contract yang lebih jelas.
                   </p>
                 </div>
-                <div className="rounded-[1rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] px-3 py-3">
-                  <p className="text-[10px] uppercase tracking-[0.22em] alpha-text-muted">Chain-specific</p>
-                  <p className="mt-2 text-sm alpha-text">
+                <div className="rounded-[1rem] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--muted)]">Chain-specific</p>
+                  <p className="mt-2 text-sm text-[var(--text)]">
                     Kalau target kamu Solana atau Sui, langsung mulai dari docs resmi supaya flow deploy-nya tidak salah.
                   </p>
                 </div>

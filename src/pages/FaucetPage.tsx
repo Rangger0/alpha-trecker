@@ -190,17 +190,17 @@ export function FaucetPage() {
 
   return (
     <DashboardLayout disableMonochrome>
-      <div className="macos-root macos-page-shell">
-        <div className="macos-page-header macos-animate-up">
-          <div className="macos-page-kicker">
+      <div className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8">
+        <div className="mb-6">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
             <Droplets className="h-3.5 w-3.5" />
             Faucet directory
           </div>
 
           <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px] xl:items-start">
             <div>
-              <h1 className="macos-page-title">Faucet Management</h1>
-              <p className="macos-page-subtitle">
+              <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--text)]">Faucet Management</h1>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
                Curated faucet sources for supported chains.
 Use them to fund wallets for development,
 testing, and ecosystem exploration.
@@ -216,11 +216,11 @@ testing, and ecosystem exploration.
               ].map((stat, index) => (
                 <div
                   key={stat.label}
-                  className="macos-card macos-card-entry rounded-[1.35rem] px-4 py-3"
+                  className="card glossy rounded-[1.35rem] px-4 py-3"
                   style={{ ['--mac-delay' as any]: `${index * 40}ms` }}
                 >
-                  <p className="text-[10px] uppercase tracking-[0.24em] alpha-text-muted">{stat.label}</p>
-                  <p className="mt-2 text-2xl font-bold alpha-text">{stat.value}</p>
+                  <p className="text-[10px] uppercase tracking-[0.24em] text-[var(--muted)]">{stat.label}</p>
+                  <p className="mt-2 text-2xl font-bold text-[var(--text)]">{stat.value}</p>
                 </div>
               ))}
             </div>
@@ -236,8 +236,8 @@ testing, and ecosystem exploration.
                 onClick={() => setEnvironmentFilter(filter)}
                 className={`rounded-full border px-3 py-1.5 text-[11px] font-mono uppercase tracking-[0.22em] transition-colors duration-150 ${
                   environmentFilter === filter
-                    ? 'border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)] text-[color:var(--alpha-highlight)]'
-                    : 'border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] alpha-text-muted hover:border-[color:var(--alpha-border-strong)] hover:text-[color:var(--alpha-text)]'
+                    ? 'border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]'
                 }`}
               >
                 {filter}
@@ -246,8 +246,8 @@ testing, and ecosystem exploration.
           </div>
 
           <div className="flex w-full flex-col gap-3 sm:flex-row xl:max-w-[600px]">
-            <label className="flex flex-1 items-center gap-3 rounded-[1.2rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] px-4 py-3">
-              <Search className="h-4 w-4 alpha-text-muted" />
+            <label className="flex flex-1 items-center gap-3 rounded-[1.2rem] border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+              <Search className="h-4 w-4 text-[var(--muted)]" />
               <input
                 value={query}
                 onChange={(event) => {
@@ -255,14 +255,14 @@ testing, and ecosystem exploration.
                   startTransition(() => setQuery(value));
                 }}
                 placeholder="Cari chain, network, provider, token, atau faucet..."
-                className="w-full border-0 bg-transparent p-0 text-sm alpha-text outline-none placeholder:text-[color:var(--alpha-text-muted)]"
+                className="w-full border-0 bg-transparent p-0 text-sm text-[var(--text)] outline-none placeholder:text-[var(--muted)]"
               />
             </label>
 
             <select
               value={chainFilter}
               onChange={(event) => setChainFilter(event.target.value)}
-              className="rounded-[1.2rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] px-4 py-3 text-sm alpha-text outline-none"
+              className="rounded-[1.2rem] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--text)] outline-none"
             >
               <option value="All">All chains</option>
               {faucetManualChainOptions.map((entry) => (
@@ -277,8 +277,8 @@ testing, and ecosystem exploration.
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
           <section>
             <div className="mb-3 flex items-center gap-2">
-              <BadgeCheck className="h-4 w-4 text-[color:var(--alpha-highlight)]" />
-              <h2 className="text-xs font-mono uppercase tracking-[0.24em] alpha-text-muted">
+              <BadgeCheck className="h-4 w-4 text-[var(--accent)]" />
+              <h2 className="text-xs font-mono uppercase tracking-[0.24em] text-[var(--muted)]">
                 Curated faucet deck
               </h2>
             </div>
@@ -287,21 +287,21 @@ testing, and ecosystem exploration.
               {filteredDirectory.map((entry, index) => (
                 <article
                   key={entry.id}
-                  className="macos-premium-card macos-card-entry group rounded-[1.5rem] p-3.5"
+                  className="card group rounded-[1.5rem] p-3.5"
                   style={{ ['--mac-delay' as any]: `${index * 26}ms` }}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <div
-                        className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[1rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)]"
+                        className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[1rem] border border-[var(--border)] bg-[var(--surface-2)]"
                         style={{ boxShadow: `inset 0 1px 0 color-mix(in srgb, ${entry.accent} 16%, transparent)` }}
                       >
                         <img src={entry.logo} alt={entry.name} loading="lazy" className="h-7 w-7 object-contain" />
                       </div>
 
                       <div className="min-w-0">
-                        <p className="truncate text-base font-semibold alpha-text">{entry.name}</p>
-                        <p className="truncate text-[11px] uppercase tracking-[0.22em] alpha-text-muted">
+                        <p className="truncate text-base font-semibold text-[var(--text)]">{entry.name}</p>
+                        <p className="truncate text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]">
                           {entry.provider}
                         </p>
                       </div>
@@ -310,7 +310,7 @@ testing, and ecosystem exploration.
                     <span
                       className="inline-flex rounded-full border px-2 py-0.5 text-[10px] font-medium"
                       style={{
-                        borderColor: `color-mix(in srgb, ${entry.accent} 48%, var(--alpha-border))`,
+                        borderColor: `color-mix(in srgb, ${entry.accent} 48%, var(--border))`,
                         backgroundColor: `color-mix(in srgb, ${entry.accent} 14%, transparent)`,
                         color: entry.accent,
                       }}
@@ -319,30 +319,30 @@ testing, and ecosystem exploration.
                     </span>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] alpha-text-muted">
-                    <span className="rounded-full border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] px-2 py-0.5">
+                  <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] text-[var(--muted)]">
+                    <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5">
                       {faucetManualChainMap[entry.chainId]?.name ?? entry.chainId}
                     </span>
-                    <span className="rounded-full border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] px-2 py-0.5">
+                    <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5">
                       {entry.networkName}
                     </span>
-                    <span className="rounded-full border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] px-2 py-0.5">
+                    <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5">
                       {entry.token}
                     </span>
-                    <span className="rounded-full border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] px-2 py-0.5">
+                    <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5">
                       {entry.access}
                     </span>
                   </div>
 
-                  <p className="mt-3 line-clamp-2 text-sm leading-6 alpha-text">{entry.summary}</p>
-                  <p className="mt-2 line-clamp-2 text-[12px] leading-5 alpha-text-muted">{entry.note}</p>
+                  <p className="mt-3 line-clamp-2 text-sm leading-6 text-[var(--text)]">{entry.summary}</p>
+                  <p className="mt-2 line-clamp-2 text-[12px] leading-5 text-[var(--muted)]">{entry.note}</p>
 
                   <div className="mt-4 flex items-center gap-2">
                     <a
                       href={entry.faucetUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="macos-btn macos-btn--primary inline-flex flex-1 items-center justify-center gap-2 px-3 py-2 text-sm"
+                      className="btn-primary inline-flex flex-1 items-center justify-center gap-2 px-3 py-2 text-sm"
                     >
                       <ArrowUpRight className="h-4 w-4" />
                       Open faucet
@@ -351,7 +351,7 @@ testing, and ecosystem exploration.
                       href={entry.sourceUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="macos-btn macos-btn--ghost inline-flex items-center justify-center gap-2 px-3 py-2 text-sm"
+                      className="btn-ghost inline-flex items-center justify-center gap-2 px-3 py-2 text-sm"
                       title="Open source"
                     >
                       <Link2 className="h-4 w-4" />
@@ -362,8 +362,8 @@ testing, and ecosystem exploration.
               ))}
 
               {filteredDirectory.length === 0 ? (
-                <div className="macos-empty-state flex min-h-[200px] items-center justify-center p-6 md:col-span-2 2xl:col-span-3">
-                  <p className="text-sm alpha-text-muted">
+                <div className="card flex min-h-[200px] items-center justify-center p-6 md:col-span-2 2xl:col-span-3">
+                  <p className="text-sm text-[var(--muted)]">
                     
                   </p>
                 </div>
@@ -372,23 +372,23 @@ testing, and ecosystem exploration.
           </section>
 
           <aside className="space-y-4">
-            <section className="macos-card rounded-[1.55rem] p-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.24em] alpha-text-muted">
-                <Plus className="h-3.5 w-3.5 text-[color:var(--alpha-highlight)]" />
+            <section className="card glossy rounded-[1.55rem] p-4">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.24em] text-[var(--muted)]">
+                <Plus className="h-3.5 w-3.5 text-[var(--accent)]" />
                 Manual faucet
               </div>
 
               <div className="mt-3 flex items-start justify-between gap-3">
                 <div>
-                  <h3 className="text-lg font-semibold alpha-text">Tambah faucet manual</h3>
-                  <p className="mt-1.5 text-sm leading-6 alpha-text-muted">
+                  <h3 className="text-lg font-semibold text-[var(--text)]">Tambah faucet manual</h3>
+                  <p className="mt-1.5 text-sm leading-6 text-[var(--muted)]">
                     isi sendiri 
                   </p>
                 </div>
 
-                <div className="rounded-[1rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] px-3 py-2">
+                <div className="rounded-[1rem] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2">
                   <div className="flex items-center gap-2">
-                    <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-[0.75rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)]">
+                    <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-[0.75rem] border border-[var(--border)] bg-[var(--surface)]">
                       <img
                         src={selectedManualChain.logo}
                         alt={selectedManualChain.name}
@@ -396,8 +396,8 @@ testing, and ecosystem exploration.
                       />
                     </div>
                     <div>
-                      <p className="text-[10px] uppercase tracking-[0.22em] alpha-text-muted">Auto logo</p>
-                      <p className="text-xs font-semibold alpha-text">{selectedManualChain.name}</p>
+                      <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--muted)]">Auto logo</p>
+                      <p className="text-xs font-semibold text-[var(--text)]">{selectedManualChain.name}</p>
                     </div>
                   </div>
                 </div>
@@ -412,8 +412,8 @@ testing, and ecosystem exploration.
                       onClick={() => applyTemplate(template.id)}
                       className={`rounded-full border px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.18em] transition-colors duration-150 ${
                         manualTemplateId === template.id
-                          ? 'border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)] text-[color:var(--alpha-highlight)]'
-                          : 'border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] alpha-text-muted hover:border-[color:var(--alpha-border-strong)] hover:text-[color:var(--alpha-text)]'
+                          ? 'border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                          : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]'
                       }`}
                     >
                       {template.networkName || template.label}
@@ -427,7 +427,7 @@ testing, and ecosystem exploration.
                   value={manualTemplateId}
                   onChange={(event) => applyTemplate(event.target.value)}
                   disabled={!isAuthenticated}
-                  className="w-full rounded-[0.95rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] px-3.5 py-2.5 text-sm alpha-text outline-none"
+                  className="w-full rounded-[0.95rem] border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--text)] outline-none"
                 >
                   {faucetNetworkTemplates.map((template) => (
                     <option key={template.id} value={template.id}>
@@ -443,7 +443,7 @@ testing, and ecosystem exploration.
                     setManualChainId(chainId);
                   }}
                   disabled={!isAuthenticated}
-                  className="w-full rounded-[0.95rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] px-3.5 py-2.5 text-sm alpha-text outline-none"
+                  className="w-full rounded-[0.95rem] border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--text)] outline-none"
                 >
                   {faucetManualChainOptions.map((entry) => (
                     <option key={entry.id} value={entry.id}>
@@ -457,7 +457,7 @@ testing, and ecosystem exploration.
                   onChange={(event) => setManualNetworkName(event.target.value)}
                   placeholder="Nama chain / network"
                   disabled={!isAuthenticated}
-                  className="h-10 rounded-[0.95rem] border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)]"
+                  className="h-10 rounded-[0.95rem] border-[var(--border)] bg-[var(--surface)]"
                 />
 
                 <Input
@@ -465,7 +465,7 @@ testing, and ecosystem exploration.
                   onChange={(event) => setManualProviderLabel(event.target.value)}
                   placeholder="Nama provider"
                   disabled={!isAuthenticated}
-                  className="h-10 rounded-[0.95rem] border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)]"
+                  className="h-10 rounded-[0.95rem] border-[var(--border)] bg-[var(--surface)]"
                 />
 
                 <div className="sm:col-span-2">
@@ -474,13 +474,13 @@ testing, and ecosystem exploration.
                     onChange={(event) => setManualUrl(event.target.value)}
                     placeholder="Link faucet https://..."
                     disabled={!isAuthenticated}
-                    className="h-10 rounded-[0.95rem] border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)]"
+                    className="h-10 rounded-[0.95rem] border-[var(--border)] bg-[var(--surface)]"
                   />
                 </div>
               </div>
 
-              <div className="mt-3 rounded-[0.95rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] px-3 py-2.5 text-[11px] leading-5 alpha-text-muted">
-                <span className="font-semibold alpha-text">{selectedManualChain.name}</span>
+              <div className="mt-3 rounded-[0.95rem] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2.5 text-[11px] leading-5 text-[var(--muted)]">
+                <span className="font-semibold text-[var(--text)]">{selectedManualChain.name}</span>
                 {' '} {selectedTemplate.note.toLowerCase()}
               </div>
 
@@ -489,7 +489,7 @@ testing, and ecosystem exploration.
                   type="button"
                   onClick={handleAddManualLink}
                   disabled={!isAuthenticated || !manualUrl.trim() || !manualNetworkName.trim()}
-                  className="macos-btn macos-btn--primary flex-1 justify-center gap-2"
+                  className="btn-primary flex-1 justify-center gap-2"
                 >
                   <Plus className="h-4 w-4" />
                   Simpan link
@@ -499,41 +499,41 @@ testing, and ecosystem exploration.
                   type="button"
                   onClick={resetManualForm}
                   disabled={!isAuthenticated}
-                  className="macos-btn macos-btn--ghost px-3"
+                  className="btn-ghost px-3"
                 >
                   Reset
                 </Button>
               </div>
 
-              <p className="mt-2 text-xs leading-5 alpha-text-muted">
+              <p className="mt-2 text-xs leading-5 text-[var(--muted)]">
                 {isAuthenticated
                   ? ''
                   : ''}
               </p>
             </section>
 
-            <section className="macos-card rounded-[1.55rem] p-4">
+            <section className="card glossy rounded-[1.55rem] p-4">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <h3 className="text-lg font-semibold alpha-text">My faucet links</h3>
-                  <p className="text-sm alpha-text-muted">
+                  <h3 className="text-lg font-semibold text-[var(--text)]">My faucet links</h3>
+                  <p className="text-sm text-[var(--muted)]">
                     {isAuthenticated
                       ? 'Manual link yang tersimpan di akun kamu.'
                       : 'Login untuk lihat dan simpan manual link faucet dari database Supabase kamu.'}
                   </p>
                 </div>
-                <span className="rounded-full border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] px-2.5 py-1 text-[10px] uppercase tracking-[0.22em] alpha-text-muted">
+                <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-[10px] uppercase tracking-[0.22em] text-[var(--muted)]">
                   {faucets.length}
                 </span>
               </div>
 
               <div className="mt-4 space-y-3">
                 {loading ? (
-                  <div className="macos-empty-state p-4 text-sm alpha-text-muted">Memuat faucet manual...</div>
+                  <div className="card p-4 text-sm text-[var(--muted)]">Memuat faucet manual...</div>
                 ) : null}
 
                 {!loading && filteredManualFaucets.length === 0 ? (
-                  <div className="macos-empty-state p-4 text-sm alpha-text-muted">
+                  <div className="card p-4 text-sm text-[var(--muted)]">
                     {isAuthenticated
                       ? 'Belum ada link manual yang cocok. Pakai template di atas untuk tambah testnet baru.'
                       : 'Belum ada manual faucet yang ditampilkan. Login dulu untuk sinkron ke database Supabase kamu.'}
@@ -550,7 +550,7 @@ testing, and ecosystem exploration.
                       return (
                         <article
                           key={entry.id}
-                          className="macos-card-entry rounded-[1.15rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] p-3"
+                          className="rounded-[1.15rem] border border-[var(--border)] bg-[var(--surface)] p-3"
                           style={{ ['--mac-delay' as any]: `${index * 24}ms` }}
                         >
                           {activeEdit ? (
@@ -562,7 +562,7 @@ testing, and ecosystem exploration.
                                     current ? { ...current, chainId: event.target.value } : current,
                                   )
                                 }
-                                className="w-full rounded-[0.9rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)] px-3 py-2 text-sm alpha-text outline-none"
+                                className="w-full rounded-[0.9rem] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-sm text-[var(--text)] outline-none"
                               >
                                 {faucetManualChainOptions.map((option) => (
                                   <option key={option.id} value={option.id}>
@@ -579,7 +579,7 @@ testing, and ecosystem exploration.
                                   )
                                 }
                                 placeholder="Nama faucet / network"
-                                className="rounded-[0.9rem] border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)]"
+                                className="rounded-[0.9rem] border-[var(--border)] bg-[var(--surface-2)]"
                               />
 
                               <Input
@@ -588,21 +588,21 @@ testing, and ecosystem exploration.
                                   setEditForm((current) => (current ? { ...current, url: event.target.value } : current))
                                 }
                                 placeholder="https://..."
-                                className="rounded-[0.9rem] border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)]"
+                                className="rounded-[0.9rem] border-[var(--border)] bg-[var(--surface-2)]"
                               />
 
                               <div className="flex gap-2">
                                 <Button
                                   type="button"
                                   onClick={saveEdit}
-                                  className="macos-btn macos-btn--primary flex-1 justify-center"
+                                  className="btn-primary flex-1 justify-center"
                                 >
                                   Save
                                 </Button>
                                 <Button
                                   type="button"
                                   onClick={cancelEdit}
-                                  className="macos-btn macos-btn--ghost flex-1 justify-center"
+                                  className="btn-ghost flex-1 justify-center"
                                 >
                                   Cancel
                                 </Button>
@@ -611,7 +611,7 @@ testing, and ecosystem exploration.
                           ) : (
                             <div className="flex items-start gap-3">
                               <div
-                                className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-[0.95rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-soft)]"
+                                className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-[0.95rem] border border-[var(--border)] bg-[var(--surface-2)]"
                                 style={{ boxShadow: `inset 0 1px 0 color-mix(in srgb, ${chain.accent} 16%, transparent)` }}
                               >
                                 {showLogo ? (
@@ -624,15 +624,15 @@ testing, and ecosystem exploration.
                                     }
                                   />
                                 ) : (
-                                  <span className="text-xs font-semibold alpha-text">{chain.shortName}</span>
+                                  <span className="text-xs font-semibold text-[var(--text)]">{chain.shortName}</span>
                                 )}
                               </div>
 
                               <div className="min-w-0 flex-1">
                                 <div className="flex items-start justify-between gap-3">
                                   <div className="min-w-0">
-                                    <p className="truncate text-sm font-semibold alpha-text">{entry.projectName}</p>
-                                    <p className="truncate text-[11px] uppercase tracking-[0.22em] alpha-text-muted">
+                                    <p className="truncate text-sm font-semibold text-[var(--text)]">{entry.projectName}</p>
+                                    <p className="truncate text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]">
                                       {chain.name}
                                     </p>
                                   </div>
@@ -641,33 +641,33 @@ testing, and ecosystem exploration.
                                     <button
                                       type="button"
                                       onClick={() => startEdit(entry)}
-                                      className="rounded-lg p-1.5 transition-colors hover:bg-[color:var(--alpha-hover-soft)]"
+                                      className="rounded-lg p-1.5 transition-colors hover:bg-[var(--surface-2)]"
                                       aria-label={`Edit ${entry.projectName}`}
                                     >
-                                      <Edit2 className="h-3.5 w-3.5 alpha-text-muted" />
+                                      <Edit2 className="h-3.5 w-3.5 text-[var(--muted)]" />
                                     </button>
                                     <button
                                       type="button"
                                       onClick={() => handleDelete(entry.id)}
-                                      className="rounded-lg p-1.5 transition-colors hover:bg-[color:var(--alpha-danger-soft)]"
+                                      className="rounded-lg p-1.5 transition-colors hover:bg-[color-mix(in_srgb,var(--danger)_12%,transparent)]"
                                       aria-label={`Delete ${entry.projectName}`}
                                     >
-                                      <Trash2 className="h-3.5 w-3.5 text-[var(--alpha-danger)]" />
+                                      <Trash2 className="h-3.5 w-3.5 text-[var(--danger)]" />
                                     </button>
                                   </div>
                                 </div>
 
-                                <p className="mt-2 truncate text-xs alpha-text-muted">{entry.url}</p>
+                                <p className="mt-2 truncate text-xs text-[var(--muted)]">{entry.url}</p>
 
                                 <div className="mt-2 flex items-center gap-2">
-                                  <span className="rounded-full border border-[color:var(--alpha-border)] bg-[color:var(--alpha-hover-soft)] px-2 py-0.5 text-[10px] uppercase tracking-[0.16em] alpha-text-muted">
+                                  <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">
                                     {chain.name}
                                   </span>
                                   <a
                                     href={entry.url}
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="macos-btn macos-btn--ghost inline-flex items-center gap-2 px-3 py-1.5 text-xs"
+                                    className="btn-ghost inline-flex items-center gap-2 px-3 py-1.5 text-xs"
                                   >
                                     <ArrowUpRight className="h-3.5 w-3.5" />
                                     Open

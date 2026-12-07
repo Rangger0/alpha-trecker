@@ -17,7 +17,7 @@ const dexTools: SwapTool[] = [
     description: "Blue-chip Ethereum DEX for swaps, pools, and common routing.",
     url: "https://app.uniswap.org",
     logo: "/logos/uniswap.png",
-    accent: "var(--alpha-chrome)",
+    accent: "var(--accent-strong)",
     tags: ["ethereum", "swap"],
   },
   {
@@ -25,7 +25,7 @@ const dexTools: SwapTool[] = [
     description: "Best-known Solana routing layer for fast and efficient token swaps.",
     url: "https://jup.ag",
     logo: "/logos/jupiter.png",
-    accent: "var(--alpha-chrome-soft)",
+    accent: "var(--accent-soft)",
     tags: ["solana", "aggregator"],
   },
   {
@@ -33,7 +33,7 @@ const dexTools: SwapTool[] = [
     description: "Realtime DEX analytics for pair discovery, charts, and liquidity checks.",
     url: "https://dexscreener.com",
     logo: "/logos/dex.png",
-    accent: "var(--alpha-text-muted)",
+    accent: "var(--muted)",
     tags: ["analytics", "pairs"],
   },
   {
@@ -41,7 +41,7 @@ const dexTools: SwapTool[] = [
     description: "High-speed onchain trading venue for spot and perps with deep activity.",
     url: "https://app.hyperliquid.xyz",
     logo: "/logos/hyp.png",
-    accent: "var(--alpha-chrome-soft)",
+    accent: "var(--accent-soft)",
     tags: ["perps", "trading"],
   },
   {
@@ -49,7 +49,7 @@ const dexTools: SwapTool[] = [
     description: "Next-gen perp DEX aimed at active traders and faster execution.",
     url: "https://www.asterdex.com/en",
     logo: "/logos/aster.png",
-    accent: "var(--alpha-chrome)",
+    accent: "var(--accent-strong)",
     tags: ["perps", "traders"],
   },
   {
@@ -57,7 +57,7 @@ const dexTools: SwapTool[] = [
     description: "Low-latency Ethereum L2 venue with orderbook trading and tight execution.",
     url: "https://lighter.xyz",
     logo: "/logos/light.png",
-    accent: "var(--alpha-text-muted)",
+    accent: "var(--muted)",
     tags: ["orderbook", "l2"],
   },
   {
@@ -65,7 +65,7 @@ const dexTools: SwapTool[] = [
     description: "Widely used routing engine for better prices across multiple DEX venues.",
     url: "https://1inch.io",
     logo: "/logos/1inch.png",
-    accent: "var(--alpha-text-muted)",
+    accent: "var(--muted)",
     tags: ["routing", "aggregator"],
   },
   {
@@ -73,7 +73,7 @@ const dexTools: SwapTool[] = [
     description: "BNB-native DEX with swaps, pools, farms, and multi-chain expansion.",
     url: "https://pancakeswap.finance",
     logo: "/logos/pancake.png",
-    accent: "var(--alpha-chrome-soft)",
+    accent: "var(--accent-soft)",
     tags: ["bnb", "dex"],
   },
   {
@@ -81,7 +81,7 @@ const dexTools: SwapTool[] = [
     description: "Multi-chain DEX suite for swapping and liquidity across several networks.",
     url: "https://www.sushi.com/swap",
     logo: "/logos/sushi.png",
-    accent: "var(--alpha-chrome)",
+    accent: "var(--accent-strong)",
     tags: ["multi-chain", "swap"],
   },
   {
@@ -89,7 +89,7 @@ const dexTools: SwapTool[] = [
     description: "Stable-focused AMM that still matters for low-slippage stablecoin routing.",
     url: "https://curve.fi",
     logo: "/logos/curve.png",
-    accent: "var(--alpha-chrome)",
+    accent: "var(--accent-strong)",
     tags: ["stablecoins", "amm"],
   },
   {
@@ -97,7 +97,7 @@ const dexTools: SwapTool[] = [
     description: "AMM and vault-based liquidity venue useful for advanced pool structures.",
     url: "https://balancer.fi",
     logo: "/logos/balancer.png",
-    accent: "var(--alpha-text-muted)",
+    accent: "var(--muted)",
     tags: ["amm", "pools"],
   },
   {
@@ -105,7 +105,7 @@ const dexTools: SwapTool[] = [
     description: "Avalanche-native trading venue with swaps and liquidity for that ecosystem.",
     url: "https://traderjoexyz.com",
     logo: "/logos/traderjoe.png",
-    accent: "var(--alpha-chrome)",
+    accent: "var(--accent-strong)",
     tags: ["avalanche", "dex"],
   },
   {
@@ -113,7 +113,7 @@ const dexTools: SwapTool[] = [
     description: "Core Solana trading venue for ecosystem tokens and launch-adjacent liquidity.",
     url: "https://raydium.io/swap/",
     logo: "/logos/ray.png",
-    accent: "var(--alpha-chrome)",
+    accent: "var(--accent-strong)",
     tags: ["solana", "launchpad"],
   },
   {
@@ -121,7 +121,7 @@ const dexTools: SwapTool[] = [
     description: "Base-native liquidity hub for routing, pools, and incentive-heavy volume.",
     url: "https://aerodrome.finance/swap",
     logo: "/logos/aero.png",
-    accent: "var(--alpha-chrome-soft)",
+    accent: "var(--accent-soft)",
     tags: ["base", "liquidity"],
   },
   {
@@ -129,7 +129,7 @@ const dexTools: SwapTool[] = [
     description: "DEX and routing interface for multi-chain swaps with concentrated routes.",
     url: "https://kyberswap.com/swap",
     logo: "/logos/kyber.png",
-    accent: "var(--alpha-chrome-soft)",
+    accent: "var(--accent-soft)",
     tags: ["multi-chain", "routing"],
   },
   {
@@ -137,7 +137,7 @@ const dexTools: SwapTool[] = [
     description: "Perp trading venue for onchain leverage, especially on Arbitrum and Avalanche.",
     url: "https://app.gmx.io",
     logo: "/logos/gmx.png",
-    accent: "var(--alpha-chrome-soft)",
+    accent: "var(--accent-soft)",
     tags: ["perps", "leverage"],
   },
 ];
@@ -148,7 +148,7 @@ const bridgeTools: SwapTool[] = [
     description: "Liquidity-based bridge for moving assets across supported EVM chains.",
     url: "https://stargate.finance",
     logo: "/logos/stargate.png",
-    accent: "var(--alpha-chrome-soft)",
+    accent: "var(--accent-soft)",
     tags: ["evm", "liquidity"],
   },
   {
@@ -156,7 +156,7 @@ const bridgeTools: SwapTool[] = [
     description: "Fast and cheap bridge with strong reputation for practical day-to-day routes.",
     url: "https://across.to",
     logo: "/logos/across.png",
-    accent: "var(--alpha-chrome-soft)",
+    accent: "var(--accent-soft)",
     tags: ["fast", "cheap"],
   },
   {
@@ -164,7 +164,7 @@ const bridgeTools: SwapTool[] = [
     description: "Popular L2-focused bridge for moving between Ethereum rollups quickly.",
     url: "https://orbiter.finance",
     logo: "/logos/orbiter.png",
-    accent: "var(--alpha-text)",
+    accent: "var(--text)",
     tags: ["l2", "bridge"],
   },
   {
@@ -172,7 +172,7 @@ const bridgeTools: SwapTool[] = [
     description: "Classic bridge option for common rollup routes and token movement.",
     url: "https://hop.exchange",
     logo: "/logos/hop.png",
-    accent: "var(--alpha-chrome)",
+    accent: "var(--accent-strong)",
     tags: ["rollups", "tokens"],
   },
   {
@@ -180,14 +180,14 @@ const bridgeTools: SwapTool[] = [
     description: "Cross-chain liquidity network for swaps and token transfers.",
     url: "https://synapseprotocol.com",
     logo: "/logos/synapse.png",
-    accent: "var(--alpha-chrome)",
+    accent: "var(--accent-strong)",
     tags: ["liquidity", "cross-chain"],
   },
   {
     name: "deBridge",
     description: "Bridge stack for moving assets and messages across multiple chains.",
     url: "https://app.debridge.finance",
-    accent: "var(--alpha-chrome)",
+    accent: "var(--accent-strong)",
     tags: ["bridge", "messaging"],
   },
   {
@@ -195,7 +195,7 @@ const bridgeTools: SwapTool[] = [
     description: "Socket-powered bridge interface focused on route comparison and convenience.",
     url: "https://www.bungee.exchange",
      logo: "/logos/buge.png",
-    accent: "var(--alpha-chrome)",
+    accent: "var(--accent-strong)",
     tags: ["socket", "routes"],
   },
   {
@@ -203,7 +203,7 @@ const bridgeTools: SwapTool[] = [
     description: "Cross-chain swap and bridge flow often used for Solana to EVM routes.",
     url: "https://mayan.finance",
     logo: "/logos/mayan.png",
-    accent: "var(--alpha-chrome-soft)",
+    accent: "var(--accent-soft)",
     tags: ["solana", "evm"],
   },
 ];
@@ -214,7 +214,7 @@ const aggregatorTools: SwapTool[] = [
     description: "Clean DEX aggregator from 0x with solid route execution for common swaps.",
     url: "https://matcha.xyz",
     logo: "/logos/matcha.png",
-    accent: "var(--alpha-chrome-soft)",
+    accent: "var(--accent-soft)",
     tags: ["0x", "routing"],
   },
   {
@@ -222,7 +222,7 @@ const aggregatorTools: SwapTool[] = [
     description: "Aggregator for better rates across liquidity sources on major EVM chains.",
     url: "https://www.paraswap.io",
     logo: "/logos/paraswap.png",
-    accent: "var(--alpha-chrome)",
+    accent: "var(--accent-strong)",
     tags: ["evm", "rates"],
   },
   {
@@ -230,7 +230,7 @@ const aggregatorTools: SwapTool[] = [
     description: "Aggregator for swaps across chains and DEX venues in one interface.",
     url: "https://openocean.finance",
     logo: "/logos/openocean.png",
-    accent: "var(--alpha-text-muted)",
+    accent: "var(--muted)",
     tags: ["multi-chain", "aggregator"],
   },
   {
@@ -238,7 +238,7 @@ const aggregatorTools: SwapTool[] = [
     description: "Powerful bridge and swap routing layer for cross-chain user flows.",
     url: "https://li.fi",
     logo: "/logos/lifi.png",
-    accent: "var(--alpha-chrome)",
+    accent: "var(--accent-strong)",
     tags: ["bridge", "routing"],
   },
   {
@@ -246,7 +246,7 @@ const aggregatorTools: SwapTool[] = [
     description: "Intent-based swap venue focused on MEV-aware execution and price quality.",
     url: "https://swap.cow.fi",
      logo: "/logos/caw.png",
-    accent: "var(--alpha-chrome)",
+    accent: "var(--accent-strong)",
     tags: ["intent", "mev aware"],
   },
   {
@@ -254,7 +254,7 @@ const aggregatorTools: SwapTool[] = [
     description: "Smart order router for batching and multi-token swap paths on EVM chains.",
     url: "https://app.odos.xyz",
     logo: "/logos/odos.png",
-    accent: "var(--alpha-chrome-soft)",
+    accent: "var(--accent-soft)",
     tags: ["router", "batching"],
   },
   {
@@ -262,7 +262,7 @@ const aggregatorTools: SwapTool[] = [
     description: "Cross-chain aggregator for swaps, bridges, and route discovery in one flow.",
     url: "https://app.rango.exchange",
     logo: "/logos/rango.png",
-    accent: "var(--alpha-chrome)",
+    accent: "var(--accent-strong)",
     tags: ["cross-chain", "routing"],
   },
   {
@@ -270,7 +270,7 @@ const aggregatorTools: SwapTool[] = [
     description: "Bridge and swap aggregator aimed at broad chain coverage and simple execution.",
     url: "https://app.rubic.exchange",
     logo: "/logos/rubic.png",
-    accent: "var(--alpha-chrome-soft)",
+    accent: "var(--accent-soft)",
     tags: ["bridge", "coverage"],
   },
 ];
@@ -294,7 +294,7 @@ const swapSections = [
     title: "Decentralized Exchanges",
     note: "Venue utama buat spot, perps, liquidity, dan eksekusi langsung per chain.",
     icon: ArrowLeftRight,
-    iconClassName: "border border-alpha-border bg-[color:var(--alpha-hover-soft)] text-[var(--alpha-highlight)]",
+    iconClassName: "border border-[var(--border)] bg-[var(--surface-2)] text-[var(--accent)]",
     tools: dexTools,
   },
   {
@@ -302,7 +302,7 @@ const swapSections = [
     title: "Cross-Chain Bridges",
     note: "Daftar bridge yang lebih practical buat pindah aset antar chain tanpa slot kosong.",
     icon: Layers,
-    iconClassName: "border border-alpha-border bg-[color:var(--alpha-hover-soft)] text-[var(--alpha-highlight)]",
+    iconClassName: "border border-[var(--border)] bg-[var(--surface-2)] text-[var(--accent)]",
     tools: bridgeTools,
   },
   {
@@ -310,7 +310,7 @@ const swapSections = [
     title: "Aggregators",
     note: "Router dan meta-layer buat cari rate, route, dan jalur bridge yang lebih efisien.",
     icon: Zap,
-    iconClassName: "border border-alpha-border bg-[color:var(--alpha-hover-soft)] text-[var(--alpha-highlight)]",
+    iconClassName: "border border-[var(--border)] bg-[var(--surface-2)] text-[var(--accent)]",
     tools: aggregatorTools,
   },
 ] as const;
@@ -333,26 +333,26 @@ export function SwapPage() {
       rel="noreferrer"
       style={
         {
-          borderColor: "var(--alpha-border)",
-          background: "linear-gradient(160deg, color-mix(in srgb, var(--alpha-surface) 98%, transparent), color-mix(in srgb, var(--alpha-panel) 94%, transparent))",
-          boxShadow: "var(--alpha-shadow)",
+          borderColor: "var(--border)",
+          background: "var(--surface)",
+          boxShadow: "var(--shadow-sm)",
           "--mac-delay": `${index * 22}ms`,
         } as CSSProperties
       }
-      className="macos-premium-card macos-card-entry group relative block min-h-[156px] overflow-hidden rounded-[1rem] border p-4 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[var(--alpha-border-strong)] hover:shadow-lg"
+      className="card group relative block min-h-[156px] overflow-hidden rounded-[1rem] border p-4 transition-all duration-200 ease-out hover:border-[var(--border-strong)]"
     >
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-24 opacity-70"
-        style={{ background: "linear-gradient(135deg, color-mix(in srgb, var(--alpha-text) 6%, transparent) 0%, transparent 72%)" }}
+        style={{ background: "var(--accent-soft)" }}
       />
 
       <div className="relative z-10 flex h-full flex-col">
         <div className="flex items-start gap-3">
           <div
             className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-[0.85rem] border text-sm font-semibold uppercase tracking-[0.18em] ${
-              "border-[var(--alpha-border)] bg-[color:var(--alpha-hover-soft)]"
+              "border-[var(--border)] bg-[var(--surface-2)]"
             }`}
-            style={{ color: "var(--alpha-text)" }}
+            style={{ color: "var(--text)" }}
           >
             {tool.logo ? (
               <img
@@ -369,7 +369,7 @@ export function SwapPage() {
             ) : null}
             <span
               className={`${tool.logo ? "hidden" : "flex"} h-6 w-6 items-center justify-center text-[11px] font-bold`}
-              style={{ color: "var(--alpha-text)" }}
+              style={{ color: "var(--text)" }}
             >
               {getToolInitials(tool.name)}
             </span>
@@ -377,13 +377,13 @@ export function SwapPage() {
 
           <div className="min-w-0 flex-1">
             <div className="flex items-start justify-between gap-2">
-              <h3 className="truncate text-[15px] font-semibold alpha-text">{tool.name}</h3>
+              <h3 className="truncate text-[15px] font-semibold text-[var(--text)]">{tool.name}</h3>
               <ArrowUpRight
-                className="mt-0.5 h-4 w-4 flex-shrink-0 opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
-                style={{ color: "var(--alpha-text)" }}
+                className="mt-0.5 h-4 w-4 flex-shrink-0 opacity-0 transition-all duration-200 group-group-hover:translate-x-0.5 group-hover:opacity-100"
+                style={{ color: "var(--text)" }}
               />
             </div>
-            <p className="mt-1.5 line-clamp-2 text-[12px] leading-5 alpha-text-muted">{tool.description}</p>
+            <p className="mt-1.5 line-clamp-2 text-[12px] leading-5 text-[var(--muted)]">{tool.description}</p>
           </div>
         </div>
 
@@ -393,22 +393,22 @@ export function SwapPage() {
             <span
               key={tag}
               className={`rounded-full border px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] ${
-                "border-[var(--alpha-border)] bg-[color:var(--alpha-hover-soft)]"
-              } alpha-text-muted`}
+                "border-[var(--border)] bg-[var(--surface-2)]"
+              } text-[var(--muted)]`}
             >
               {tag}
             </span>
           ))}
           </div>
-          <span className="inline-flex items-center gap-1 rounded-full border border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)] px-2 py-1 text-[9px] uppercase tracking-[0.14em] text-[color:var(--alpha-highlight)]">
+          <span className="inline-flex items-center gap-1 rounded-full border border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent-soft)] px-2 py-1 text-[9px] uppercase tracking-[0.14em] text-[var(--accent)]">
             <ShieldCheck className="h-3 w-3" />
             Open
           </span>
         </div>
 
         <div
-          className="absolute bottom-0 left-0 h-[2px] w-0 transition-all duration-500 group-hover:w-full"
-          style={{ background: "color-mix(in srgb, var(--alpha-text) 45%, transparent)" }}
+          className="absolute bottom-0 left-0 h-[2px] w-0 transition-all duration-200 group-hover:w-full"
+          style={{ background: "color-mix(in srgb, var(--text) 45%, transparent)" }}
         />
       </div>
     </a>
@@ -416,23 +416,23 @@ export function SwapPage() {
 
   return (
     <DashboardLayout disableMonochrome>
-      <div className="macos-root macos-page-shell">
-        <section className="macos-page-header macos-animate-up">
+      <div className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8">
+        <section className="mb-6">
           <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_460px] xl:items-end">
             <div>
-              <div className="macos-page-kicker">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
                 <ArrowLeftRight className="h-3.5 w-3.5" />
                 Alpha execution routes
               </div>
-              <h1 className="macos-page-title">Swap &amp; Bridge</h1>
-              <p className="macos-page-subtitle">
+              <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--text)]">Swap &amp; Bridge</h1>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
                 Desk cepat untuk memilih venue swap, bridge, dan route aggregator sebelum eksekusi farming atau perpindahan aset.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                <span className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.18em] alpha-text-muted">
+                <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">
                   Route-first directory
                 </span>
-                <span className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.18em] alpha-text-muted">
+                <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">
                   Swap, bridge, aggregator
                 </span>
               </div>
@@ -443,12 +443,12 @@ export function SwapPage() {
                 const Icon = stat.icon;
 
                 return (
-                  <div key={stat.label} className="macos-card rounded-[1rem] px-4 py-3">
+                  <div key={stat.label} className="card glossy rounded-[1rem] px-4 py-3">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-[10px] uppercase tracking-[0.2em] alpha-text-muted">{stat.label}</p>
-                      <Icon className="h-4 w-4 text-[color:var(--alpha-highlight)]" />
+                      <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">{stat.label}</p>
+                      <Icon className="h-4 w-4 text-[var(--accent)]" />
                     </div>
-                    <p className="mt-2 text-[1.55rem] font-semibold alpha-text">{stat.value}</p>
+                    <p className="mt-2 text-[1.55rem] font-semibold text-[var(--text)]">{stat.value}</p>
                   </div>
                 );
               })}
@@ -459,24 +459,24 @@ export function SwapPage() {
         <section
           className="mb-7 overflow-hidden rounded-[1.25rem] border p-5"
           style={{
-            borderColor: "var(--alpha-border)",
-            background: "linear-gradient(135deg, color-mix(in srgb, var(--alpha-surface) 98%, transparent), color-mix(in srgb, var(--alpha-panel) 92%, transparent))",
-            boxShadow: "var(--alpha-shadow)",
+            borderColor: "var(--border)",
+            background: "var(--surface)",
+            boxShadow: "var(--shadow-sm)",
           }}
         >
           <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.24em] alpha-text-muted">
-                <Sparkles className="h-3.5 w-3.5 alpha-text" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.24em] text-[var(--muted)]">
+                <Sparkles className="h-3.5 w-3.5 text-[var(--text)]" />
                 Curated desk
               </div>
-              <h2 className="mt-3 text-2xl font-semibold alpha-text">Venue yang paling kepakai buat route cepat</h2>
-              <p className="mt-2 max-w-3xl text-sm leading-6 alpha-text-muted">
+              <h2 className="mt-3 text-2xl font-semibold text-[var(--text)]">Venue yang paling kepakai buat route cepat</h2>
+              <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--muted)]">
                 Shortcut untuk route harian: Solana swap, bridge EVM cepat, dan router cross-chain buat cek jalur sebelum transaksi.
               </p>
             </div>
 
-            <div className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.18em] alpha-text-muted">
+            <div className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">
               {curatedDesk.length} focus routes
             </div>
           </div>
@@ -495,23 +495,23 @@ export function SwapPage() {
                 <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
                   <div className="flex items-start gap-3">
                     <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${section.iconClassName}`}>
-                      <SectionIcon className="h-4 w-4 alpha-text" />
+                      <SectionIcon className="h-4 w-4 text-[var(--text)]" />
                     </div>
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="text-xs font-mono font-bold uppercase tracking-widest alpha-text">
+                        <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-[var(--text)]">
                           {section.title}
                         </h2>
-                        <span className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] alpha-text-muted">
+                        <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">
                           {section.tools.length} tools
                         </span>
                       </div>
-                      <p className="mt-1 text-sm alpha-text-muted">{section.note}</p>
+                      <p className="mt-1 text-sm text-[var(--muted)]">{section.note}</p>
                     </div>
                   </div>
 
-                  <div className="inline-flex items-center gap-2 rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.2em] alpha-text-muted">
-                    <Sparkles className="h-3.5 w-3.5 alpha-text" />
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">
+                    <Sparkles className="h-3.5 w-3.5 text-[var(--text)]" />
                     Curated routes
                   </div>
                 </div>

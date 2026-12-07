@@ -22,7 +22,7 @@ import { getPublicUrlFromBuckets } from '@/services/storage';
 
 export function EcosystemDetailPage() {
   const { theme } = useTheme();
-  const isDark = theme === 'dark';
+  const isDark = theme !== 'cream';
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { airdrops, refetch } = useAirdrops();
@@ -77,11 +77,11 @@ export function EcosystemDetailPage() {
   if (!ecosystem) {
     return (
       <DashboardLayout disableMonochrome>
-        <div className="w-full px-6 py-20 text-center macos-root">
-          <h1 className={`text-2xl font-bold font-mono ${isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'}`}>
+        <div className="w-full px-6 py-20 text-center">
+          <h1 className={`text-2xl font-bold font-mono ${isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'}`}>
             Ecosystem Not Found
           </h1>
-          <Button onClick={() => navigate('/ecosystem')} className="mt-4 macos-btn macos-btn--ghost">
+          <Button onClick={() => navigate('/ecosystem')} className="mt-4 btn-ghost">
             Go Back
           </Button>
         </div>
@@ -115,19 +115,19 @@ export function EcosystemDetailPage() {
     }, 0) / assignedProjects.length)
     : 0;
 
-  const accentBase = ecosystem.color || 'var(--alpha-info)';
+  const accentBase = ecosystem.color || 'var(--info)';
 
   return (
     <DashboardLayout disableMonochrome>
       <div
         ref={containerRef}
-        className="w-full px-6 py-6 macos-root"
+        className="w-full px-6 py-6"
       >
         {/* Back Button */}
         <Button
           variant="ghost"
           onClick={() => navigate('/ecosystem')}
-          className={`mb-6 font-mono macos-btn macos-btn--ghost ${isDark ? 'text-[var(--alpha-text-muted)] hover:text-[var(--alpha-text)]' : 'text-[var(--alpha-text-muted)] hover:text-[var(--alpha-text)]'}`}
+          className={`mb-6 font-mono btn-ghost ${isDark ? 'text-[var(--muted)] hover:text-[var(--text)]' : 'text-[var(--muted)] hover:text-[var(--text)]'}`}
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
           Back to Ecosystems
@@ -135,20 +135,20 @@ export function EcosystemDetailPage() {
 
         {/* Ecosystem Header Card */}
         <div
-          className="mb-8 p-6 rounded-xl border overflow-hidden relative group macos-card macos-panel"
+          className="mb-8 p-6 rounded-xl border overflow-hidden relative group card glossy"
           style={{ borderLeft: `3px solid var(--ecosystem-accent, ${accentBase})` }}
         >
           <div
-            className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-            style={{ background: `linear-gradient(135deg, var(--ecosystem-accent-bg, ${hexToRgba(accentBase, 0.06)}) 0%, transparent 50%)` }}
+            className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none"
+            style={{ background: `var(--ecosystem-accent-bg, ${hexToRgba(accentBase, 0.06)})` }}
           />
 
           <div className="relative flex flex-col md:flex-row md:items-center gap-6">
             <div
               className="w-20 h-20 rounded-2xl overflow-hidden border flex items-center justify-center flex-shrink-0"
               style={{
-                background: isDark ? 'var(--mac-backdrop)' : 'var(--alpha-surface-soft)',
-                borderColor: 'var(--alpha-border)',
+                background: 'var(--surface-2)',
+                borderColor: 'var(--border)',
               }}
             >
               {!logoError && logoSrc ? (
@@ -175,14 +175,14 @@ export function EcosystemDetailPage() {
             </div>
 
             <div className="flex-1">
-              <h1 className={`text-3xl font-bold font-mono mb-2 ${isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'}`}>
+              <h1 className={`text-3xl font-bold font-mono mb-2 ${isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'}`}>
                 {ecosystem.name}
               </h1>
               <a
                 href={`https://twitter.com/${ecosystem.twitterHandle}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`text-sm font-mono flex items-center gap-2 transition-colors ${isDark ? 'text-[var(--alpha-text-muted)] hover:text-[var(--alpha-signal)]' : 'text-[var(--alpha-text-muted)] hover:text-[var(--alpha-signal)]'}`}
+                className={`text-sm font-mono flex items-center gap-2 transition-colors ${isDark ? 'text-[var(--muted)] hover:text-[var(--accent)]' : 'text-[var(--muted)] hover:text-[var(--accent)]'}`}
               >
                 <Twitter className="w-4 h-4" />
                 @{ecosystem.twitterHandle}
@@ -190,14 +190,14 @@ export function EcosystemDetailPage() {
             </div>
 
             <div className="flex flex-wrap gap-4">
-              <div className="px-4 py-3 rounded-xl border" style={{ background: isDark ? 'var(--alpha-surface-strong)' : 'var(--ecosystem-accent-bg, color-mix(in srgb, var(--main-hex) 18%, transparent))', borderColor: isDark ? 'var(--alpha-border)' : 'var(--ecosystem-accent-border, color-mix(in srgb, var(--main-hex) 18%, transparent))' }}>
-                <p className={`text-xs font-mono ${isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'}`}>Projects</p>
+              <div className="px-4 py-3 rounded-xl border" style={{ background: isDark ? 'var(--bg)' : 'var(--ecosystem-accent-bg, color-mix(in srgb, var(--accent) 18%, transparent))', borderColor: isDark ? 'var(--border)' : 'var(--ecosystem-accent-border, color-mix(in srgb, var(--accent) 18%, transparent))' }}>
+                <p className={`text-xs font-mono ${isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'}`}>Projects</p>
                 <p className="text-2xl font-bold font-mono" style={{ color: 'var(--ecosystem-accent, ' + accentBase + ')' }}>
                   {assignedProjects.length}
                 </p>
               </div>
-              <div className="px-4 py-3 rounded-xl border" style={{ background: isDark ? 'var(--alpha-surface-strong)' : 'var(--ecosystem-accent-bg, color-mix(in srgb, var(--main-hex) 18%, transparent))', borderColor: isDark ? 'var(--alpha-border)' : 'var(--ecosystem-accent-border, color-mix(in srgb, var(--main-hex) 18%, transparent))' }}>
-                <p className={`text-xs font-mono ${isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'}`}>Progress</p>
+              <div className="px-4 py-3 rounded-xl border" style={{ background: isDark ? 'var(--bg)' : 'var(--ecosystem-accent-bg, color-mix(in srgb, var(--accent) 18%, transparent))', borderColor: isDark ? 'var(--border)' : 'var(--ecosystem-accent-border, color-mix(in srgb, var(--accent) 18%, transparent))' }}>
+                <p className={`text-xs font-mono ${isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'}`}>Progress</p>
                 <p className="text-2xl font-bold font-mono" style={{ color: 'var(--ecosystem-accent, ' + accentBase + ')' }}>
                   {progress}%
                 </p>
@@ -206,9 +206,9 @@ export function EcosystemDetailPage() {
           </div>
 
           <div className="mt-6">
-            <div className={`h-3 rounded-full overflow-hidden border ${isDark ? 'bg-[var(--alpha-surface-strong)] border-[var(--alpha-border)]' : 'bg-[var(--alpha-surface-soft)] border-[var(--alpha-border)]'}`}>
+            <div className={`h-3 rounded-full overflow-hidden border ${isDark ? 'bg-[var(--bg)] border-[var(--border)]' : 'bg-[var(--surface-2)] border-[var(--border)]'}`}>
               <div
-                className="h-full transition-all duration-500"
+                className="h-full transition-all duration-200"
                 style={{ width: `${progress}%`, backgroundColor: 'var(--ecosystem-accent, ' + accentBase + ')' }}
               />
             </div>
@@ -218,18 +218,18 @@ export function EcosystemDetailPage() {
         {/* Search and Add */}
         <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="relative max-w-md group flex-1">
-            <Search className={`absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 transition-colors ${isDark ? 'text-[var(--alpha-text-muted)] group-focus-within:text-[var(--alpha-signal)]' : 'text-[var(--alpha-text-muted)] group-focus-within:text-[var(--alpha-signal)]'}`} />
+            <Search className={`absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 transition-colors ${isDark ? 'text-[var(--muted)] group-focus-within:text-[var(--accent)]' : 'text-[var(--muted)] group-focus-within:text-[var(--accent)]'}`} />
             <Input
               placeholder="Search projects..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className={`pl-10 font-mono macos-input border-2 transition-all ${isDark ? 'bg-[var(--alpha-surface-strong)] border-[var(--alpha-border)] text-[var(--alpha-text)] focus:border-[var(--alpha-signal)]' : 'bg-[var(--alpha-surface-soft)] border-[var(--alpha-border)] text-[var(--alpha-text)] focus:border-[var(--alpha-signal)]'}`}
+              className={`pl-10 font-mono input border-2 transition-all ${isDark ? 'bg-[var(--bg)] border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)]' : 'bg-[var(--surface-2)] border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)]'}`}
             />
           </div>
 
           <Button
             onClick={() => setIsAddModalOpen(true)}
-            className={`font-mono macos-btn macos-btn--primary border-2 transition-all duration-200 ${isDark ? 'bg-[var(--alpha-signal)] text-[var(--alpha-accent-contrast)] border-[var(--alpha-signal)] hover:bg-[var(--alpha-signal-press)]' : 'bg-[var(--alpha-signal)] text-[var(--alpha-accent-contrast)] border-[var(--alpha-signal)] hover:bg-[var(--alpha-signal-press)]'}`}
+            className={`font-mono btn-primary border-2 transition-all duration-200 ${isDark ? 'bg-[var(--accent)] text-[var(--on-accent)] border-[var(--accent)] hover:bg-[var(--accent-strong)]' : 'bg-[var(--accent)] text-[var(--on-accent)] border-[var(--accent)] hover:bg-[var(--accent-strong)]'}`}
           >
             <Plus className="w-4 h-4 mr-2" />
             Add Projects
@@ -238,15 +238,15 @@ export function EcosystemDetailPage() {
 
         {/* Assigned projects grid (unchanged) */}
         {filteredAssigned.length === 0 ? (
-          <div className="py-16 text-center border-2 border-dashed rounded-xl border-[var(--alpha-border)] macos-card macos-panel">
-            <LayoutGrid className={`w-16 h-16 mx-auto mb-4 ${isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'}`} />
-            <h3 className={`font-mono font-bold mb-2 ${isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'}`}>No Projects Yet</h3>
-            <p className={`font-mono text-sm mb-4 ${isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'}`}>
+          <div className="py-16 text-center border-2 border-dashed rounded-xl border-[var(--border)] card glossy">
+            <LayoutGrid className={`w-16 h-16 mx-auto mb-4 ${isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'}`} />
+            <h3 className={`font-mono font-bold mb-2 ${isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'}`}>No Projects Yet</h3>
+            <p className={`font-mono text-sm mb-4 ${isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'}`}>
               Add projects from your dashboard to this ecosystem.
             </p>
             <Button
               onClick={() => setIsAddModalOpen(true)}
-              className={`font-mono macos-btn macos-btn--primary border-2 ${isDark ? 'bg-[var(--alpha-signal)] text-[var(--alpha-accent-contrast)] border-[var(--alpha-signal)]' : 'bg-[var(--alpha-signal)] text-[var(--alpha-accent-contrast)] border-[var(--alpha-signal)]'}`}
+              className={`font-mono btn-primary border-2 ${isDark ? 'bg-[var(--accent)] text-[var(--on-accent)] border-[var(--accent)]' : 'bg-[var(--accent)] text-[var(--on-accent)] border-[var(--accent)]'}`}
             >
               <Plus className="w-4 h-4 mr-2" />
               Add Projects
@@ -263,24 +263,24 @@ export function EcosystemDetailPage() {
                 <div
                   key={project.id}
                   className={`
-                    relative p-4 rounded-xl border overflow-hidden group macos-card-entry
-                    transition-all duration-300 ease-out
-                    transform hover:-translate-y-1 hover:shadow-xl macos-card
+                    relative p-4 rounded-xl border overflow-hidden group 
+                    transition-all duration-200 ease-out
+                    transform card glossy
                     ${isDark
-                      ? "bg-[var(--alpha-surface)] border-[var(--alpha-border)] hover:border-[var(--alpha-border-strong)]"
-                      : "bg-[var(--alpha-panel)] border-[var(--alpha-border)] hover:border-[var(--alpha-border-strong)]"}
+                      ? "bg-[var(--surface)] border-[var(--border)] hover:border-[var(--border-strong)]"
+                      : "bg-[var(--surface)] border-[var(--border)] hover:border-[var(--border-strong)]"}
                   `}
                   style={{ borderLeft: `3px solid var(--ecosystem-accent, ${accentBase})`, ['--mac-delay' as any]: `${index * 26}ms` }}
                 >
                   <div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-xl"
-                    style={{ background: `linear-gradient(135deg, var(--ecosystem-accent-bg, ${hexToRgba(accentBase, 0.05)}) 0%, transparent 50%)` }}
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none rounded-xl"
+                    style={{ background: `var(--ecosystem-accent-bg, ${hexToRgba(accentBase, 0.05)})` }}
                   />
 
                   <button
                     onClick={() => handleRemoveProject(project.id)}
                     className={`absolute top-2 right-2 z-20 p-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-200 ${
-                      isDark ? 'bg-[var(--alpha-surface-strong)] text-[var(--alpha-text-muted)] hover:text-[var(--alpha-danger)]' : 'bg-[var(--alpha-surface-soft)] text-[var(--alpha-text-muted)] hover:text-[var(--alpha-danger)]'
+                      isDark ? 'bg-[var(--bg)] text-[var(--muted)] hover:text-[var(--danger)]' : 'bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--danger)]'
                     }`}
                     aria-label={`Remove ${project.projectName}`}
                   >
@@ -290,8 +290,8 @@ export function EcosystemDetailPage() {
                   <div className="relative">
                     <div className="flex items-start gap-3 mb-3">
                       <div
-                        className="w-12 h-12 rounded-xl overflow-hidden border flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
-                        style={{ background: isDark ? 'var(--alpha-surface-strong)' : 'var(--ecosystem-accent-bg, color-mix(in srgb, var(--main-hex) 18%, transparent))', borderColor: isDark ? 'var(--alpha-border)' : 'var(--ecosystem-accent-border, color-mix(in srgb, var(--main-hex) 18%, transparent))' }}
+                        className="w-12 h-12 rounded-xl overflow-hidden border flex items-center justify-center transition-transform duration-200"
+                        style={{ background: isDark ? 'var(--bg)' : 'var(--ecosystem-accent-bg, color-mix(in srgb, var(--accent) 18%, transparent))', borderColor: isDark ? 'var(--border)' : 'var(--ecosystem-accent-border, color-mix(in srgb, var(--accent) 18%, transparent))' }}
                       >
                         {project.projectLogo ? (
                           <img loading="lazy" src={project.projectLogo} alt={project.projectName} className="w-full h-full object-cover" />
@@ -306,12 +306,12 @@ export function EcosystemDetailPage() {
                       </div>
 
                       <div className="flex-1 min-w-0">
-                        <h4 className={`font-mono font-bold text-sm truncate ${isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'}`}>
+                        <h4 className={`font-mono font-bold text-sm truncate ${isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'}`}>
                           {project.projectName}
                         </h4>
                         <span
                           className="text-[10px] font-mono px-1.5 py-0.5 rounded border mt-1 inline-block"
-                          style={{ color: 'var(--ecosystem-accent, ' + accentBase + ')', borderColor: 'var(--ecosystem-accent-border, color-mix(in srgb, var(--main-hex) 18%, transparent))', background: 'var(--ecosystem-accent-bg, color-mix(in srgb, var(--main-hex) 18%, transparent))' }}
+                          style={{ color: 'var(--ecosystem-accent, ' + accentBase + ')', borderColor: 'var(--ecosystem-accent-border, color-mix(in srgb, var(--accent) 18%, transparent))', background: 'var(--ecosystem-accent-bg, color-mix(in srgb, var(--accent) 18%, transparent))' }}
                         >
                           {project.projectCategory ?? 'Other'} • {project.farmingStrategy ?? 'Unknown'}
                         </span>
@@ -319,16 +319,16 @@ export function EcosystemDetailPage() {
                     </div>
 
                     <div className="mb-3">
-                      <div className={`flex items-center justify-between text-[10px] font-mono mb-1 ${isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'}`}>
+                      <div className={`flex items-center justify-between text-[10px] font-mono mb-1 ${isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'}`}>
                         <span>Progress</span>
                         <span style={{ color: 'var(--ecosystem-accent, ' + accentBase + ')' }}>{projectProgress}%</span>
                       </div>
-                      <div className={`h-1.5 rounded-full overflow-hidden ${isDark ? 'bg-[var(--alpha-surface-strong)]' : 'bg-[var(--alpha-surface-soft)]'}`}>
-                        <div className="h-full rounded-full transition-all duration-500" style={{ width: `${projectProgress}%`, backgroundColor: 'var(--ecosystem-accent, ' + accentBase + ')' }} />
+                      <div className={`h-1.5 rounded-full overflow-hidden ${isDark ? 'bg-[var(--bg)]' : 'bg-[var(--surface-2)]'}`}>
+                        <div className="h-full rounded-full transition-all duration-200" style={{ width: `${projectProgress}%`, backgroundColor: 'var(--ecosystem-accent, ' + accentBase + ')' }} />
                       </div>
                     </div>
 
-                    <Button variant="outline" size="sm" asChild className={`w-full font-mono text-[10px] border transition-all ${isDark ? 'border-[var(--alpha-border)] text-[var(--alpha-text-muted)] hover:bg-[var(--alpha-signal-soft)] hover:text-[var(--alpha-signal)]' : 'border-[var(--alpha-border)] text-[var(--alpha-text-muted)] hover:bg-[var(--alpha-signal-soft)] hover:text-[var(--alpha-signal)]'}`}>
+                    <Button variant="outline" size="sm" asChild className={`w-full font-mono text-[10px] border transition-all ${isDark ? 'border-[var(--border)] text-[var(--muted)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]' : 'border-[var(--border)] text-[var(--muted)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]'}`}>
                       <a href={project.platformLink} target="_blank" rel="noopener noreferrer">
                         <ExternalLink className="w-3 h-3 mr-1" />
                         Visit
@@ -337,7 +337,7 @@ export function EcosystemDetailPage() {
                   </div>
 
                   <div
-                    className="absolute bottom-0 left-0 h-[2px] w-0 group-hover:w-full transition-all duration-500"
+                    className="absolute bottom-0 left-0 h-[2px] w-0 group-hover:w-full transition-all duration-200"
                     style={{ background: 'var(--ecosystem-accent, ' + accentBase + ')' }}
                   />
                 </div>
@@ -349,50 +349,50 @@ export function EcosystemDetailPage() {
 
       {/* Add Project Modal (unchanged) */}
       {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[color:var(--alpha-overlay)] macos-modal" role="dialog" aria-modal="true" aria-label="Add projects modal">
-          <div className={`w-full max-w-2xl max-h-[80vh] overflow-hidden rounded-xl border-2 ${isDark ? 'bg-[var(--alpha-surface)] border-[var(--alpha-signal-border)]' : 'bg-[var(--alpha-panel)] border-[var(--alpha-signal-border)]'}`}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--overlay)]" role="dialog" aria-modal="true" aria-label="Add projects modal">
+          <div className={`w-full max-w-2xl max-h-[80vh] overflow-hidden rounded-xl border-2 ${isDark ? 'bg-[var(--surface)] border-[color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)]' : 'bg-[var(--surface)] border-[color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)]'}`}>
             <div className="p-6">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h2 className={`text-xl font-mono font-bold ${isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'}`}>
+                  <h2 className={`text-xl font-mono font-bold ${isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'}`}>
                     Add Projects to {ecosystem.name}
                   </h2>
-                  <p className={`text-sm font-mono mt-1 ${isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'}`}>
+                  <p className={`text-sm font-mono mt-1 ${isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'}`}>
                     {availableProjects.length} projects available
                   </p>
                 </div>
-                <button onClick={() => setIsAddModalOpen(false)} className={`p-2 rounded-lg transition-colors ${isDark ? 'hover:bg-[var(--alpha-hover-soft)] text-[var(--alpha-text-muted)]' : 'hover:bg-[var(--alpha-hover-soft)] text-[var(--alpha-text-muted)]'}`} aria-label="Close add projects">
+                <button onClick={() => setIsAddModalOpen(false)} className={`p-2 rounded-lg transition-colors ${isDark ? 'hover:bg-[var(--surface-2)] text-[var(--muted)]' : 'hover:bg-[var(--surface-2)] text-[var(--muted)]'}`} aria-label="Close add projects">
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               {availableProjects.length === 0 ? (
                 <div className="text-center py-8">
-                  <p className={`font-mono ${isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'}`}>
+                  <p className={`font-mono ${isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'}`}>
                     All projects have been assigned to ecosystems.
                   </p>
-                  <Button onClick={() => setIsAddModalOpen(false)} className="mt-4 macos-btn macos-btn--ghost">Close</Button>
+                  <Button onClick={() => setIsAddModalOpen(false)} className="mt-4 btn-ghost">Close</Button>
                 </div>
               ) : (
                 <div className="space-y-2 max-h-[50vh] overflow-y-auto">
                   {availableProjects.map((project) => (
                     <div
                       key={project.id}
-                      className={`flex items-center justify-between p-3 rounded-lg border ${isDark ? 'bg-[var(--alpha-surface-strong)] border-[var(--alpha-border)] hover:border-[var(--alpha-signal-border)]' : 'bg-[var(--alpha-surface-soft)] border-[var(--alpha-border)] hover:border-[var(--alpha-signal-border)]'}`}
+                      className={`flex items-center justify-between p-3 rounded-lg border ${isDark ? 'bg-[var(--bg)] border-[var(--border)] hover:border-[color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)]' : 'bg-[var(--surface-2)] border-[var(--border)] hover:border-[color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)]'}`}
                     >
                       <div className="flex items-center gap-3">
-                        <div className={`w-10 h-10 rounded-lg overflow-hidden border ${isDark ? 'bg-[var(--alpha-surface)] border-[var(--alpha-border)]' : 'bg-[var(--alpha-surface)] border-[var(--alpha-border)]'}`}>
+                        <div className={`w-10 h-10 rounded-lg overflow-hidden border ${isDark ? 'bg-[var(--surface)] border-[var(--border)]' : 'bg-[var(--surface)] border-[var(--border)]'}`}>
                           {project.projectLogo ? (
                             <img loading="lazy" src={project.projectLogo} alt={project.projectName} className="w-full h-full object-cover" />
                           ) : (
-                            <div className={`w-full h-full flex items-center justify-center font-bold ${isDark ? 'text-[var(--alpha-signal)]' : 'text-[var(--alpha-signal)]'}`}>
+                            <div className={`w-full h-full flex items-center justify-center font-bold ${isDark ? 'text-[var(--accent)]' : 'text-[var(--accent)]'}`}>
                               {project.projectName[0].toUpperCase()}
                             </div>
                           )}
                         </div>
                         <div>
-                          <h4 className={`font-mono font-bold ${isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'}`}>{project.projectName}</h4>
-                          <span className={`text-xs font-mono ${isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'}`}>
+                          <h4 className={`font-mono font-bold ${isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'}`}>{project.projectName}</h4>
+                          <span className={`text-xs font-mono ${isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'}`}>
                             {project.projectCategory ?? 'Other'} • {project.farmingStrategy ?? 'Unknown'}
                           </span>
                         </div>
@@ -401,7 +401,7 @@ export function EcosystemDetailPage() {
                       <Button
                         size="sm"
                         onClick={() => handleAssignProject(project.id)}
-                        className={`font-mono text-xs macos-btn macos-btn--primary ${isDark ? 'bg-[var(--alpha-signal)] text-[var(--alpha-accent-contrast)] hover:bg-[var(--alpha-signal-press)]' : 'bg-[var(--alpha-signal)] text-[var(--alpha-accent-contrast)] hover:bg-[var(--alpha-signal-press)]'}`}
+                        className={`font-mono text-xs btn-primary ${isDark ? 'bg-[var(--accent)] text-[var(--on-accent)] hover:bg-[var(--accent-strong)]' : 'bg-[var(--accent)] text-[var(--on-accent)] hover:bg-[var(--accent-strong)]'}`}
                       >
                         <Plus className="w-3 h-3 mr-1" />
                         Add

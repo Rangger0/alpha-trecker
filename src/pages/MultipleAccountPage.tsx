@@ -121,7 +121,7 @@ function ProjectLogo({
   onLogoError: (id: string) => void;
 }) {
   return (
-    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[0.95rem] border border-alpha-border bg-[color:var(--alpha-surface)]">
+    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-[0.95rem] border border-[var(--border)] bg-[var(--surface)]">
       {project.projectLogo && !logoError[project.id] ? (
         <img
           src={project.projectLogo}
@@ -130,7 +130,7 @@ function ProjectLogo({
           onError={() => onLogoError(project.id)}
         />
       ) : (
-        <span className="text-base font-semibold alpha-text">{project.projectName[0]?.toUpperCase() ?? '?'}</span>
+        <span className="text-base font-semibold text-[var(--text)]">{project.projectName[0]?.toUpperCase() ?? '?'}</span>
       )}
     </div>
   );
@@ -355,23 +355,23 @@ export function MultipleAccountPage() {
 
   return (
     <DashboardLayout disableMonochrome>
-      <main className="macos-root macos-page-shell">
-        <section className="macos-page-header macos-animate-up">
+      <main className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8">
+        <section className="mb-6">
           <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(380px,0.72fr)] xl:items-end">
             <div>
-              <div className="macos-page-kicker">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
                 <Wallet className="h-3.5 w-3.5" />
                 Multi account
               </div>
-              <h1 className="macos-page-title">Multi Account Management</h1>
-              <p className="macos-page-subtitle">
+              <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--text)]">Multi Account Management</h1>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
                 Manage project wallets from the same project and wallet data used across Alpha Tracker.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                <span className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.16em] alpha-text-muted">
+                <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">
                   {wallets.length} wallets tracked
                 </span>
-                <span className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.16em] alpha-text-muted">
+                <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">
                   {projects.length} projects linked
                 </span>
               </div>
@@ -379,7 +379,7 @@ export function MultipleAccountPage() {
 
             <Button
               onClick={() => openAddWallet(projects[0]?.id ?? '')}
-              className="h-11 justify-self-start rounded-[0.95rem] border border-[color:var(--alpha-signal)] bg-[color:var(--alpha-signal)] px-4 font-mono text-[color:var(--alpha-accent-contrast)] hover:bg-[color:var(--alpha-signal-press)] xl:justify-self-end"
+              className="h-11 justify-self-start rounded-[0.95rem] border border-[var(--accent)] bg-[var(--accent)] px-4 font-mono text-[var(--on-accent)] hover:bg-[var(--accent-strong)] xl:justify-self-end"
             >
               <Plus className="mr-2 h-4 w-4" />
               Add Wallet
@@ -391,21 +391,21 @@ export function MultipleAccountPage() {
           {stats.map((item) => {
             const Icon = item.icon;
             return (
-              <div key={item.label} className="macos-card rounded-[1.05rem] p-4 shadow-none">
+              <div key={item.label} className="card glossy rounded-[1.05rem] p-4 shadow-none">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-[10px] uppercase tracking-[0.2em] alpha-text-muted">{item.label}</p>
-                  <Icon className="h-4 w-4 alpha-text-muted" />
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">{item.label}</p>
+                  <Icon className="h-4 w-4 text-[var(--muted)]" />
                 </div>
-                <p className="mt-2 text-2xl font-semibold alpha-text">{item.value}</p>
+                <p className="mt-2 text-2xl font-semibold text-[var(--text)]">{item.value}</p>
               </div>
             );
           })}
         </section>
 
-        <section className="mb-6 macos-card rounded-[1.15rem] p-4 shadow-none">
+        <section className="mb-6 card glossy rounded-[1.15rem] p-4 shadow-none">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-            <label className="flex h-11 min-w-0 flex-1 items-center gap-3 rounded-[1rem] border border-alpha-border bg-[color:var(--alpha-surface)] px-4">
-              <Search className="h-4 w-4 shrink-0 alpha-text-muted" />
+            <label className="flex h-11 min-w-0 flex-1 items-center gap-3 rounded-[1rem] border border-[var(--border)] bg-[var(--surface)] px-4">
+              <Search className="h-4 w-4 shrink-0 text-[var(--muted)]" />
               <Input
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
@@ -415,10 +415,10 @@ export function MultipleAccountPage() {
             </label>
 
             <Select value={filter} onValueChange={(value) => setFilter(value as WalletFilter)}>
-              <SelectTrigger className="h-11 w-full rounded-[1rem] border-alpha-border bg-[color:var(--alpha-surface)] alpha-text lg:w-[190px]">
+              <SelectTrigger className="h-11 w-full rounded-[1rem] border-[var(--border)] bg-[var(--surface)] text-[var(--text)] lg:w-[190px]">
                 <SelectValue placeholder="Filter wallets" />
               </SelectTrigger>
-              <SelectContent className="macos-popover border-alpha-border bg-[color:var(--alpha-panel)]">
+              <SelectContent className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)] border-[var(--border)] bg-[var(--surface)]">
                 <SelectItem value="all">All Wallets</SelectItem>
                 <SelectItem value="active">Active</SelectItem>
                 <SelectItem value="archived">Archived</SelectItem>
@@ -431,13 +431,13 @@ export function MultipleAccountPage() {
 
         {loading ? (
           <div className="flex min-h-64 items-center justify-center">
-            <Loader2 className="h-8 w-8 animate-spin text-[color:var(--alpha-signal)]" />
+            <Loader2 className="h-8 w-8 animate-spin text-[var(--accent)]" />
           </div>
         ) : visibleProjects.length === 0 ? (
-          <section className="macos-empty-state rounded-[1.15rem] border border-dashed border-alpha-border py-16 text-center">
-            <Wallet className="mx-auto mb-4 h-12 w-12 alpha-text-muted" />
-            <h2 className="text-lg font-semibold alpha-text">No wallet project found</h2>
-            <p className="mt-2 text-sm alpha-text-muted">
+          <section className="card rounded-[1.15rem] border border-dashed border-[var(--border)] py-16 text-center">
+            <Wallet className="mx-auto mb-4 h-12 w-12 text-[var(--muted)]" />
+            <h2 className="text-lg font-semibold text-[var(--text)]">No wallet project found</h2>
+            <p className="mt-2 text-sm text-[var(--muted)]">
               Create a project from Dashboard, then add wallets here.
             </p>
           </section>
@@ -465,28 +465,28 @@ export function MultipleAccountPage() {
                       toggleProject(project.id);
                     }
                   }}
-                  className="macos-card flex cursor-pointer flex-col rounded-[1.15rem] p-4 shadow-none transition-colors hover:border-[color:var(--alpha-border-strong)]"
+                  className="card glossy flex cursor-pointer flex-col rounded-[1.15rem] p-4 shadow-none transition-colors hover:border-[var(--border-strong)]"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 items-start gap-3">
                       <ProjectLogo project={project} logoError={logoError} onLogoError={(id) => setLogoError((prev) => ({ ...prev, [id]: true }))} />
                       <div className="min-w-0">
-                        <h2 className="truncate text-lg font-semibold alpha-text">{project.projectName}</h2>
-                        <p className="mt-1 text-[11px] uppercase tracking-[0.16em] alpha-text-muted">
+                        <h2 className="truncate text-lg font-semibold text-[var(--text)]">{project.projectName}</h2>
+                        <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">
                           Status: {project.status}
                         </p>
                         <div className="mt-2 flex flex-wrap gap-2">
-                          <span className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] alpha-text-muted">
+                          <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">
                             Category: {project.projectCategory ?? 'Other'}
                           </span>
-                          <span className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] alpha-text-muted">
+                          <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">
                             Strategy: {project.farmingStrategy ?? 'Unknown'}
                           </span>
                         </div>
                       </div>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
-                      <span className="inline-flex items-center gap-1 rounded-full border border-alpha-border bg-[color:var(--alpha-surface)] px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] alpha-text-muted">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">
                         {isExpanded ? 'Collapse' : 'Expand'}
                         <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', isExpanded && 'rotate-180')} />
                       </span>
@@ -498,7 +498,7 @@ export function MultipleAccountPage() {
                           event.stopPropagation();
                           openAddWallet(project.id);
                         }}
-                        className="h-9 w-9 shrink-0 rounded-[0.85rem] border border-alpha-border bg-[color:var(--alpha-surface)] alpha-text-muted hover:bg-[color:var(--alpha-hover-soft)] hover:text-[color:var(--alpha-text)]"
+                        className="h-9 w-9 shrink-0 rounded-[0.85rem] border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
                         title="Add wallet"
                       >
                         <Plus className="h-4 w-4" />
@@ -507,29 +507,29 @@ export function MultipleAccountPage() {
                   </div>
 
                   <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                    <div className="rounded-[0.9rem] border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-2.5">
-                      <p className="text-[10px] uppercase tracking-[0.18em] alpha-text-muted">Total Wallet</p>
-                      <p className="mt-1 text-lg font-semibold alpha-text">{allProjectWallets.length}</p>
+                    <div className="rounded-[0.9rem] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2.5">
+                      <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">Total Wallet</p>
+                      <p className="mt-1 text-lg font-semibold text-[var(--text)]">{allProjectWallets.length}</p>
                     </div>
-                    <div className="rounded-[0.9rem] border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-2.5">
-                      <p className="text-[10px] uppercase tracking-[0.18em] alpha-text-muted">Active Wallet</p>
-                      <p className="mt-1 text-lg font-semibold alpha-text">{activeCount}</p>
+                    <div className="rounded-[0.9rem] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2.5">
+                      <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">Active Wallet</p>
+                      <p className="mt-1 text-lg font-semibold text-[var(--text)]">{activeCount}</p>
                     </div>
-                    <div className="rounded-[0.9rem] border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-2.5">
-                      <p className="text-[10px] uppercase tracking-[0.18em] alpha-text-muted">Labels Used</p>
-                      <p className="mt-1 text-lg font-semibold alpha-text">{labelCount}</p>
+                    <div className="rounded-[0.9rem] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2.5">
+                      <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">Labels Used</p>
+                      <p className="mt-1 text-lg font-semibold text-[var(--text)]">{labelCount}</p>
                     </div>
-                    <div className="rounded-[0.9rem] border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-2.5">
-                      <p className="text-[10px] uppercase tracking-[0.18em] alpha-text-muted">Created</p>
-                      <p className="mt-1 text-sm font-semibold alpha-text">{formatCreatedAt(project.createdAt)}</p>
+                    <div className="rounded-[0.9rem] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2.5">
+                      <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">Created</p>
+                      <p className="mt-1 text-sm font-semibold text-[var(--text)]">{formatCreatedAt(project.createdAt)}</p>
                     </div>
-                    <div className="rounded-[0.9rem] border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-2.5">
-                      <p className="text-[10px] uppercase tracking-[0.18em] alpha-text-muted">Progress</p>
-                      <p className="mt-1 text-sm font-semibold alpha-text">{progress}% active</p>
+                    <div className="rounded-[0.9rem] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2.5">
+                      <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">Progress</p>
+                      <p className="mt-1 text-sm font-semibold text-[var(--text)]">{progress}% active</p>
                     </div>
-                    <div className="rounded-[0.9rem] border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-2.5">
-                      <p className="text-[10px] uppercase tracking-[0.18em] alpha-text-muted">Wallet List</p>
-                      <p className="mt-1 flex items-center gap-1 text-sm font-semibold alpha-text">
+                    <div className="rounded-[0.9rem] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2.5">
+                      <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">Wallet List</p>
+                      <p className="mt-1 flex items-center gap-1 text-sm font-semibold text-[var(--text)]">
                         {isExpanded ? 'Expanded' : 'Collapsed'}
                         <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', isExpanded && 'rotate-180')} />
                       </p>
@@ -538,55 +538,55 @@ export function MultipleAccountPage() {
 
                   <Progress
                     value={progress}
-                    className="mt-4 h-2 border border-alpha-border bg-[color:var(--alpha-hover-soft)] [&_[data-slot=progress-indicator]]:bg-[color:var(--alpha-signal)]"
+                    className="mt-4 h-2 border border-[var(--border)] bg-[var(--surface-2)] [&_[data-slot=progress-indicator]]:bg-[var(--accent)]"
                   />
 
                   {isExpanded ? (
-                  <div className="mt-4 flex-1 overflow-hidden rounded-[1rem] border border-alpha-border bg-[color:var(--alpha-surface)]">
-                    <div className="flex items-center justify-between gap-3 border-b border-alpha-border px-3.5 py-3">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.2em] alpha-text-muted">Wallets</p>
-                      <span className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-2 py-0.5 text-[9px] uppercase tracking-[0.14em] alpha-text-muted">
+                  <div className="mt-4 flex-1 overflow-hidden rounded-[1rem] border border-[var(--border)] bg-[var(--surface)]">
+                    <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-3.5 py-3">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">Wallets</p>
+                      <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">
                         {projectWallets.length} visible
                       </span>
                     </div>
                     {projectWallets.length === 0 ? (
-                      <div className="px-3 py-8 text-center text-sm alpha-text-muted">
+                      <div className="px-3 py-8 text-center text-sm text-[var(--muted)]">
                         No wallet matches this view.
                       </div>
                     ) : (
-                      <div className="divide-y divide-[color:var(--alpha-border)]">
+                      <div className="divide-y divide-[var(--border)]">
                       {projectWallets.map((wallet) => (
                         <div
                           key={wallet.id}
-                          className="p-3.5 transition-colors hover:bg-[color:var(--alpha-hover-soft)]"
+                          className="p-3.5 transition-colors hover:bg-[var(--surface-2)]"
                         >
                           <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
                             <div className="min-w-0 space-y-2">
-                              <p className="truncate text-sm font-semibold alpha-text">
+                              <p className="truncate text-sm font-semibold text-[var(--text)]">
                                 {wallet.label || 'Unlabeled wallet'}
                               </p>
-                              <p className="break-all font-mono text-xs leading-5 alpha-text" title={wallet.address}>
+                              <p className="break-all font-mono text-xs leading-5 text-[var(--text)]" title={wallet.address}>
                                 {wallet.address}
                               </p>
                               <div className="flex flex-wrap items-center gap-2">
                                 {wallet.network ? (
-                                  <span className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] alpha-text-muted">
+                                  <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">
                                     {wallet.network}
                                   </span>
                                 ) : (
-                                  <span className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] alpha-text-muted">
+                                  <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">
                                     No network
                                   </span>
                                 )}
-                                <span className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] alpha-text-muted">
+                                <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">
                                   Created {formatWalletCreatedAt(wallet.createdAt)}
                                 </span>
-                                <span className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] alpha-text-muted">
+                                <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-[var(--muted)]">
                                   {wallet.archived ? 'Archived' : 'Active'}
                                 </span>
                               </div>
                               {wallet.notes ? (
-                                <p className="mt-2 line-clamp-2 text-xs leading-5 alpha-text-muted">{wallet.notes}</p>
+                                <p className="mt-2 line-clamp-2 text-xs leading-5 text-[var(--muted)]">{wallet.notes}</p>
                               ) : null}
                             </div>
 
@@ -598,7 +598,7 @@ export function MultipleAccountPage() {
                                   event.stopPropagation();
                                   copyWallet(wallet);
                                 }}
-                                className="h-8 rounded-[0.8rem] border border-alpha-border bg-[color:var(--alpha-surface)] px-2.5 text-xs alpha-text-muted hover:bg-[color:var(--alpha-hover-soft)] hover:text-[color:var(--alpha-text)]"
+                                className="h-8 rounded-[0.8rem] border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
                                 title="Copy address"
                               >
                                 {copiedId === wallet.id ? <Check className="mr-1.5 h-3.5 w-3.5" /> : <Copy className="mr-1.5 h-3.5 w-3.5" />}
@@ -611,7 +611,7 @@ export function MultipleAccountPage() {
                                   event.stopPropagation();
                                   openEditWallet(wallet);
                                 }}
-                                className="h-8 rounded-[0.8rem] border border-alpha-border bg-[color:var(--alpha-surface)] px-2.5 text-xs alpha-text-muted hover:bg-[color:var(--alpha-hover-soft)] hover:text-[color:var(--alpha-text)]"
+                                className="h-8 rounded-[0.8rem] border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
                                 title="Edit wallet"
                               >
                                 <Edit3 className="mr-1.5 h-3.5 w-3.5" />
@@ -624,7 +624,7 @@ export function MultipleAccountPage() {
                                   event.stopPropagation();
                                   requestDeleteWallet(wallet);
                                 }}
-                                className="h-8 rounded-[0.8rem] border border-alpha-border bg-[color:var(--alpha-surface)] px-2.5 text-xs alpha-text-muted hover:bg-[color:var(--alpha-danger-soft)] hover:text-[color:var(--alpha-danger)]"
+                                className="h-8 rounded-[0.8rem] border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs text-[var(--muted)] hover:bg-[color-mix(in_srgb,var(--danger)_12%,transparent)] hover:text-[var(--danger)]"
                                 title="Delete wallet"
                               >
                                 <Trash2 className="mr-1.5 h-3.5 w-3.5" />
@@ -649,10 +649,10 @@ export function MultipleAccountPage() {
         setWalletDialogOpen(open);
         if (!open) resetForm();
       }}>
-        <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[1.2rem] border-alpha-border bg-[color:var(--alpha-panel)] text-[color:var(--alpha-text)] sm:max-w-2xl">
+        <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[1.2rem] border-[var(--border)] bg-[var(--surface)] text-[var(--text)] sm:max-w-2xl">
           <DialogHeader>
             <DialogTitle>{form.id ? 'Edit Wallet' : 'Add Wallet'}</DialogTitle>
-            <DialogDescription className="alpha-text-muted">
+            <DialogDescription className="text-[var(--muted)]">
               Wallet data is stored in the shared wallets table and updates project statistics automatically.
             </DialogDescription>
           </DialogHeader>
@@ -660,12 +660,12 @@ export function MultipleAccountPage() {
           <form onSubmit={submitWallet} className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="space-y-2 sm:col-span-2">
-                <span className="text-xs font-medium uppercase tracking-[0.16em] alpha-text-muted">Project</span>
+                <span className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--muted)]">Project</span>
                 <Select value={form.projectId} onValueChange={(projectId) => setForm((prev) => ({ ...prev, projectId }))}>
-                  <SelectTrigger className="h-11 w-full rounded-[0.9rem] border-alpha-border bg-[color:var(--alpha-surface)] alpha-text">
+                  <SelectTrigger className="h-11 w-full rounded-[0.9rem] border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
                     <SelectValue placeholder="Select project" />
                   </SelectTrigger>
-                  <SelectContent className="macos-popover border-alpha-border bg-[color:var(--alpha-panel)]">
+                  <SelectContent className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)] border-[var(--border)] bg-[var(--surface)]">
                     {projects.map((project) => (
                       <SelectItem key={project.id} value={project.id}>
                         {project.projectName}
@@ -676,33 +676,33 @@ export function MultipleAccountPage() {
               </label>
 
               <label className="space-y-2 sm:col-span-2">
-                <span className="text-xs font-medium uppercase tracking-[0.16em] alpha-text-muted">Wallet Address</span>
+                <span className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--muted)]">Wallet Address</span>
                 <Input
                   value={form.address}
                   onChange={(event) => setForm((prev) => ({ ...prev, address: event.target.value }))}
                   placeholder="0x..."
-                  className="h-11 rounded-[0.9rem] border-alpha-border bg-[color:var(--alpha-surface)] font-mono"
+                  className="h-11 rounded-[0.9rem] border-[var(--border)] bg-[var(--surface)] font-mono"
                   required
                 />
               </label>
 
               <label className="space-y-2">
-                <span className="text-xs font-medium uppercase tracking-[0.16em] alpha-text-muted">Label</span>
+                <span className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--muted)]">Label</span>
                 <Input
                   value={form.label}
                   onChange={(event) => setForm((prev) => ({ ...prev, label: event.target.value }))}
                   placeholder="Main wallet"
-                  className="h-11 rounded-[0.9rem] border-alpha-border bg-[color:var(--alpha-surface)]"
+                  className="h-11 rounded-[0.9rem] border-[var(--border)] bg-[var(--surface)]"
                 />
               </label>
 
               <label className="space-y-2">
-                <span className="text-xs font-medium uppercase tracking-[0.16em] alpha-text-muted">Network</span>
+                <span className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--muted)]">Network</span>
                 <Select value={form.network} onValueChange={(network) => setForm((prev) => ({ ...prev, network }))}>
-                  <SelectTrigger className="h-11 w-full rounded-[0.9rem] border-alpha-border bg-[color:var(--alpha-surface)] alpha-text">
+                  <SelectTrigger className="h-11 w-full rounded-[0.9rem] border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
                     <SelectValue placeholder="Select network" />
                   </SelectTrigger>
-                  <SelectContent className="macos-popover border-alpha-border bg-[color:var(--alpha-panel)]">
+                  <SelectContent className="border-[var(--border)] bg-[var(--surface)] text-[var(--text)] border-[var(--border)] bg-[var(--surface)]">
                     {networkOptions.map((network) => (
                       <SelectItem key={network} value={network}>
                         {network}
@@ -713,12 +713,12 @@ export function MultipleAccountPage() {
               </label>
 
               <label className="space-y-2 sm:col-span-2">
-                <span className="text-xs font-medium uppercase tracking-[0.16em] alpha-text-muted">Notes</span>
+                <span className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--muted)]">Notes</span>
                 <Textarea
                   value={form.notes}
                   onChange={(event) => setForm((prev) => ({ ...prev, notes: event.target.value }))}
                   placeholder="Airdrop role, usage plan, or wallet context..."
-                  className="min-h-24 rounded-[0.9rem] border-alpha-border bg-[color:var(--alpha-surface)]"
+                  className="min-h-24 rounded-[0.9rem] border-[var(--border)] bg-[var(--surface)]"
                 />
               </label>
 
@@ -726,15 +726,15 @@ export function MultipleAccountPage() {
                 type="button"
                 onClick={() => setForm((prev) => ({ ...prev, archived: !prev.archived }))}
                 className={cn(
-                  'flex items-center justify-between rounded-[0.9rem] border border-alpha-border bg-[color:var(--alpha-surface)] px-3 py-3 text-left transition-colors sm:col-span-2',
-                  form.archived && 'bg-[color:var(--alpha-hover-soft)]'
+                  'flex items-center justify-between rounded-[0.9rem] border border-[var(--border)] bg-[var(--surface)] px-3 py-3 text-left transition-colors sm:col-span-2',
+                  form.archived && 'bg-[var(--surface-2)]'
                 )}
               >
                 <span>
-                  <span className="block text-sm font-semibold alpha-text">Archive wallet</span>
-                  <span className="block text-xs alpha-text-muted">Archived wallets stay stored but leave the active count.</span>
+                  <span className="block text-sm font-semibold text-[var(--text)]">Archive wallet</span>
+                  <span className="block text-xs text-[var(--muted)]">Archived wallets stay stored but leave the active count.</span>
                 </span>
-                <span className={cn('flex h-5 w-5 items-center justify-center rounded border border-alpha-border', form.archived && 'bg-[color:var(--alpha-signal)] text-[color:var(--alpha-accent-contrast)]')}>
+                <span className={cn('flex h-5 w-5 items-center justify-center rounded border border-[var(--border)]', form.archived && 'bg-[var(--accent)] text-[var(--on-accent)]')}>
                   {form.archived ? <Check className="h-3.5 w-3.5" /> : null}
                 </span>
               </button>
@@ -745,14 +745,14 @@ export function MultipleAccountPage() {
                 type="button"
                 variant="outline"
                 onClick={() => setWalletDialogOpen(false)}
-                className="rounded-[0.9rem] border-alpha-border"
+                className="rounded-[0.9rem] border-[var(--border)]"
               >
                 Cancel
               </Button>
               <Button
                 type="submit"
                 disabled={submitting || !form.projectId || !form.address.trim()}
-                className="rounded-[0.9rem] bg-[color:var(--alpha-signal)] text-[color:var(--alpha-accent-contrast)] hover:bg-[color:var(--alpha-signal-press)]"
+                className="rounded-[0.9rem] bg-[var(--accent)] text-[var(--on-accent)] hover:bg-[var(--accent-strong)]"
               >
                 {submitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Plus className="mr-2 h-4 w-4" />}
                 {form.id ? 'Save Wallet' : 'Add Wallet'}
@@ -763,18 +763,18 @@ export function MultipleAccountPage() {
       </Dialog>
 
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-        <AlertDialogContent className="rounded-[1.15rem] border-alpha-border bg-[color:var(--alpha-panel)] text-[color:var(--alpha-text)]">
+        <AlertDialogContent className="rounded-[1.15rem] border-[var(--border)] bg-[var(--surface)] text-[var(--text)]">
           <AlertDialogHeader>
             <AlertDialogTitle>Delete wallet?</AlertDialogTitle>
-            <AlertDialogDescription className="alpha-text-muted">
+            <AlertDialogDescription className="text-[var(--muted)]">
               This action cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="rounded-[0.9rem] border-alpha-border">Cancel</AlertDialogCancel>
+            <AlertDialogCancel className="rounded-[0.9rem] border-[var(--border)]">Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={confirmDeleteWallet}
-              className="rounded-[0.9rem] bg-[color:var(--alpha-danger)] text-white hover:bg-[color:var(--alpha-danger)]"
+              className="rounded-[0.9rem] bg-[var(--danger)] text-[var(--on-accent)] hover:bg-[var(--danger)]"
             >
               <X className="mr-2 h-4 w-4" />
               Delete

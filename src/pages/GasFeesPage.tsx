@@ -10,21 +10,21 @@ const gasPageStats = [
     value: "75s",
     meta: "auto cycle",
     icon: RefreshCw,
-    accent: "var(--alpha-signal)",
+    accent: "var(--accent)",
   },
   {
     label: "Tx basis",
     value: "21k",
     meta: "basic gas units",
     icon: Activity,
-    accent: "var(--alpha-violet)",
+    accent: "var(--accent)",
   },
   {
     label: "Mode",
     value: "Live",
     meta: "multi-chain board",
     icon: Flame,
-    accent: "var(--alpha-warning)",
+    accent: "var(--warning)",
   },
 ] as const;
 
@@ -34,27 +34,27 @@ export function GasFeesPage() {
 
   return (
     <DashboardLayout disableMonochrome>
-      <div className="macos-root macos-page-shell">
-        <section className="macos-page-header macos-animate-up">
+      <div className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8">
+        <section className="mb-6">
           <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px] xl:items-end">
             <div>
-              <div className="macos-page-kicker">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
                 <Signal className="h-3.5 w-3.5" />
                 Watchoor board
               </div>
-              <h1 className="macos-page-title">Live Gas Fee</h1>
-              <p className="macos-page-subtitle">
+              <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--text)]">Live Gas Fee</h1>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">
                 Monitor snapshot biaya transaksi multi-chain dalam layout Alpha Tracker yang tetap ringkas, jadi lebih gampang scan lane yang lagi murah, stabil, atau mulai mahal.
               </p>
 
               <div className="mt-4 flex flex-wrap gap-2">
-                <span className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.18em] alpha-text-muted">
+                <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">
                   {items.length} chain monitor
                 </span>
-                <span className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.18em] alpha-text-muted">
+                <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">
                   Basic transaction baseline
                 </span>
-                <span className="rounded-full border border-alpha-border bg-[color:var(--alpha-hover-soft)] px-3 py-1 text-[10px] uppercase tracking-[0.18em] alpha-text-muted">
+                <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-[var(--muted)]">
                   {modeLabel} mode
                 </span>
               </div>
@@ -67,17 +67,17 @@ export function GasFeesPage() {
                 return (
                   <div
                     key={stat.label}
-                    className="macos-card macos-card-entry rounded-[1.2rem] px-4 py-3"
+                    className="card glossy rounded-[1.2rem] px-4 py-3"
                     style={{ "--mac-delay": `${index * 40}ms` } as CSSProperties}
                   >
                     <div className="flex items-center justify-between gap-3">
-                      <p className="text-[10px] uppercase tracking-[0.22em] alpha-text-muted">{stat.label}</p>
+                      <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--muted)]">{stat.label}</p>
                       <Icon className="h-4 w-4" style={{ color: stat.accent }} />
                     </div>
-                    <p className="mt-2 text-2xl font-semibold alpha-text">
+                    <p className="mt-2 text-2xl font-semibold text-[var(--text)]">
                       {stat.label === "Mode" ? modeLabel : stat.value}
                     </p>
-                    <p className="mt-1 text-[11px] alpha-text-muted">{stat.meta}</p>
+                    <p className="mt-1 text-[11px] text-[var(--muted)]">{stat.meta}</p>
                   </div>
                 );
               })}

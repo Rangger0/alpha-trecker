@@ -27,7 +27,7 @@ const GitHubIcon = ({ className }: { className?: string }) => (
 
 export function AboutPage() {
   const { theme } = useTheme();
-  const isDark = theme === 'dark';
+  const isDark = theme !== 'cream';
 
   const mediaLinks = [
     { name: 'X', handle: '@rinz_xyz', url: 'https://x.com/rinz_xyz', Icon: XIcon },
@@ -36,25 +36,25 @@ export function AboutPage() {
     { name: 'TikTok', handle: '@rinzzx0', url: 'https://www.tiktok.com/@rinzzx0', Icon: TikTokIcon },
   ];
 
-  const cardBaseClasses = `relative p-6 rounded-xl border transition-all duration-300 ease-out overflow-hidden group`;
+  const cardBaseClasses = `relative p-6 rounded-xl border transition-all duration-200 ease-out overflow-hidden group`;
   
   const cardThemeClasses =
-    'bg-[var(--alpha-panel)] border-[var(--alpha-border)] hover:border-[var(--alpha-signal)] hover:shadow-[var(--alpha-shadow)]';
+    'bg-[var(--surface)] border-[var(--border)] hover:border-[var(--accent)] hover:shadow-sm';
 
   return (
     <DashboardLayout disableMonochrome>
-      <div className="macos-root macos-page-shell max-w-5xl mx-auto px-2 py-8 sm:px-4">
+      <div className="max-w-5xl mx-auto px-2 py-8 sm:px-4">
         
         {/* Header */}
-        <div className="macos-page-header macos-animate-up items-center text-center mb-10">
-          <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-2 transition-transform duration-300 hover:scale-105 ${isDark ? 'bg-[var(--alpha-surface)] border border-[var(--alpha-border)]' : 'bg-[var(--alpha-panel)] border border-[var(--alpha-border)]'}`}>
-            <img src="/logo.png" alt="Alpha Tracker" className="alpha-brand-logo w-12 h-12 object-contain" />
+        <div className="mb-6 items-center text-center mb-10">
+          <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-2 transition-transform duration-200 hover:scale-105 ${isDark ? 'bg-[var(--surface)] border border-[var(--border)]' : 'bg-[var(--surface)] border border-[var(--border)]'}`}>
+            <img src="/logo.png" alt="Alpha Tracker" className="w-12 h-12 object-contain" />
           </div>
-          <div className="macos-page-kicker">Creator Notes</div>
-          <h1 className={`text-3xl font-bold font-mono mb-3 ${isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'}`}>
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">Creator Notes</div>
+          <h1 className={`text-3xl font-bold font-mono mb-3 ${isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'}`}>
             ALPHA_TRACKER
           </h1>
-          <p className={`font-mono text-sm max-w-2xl mx-auto leading-7 ${isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'}`}>
+          <p className={`font-mono text-sm max-w-2xl mx-auto leading-7 ${isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'}`}>
             Alpha Tracker is a disciplined crypto research and execution workspace. It helps you turn project discovery,
             wallet tracking, airdrop monitoring, and reward review into one focused workflow instead of scattered notes
             and tabs.
@@ -65,11 +65,10 @@ export function AboutPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
           
           {/* Left - Portfolio */}
-          <div className={`macos-premium-card ${cardBaseClasses} ${cardThemeClasses}`}>
+          <div className={`card ${cardBaseClasses} ${cardThemeClasses}`}>
             {/* Animated gradient border */}
-            <div className={`absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none bg-gradient-to-r ${isDark ? 'from-[var(--alpha-signal-strong)] via-transparent to-[var(--alpha-signal-strong)]' : 'from-[var(--alpha-signal-strong)] via-transparent to-[var(--alpha-signal-strong)]'}`} />
             
-            <h2 className={`font-mono text-xs mb-4 flex items-center gap-2 ${isDark ? 'text-[var(--alpha-signal)]' : 'text-[var(--alpha-signal)]'}`}>
+            <h2 className={`font-mono text-xs mb-4 flex items-center gap-2 ${isDark ? 'text-[var(--accent)]' : 'text-[var(--accent)]'}`}>
               <span className="w-2 h-2 rounded-full bg-current animate-pulse" />
               <span className="opacity-60">$</span>
               <span>cat portfolio.json</span>
@@ -79,16 +78,16 @@ export function AboutPage() {
               href="https://alpha-terminal-eta.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className={`flex items-center gap-3 p-3 rounded-lg transition-all duration-200 ${isDark ? 'hover:bg-[var(--alpha-surface-strong)]' : 'hover:bg-[var(--alpha-hover-soft)]'}`}
+              className={`flex items-center gap-3 p-3 rounded-lg transition-all duration-200 ${isDark ? 'hover:bg-[var(--bg)]' : 'hover:bg-[var(--surface-2)]'}`}
             >
-              <div className={`w-10 h-10 rounded-lg flex items-center justify-center transition-transform duration-200 group-hover:scale-110 ${isDark ? 'bg-[var(--alpha-surface-strong)]' : 'bg-[var(--alpha-surface-soft)]'}`}>
-                <img src="/logo1.png" alt="Alpha Terminal" className="alpha-brand-logo w-6 h-6 object-contain" />
+              <div className={`w-10 h-10 rounded-lg flex items-center justify-center transition-transform duration-200 ${isDark ? 'bg-[var(--bg)]' : 'bg-[var(--surface-2)]'}`}>
+                <img src="/logo1.png" alt="Alpha Terminal" className="w-6 h-6 object-contain" />
               </div>
               <div>
-                <p className={`font-mono text-sm font-bold ${isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'}`}>
+                <p className={`font-mono text-sm font-bold ${isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'}`}>
                   Alpha Terminal
                 </p>
-                <p className={`font-mono text-xs ${isDark ? 'text-[var(--alpha-signal)]' : 'text-[var(--alpha-signal)]'}`}>
+                <p className={`font-mono text-xs ${isDark ? 'text-[var(--accent)]' : 'text-[var(--accent)]'}`}>
                   alpha-terminal-eta.vercel.app
                 </p>
               </div>
@@ -96,23 +95,22 @@ export function AboutPage() {
           </div>
 
           {/* Right - Rose Alpha */}
-          <div className={`macos-premium-card ${cardBaseClasses} ${cardThemeClasses}`}>
-            <div className={`absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none bg-gradient-to-r ${isDark ? 'from-[var(--alpha-signal-strong)] via-transparent to-[var(--alpha-signal-strong)]' : 'from-[var(--alpha-signal-strong)] via-transparent to-[var(--alpha-signal-strong)]'}`} />
+          <div className={`card ${cardBaseClasses} ${cardThemeClasses}`}>
             
-            <h2 className={`font-mono text-xs mb-4 flex items-center gap-2 ${isDark ? 'text-[var(--alpha-signal)]' : 'text-[var(--alpha-signal)]'}`}>
+            <h2 className={`font-mono text-xs mb-4 flex items-center gap-2 ${isDark ? 'text-[var(--accent)]' : 'text-[var(--accent)]'}`}>
               <span className="opacity-60">$</span>
               <span>whoami</span>
             </h2>
             
             <div className="flex items-center gap-3">
-              <div className={`w-12 h-12 rounded-full overflow-hidden transition-transform duration-300 group-hover:scale-105 ring-2 ring-transparent group-hover:ring-current ${isDark ? 'group-hover:ring-[var(--alpha-signal-border)]' : 'group-hover:ring-[var(--alpha-signal-border)]'}`}>
+              <div className={`w-12 h-12 rounded-full overflow-hidden transition-transform duration-200 group-hover:scale-105 ring-2 ring-transparent group-hover:ring-current ${isDark ? 'group-hover:ring-[color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)]' : 'group-hover:ring-[color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)]'}`}>
                 <img src="/profile.png" alt="Rose Alpha" className="w-full h-full object-cover" />
               </div>
               <div>
-                <p className={`font-mono text-sm font-bold ${isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'}`}>
+                <p className={`font-mono text-sm font-bold ${isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'}`}>
                   r_xyz
                 </p>
-                <p className={`font-mono text-xs ${isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'}`}>
+                <p className={`font-mono text-xs ${isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'}`}>
                   Developer & Creator
                 </p>
               </div>
@@ -121,10 +119,9 @@ export function AboutPage() {
         </div>
 
         {/* Media - Horizontal Layout */}
-        <div className={`macos-premium-card ${cardBaseClasses} ${cardThemeClasses}`}>
-          <div className={`absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none bg-gradient-to-r ${isDark ? 'from-[var(--alpha-signal-strong)] via-transparent to-[var(--alpha-signal-strong)]' : 'from-[var(--alpha-signal-strong)] via-transparent to-[var(--alpha-signal-strong)]'}`} />
+        <div className={`card ${cardBaseClasses} ${cardThemeClasses}`}>
           
-          <h2 className={`font-mono text-xs mb-6 flex items-center gap-2 ${isDark ? 'text-[var(--alpha-signal)]' : 'text-[var(--alpha-signal)]'}`}>
+          <h2 className={`font-mono text-xs mb-6 flex items-center gap-2 ${isDark ? 'text-[var(--accent)]' : 'text-[var(--accent)]'}`}>
             <span className="w-2 h-2 rounded-full bg-current animate-pulse" />
             <span className="opacity-60">$</span>
             <span>ls -la media/</span>
@@ -137,23 +134,23 @@ export function AboutPage() {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`flex items-center gap-2 transition-all duration-200 hover:scale-105 ${isDark ? 'hover:text-[var(--alpha-signal)]' : 'hover:text-[var(--alpha-signal)]'}`}
+                  className={`flex items-center gap-2 transition-all duration-200 hover:scale-105 ${isDark ? 'hover:text-[var(--accent)]' : 'hover:text-[var(--accent)]'}`}
                 >
-                  <div className={`w-8 h-8 rounded flex items-center justify-center transition-all duration-200 ${isDark ? 'text-[var(--alpha-text-muted)] hover:text-[var(--alpha-signal)] hover:bg-[var(--alpha-signal-soft)]' : 'text-[var(--alpha-text-muted)] hover:text-[var(--alpha-signal)] hover:bg-[var(--alpha-signal-soft)]'}`}>
+                  <div className={`w-8 h-8 rounded flex items-center justify-center transition-all duration-200 ${isDark ? 'text-[var(--muted)] hover:text-[var(--accent)] hover:bg-[var(--accent-soft)]' : 'text-[var(--muted)] hover:text-[var(--accent)] hover:bg-[var(--accent-soft)]'}`}>
                     <link.Icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className={`font-mono text-sm font-bold ${isDark ? 'text-[var(--alpha-text)]' : 'text-[var(--alpha-text)]'}`}>
+                    <p className={`font-mono text-sm font-bold ${isDark ? 'text-[var(--text)]' : 'text-[var(--text)]'}`}>
                       {link.name}
                     </p>
-                    <p className={`font-mono text-xs ${isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'}`}>
+                    <p className={`font-mono text-xs ${isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'}`}>
                       {link.handle}
                     </p>
                   </div>
                 </a>
                 
                 {index < mediaLinks.length - 1 && (
-                  <span className={`hidden md:block transition-colors duration-200 ${isDark ? 'text-[var(--alpha-text)] group-hover:text-[var(--alpha-signal-border)]' : 'text-[var(--alpha-text)] group-hover:text-[var(--alpha-signal-border)]'}`}>—</span>
+                  <span className={`hidden md:block transition-colors duration-200 ${isDark ? 'text-[var(--text)] group-hover:text-[color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)]' : 'text-[var(--text)] group-hover:text-[color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)]'}`}>—</span>
                 )}
               </div>
             ))}
@@ -161,7 +158,7 @@ export function AboutPage() {
         </div>
 
         {/* Footer */}
-        <div className={`text-center mt-12 font-mono text-xs ${isDark ? 'text-[var(--alpha-text-muted)]' : 'text-[var(--alpha-text-muted)]'}`}>
+        <div className={`text-center mt-12 font-mono text-xs ${isDark ? 'text-[var(--muted)]' : 'text-[var(--muted)]'}`}>
           <p>© 2026 ALPHA_TRACKER. All rights reserved.</p>
           <p className="mt-1">Built with passion for the Web3 community.</p>
         </div>

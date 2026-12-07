@@ -1,7 +1,7 @@
 import { type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Check, Database, LineChart, MoonStar, ShieldCheck, SunMedium } from 'lucide-react';
-import { isLightTheme, useTheme } from '@/contexts/ThemeContext';
+import { Check } from 'lucide-react';
+import { useTheme, type Theme } from '@/contexts/ThemeContext';
 
 interface AuthLayoutProps {
   children: ReactNode;
@@ -10,90 +10,61 @@ interface AuthLayoutProps {
   features: readonly string[];
 }
 
-const proofItems = [
-  { icon: LineChart, label: 'Research', value: 'Opportunity pipeline' },
-  { icon: ShieldCheck, label: 'Tracking', value: 'Wallet and reward context' },
-  { icon: Database, label: 'Review', value: 'One source of truth' },
+const THEME_OPTIONS: { id: Theme; label: string }[] = [
+  { id: 'mocha', label: 'Mocha' },
+  { id: 'black', label: 'Black' },
+  { id: 'cream', label: 'Cream' },
 ];
 
 export function AuthLayout({ children, title, subtitle, features }: AuthLayoutProps) {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const location = useLocation();
-  const isDark = !isLightTheme(theme);
   const isLoginRoute = location.pathname === '/login';
-  const ThemeIcon = isDark ? MoonStar : SunMedium;
 
   return (
-    <div className={`alpha-theme ${theme} macos-root alpha-auth-redesign min-h-screen`}>
-      <div className="alpha-auth-background" aria-hidden="true" />
-
-      <header className="alpha-auth-topbar">
-        <Link to="/" className="alpha-auth-brand" aria-label="Alpha Tracker home">
-          <img src="/logo.png" alt="Alpha Tracker" className="alpha-brand-logo h-9 w-9 object-contain" />
-          <div>
-            <p>Alpha Tracker</p>
-            <span>Disciplined crypto workspace</span>
-          </div>
+    <div className="auth-page">
+      <header className="auth-header">
+        <Link to="/login" className="auth-brand" aria-label="Alpha Tracker">
+          <span className="auth-brand-accent">ALPHA</span>
+          <span>_TRACKER</span>
+          <span className="auth-brand-sub">Crypto workspace</span>
         </Link>
 
-        <div className="alpha-auth-nav">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="alpha-auth-icon-btn"
-            aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-            aria-pressed={isDark}
-          >
-            <ThemeIcon className="h-4 w-4" />
-          </button>
-          <Link to={isLoginRoute ? '/register' : '/login'} className="alpha-auth-nav-link">
+        <div className="auth-header-actions">
+          <div className="theme-switcher" role="group" aria-label="Theme">
+            {THEME_OPTIONS.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => setTheme(option.id)}
+                aria-pressed={theme === option.id}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+          <Link to={isLoginRoute ? '/register' : '/login'} className="auth-nav-link">
             {isLoginRoute ? 'Create Account' : 'Sign In'}
           </Link>
         </div>
       </header>
 
-      <main className="alpha-auth-main">
-        <section className="alpha-auth-panel alpha-auth-product-panel">
-          <div className="alpha-auth-mascot" aria-hidden="true">
-            <img src="/alpha-mascot-cta-transparent.png" alt="" />
-          </div>
-
-          <div className="alpha-auth-product-copy">
-            <p className="alpha-auth-kicker">Alpha Tracker</p>
-            <h1>{title}</h1>
-            <p>{subtitle}</p>
-          </div>
-
-          <div className="alpha-auth-proof-board">
-            <div className="alpha-auth-proof-header">
-              <span>Workspace loop</span>
-              <strong>Research {'->'} Track {'->'} Execute {'->'} Review</strong>
-            </div>
-
-            <div className="alpha-auth-proof-grid">
-              {proofItems.map((item) => (
-                <article key={item.label}>
-                  <item.icon className="h-4 w-4" />
-                  <p>{item.label}</p>
-                  <span>{item.value}</span>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          <div className="alpha-auth-benefits">
+      <main className="auth-main">
+        <section className="auth-intro">
+          <p className="auth-kicker">Alpha Tracker</p>
+          <h1>{title}</h1>
+          <p>{subtitle}</p>
+          <ul className="auth-features">
             {features.map((feature) => (
-              <div key={feature}>
-                <span>
-                  <Check className="h-4 w-4" />
-                </span>
-                <p>{feature}</p>
-              </div>
+              <li key={feature}>
+                <Check className="h-3.5 w-3.5" />
+                <span>{feature}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
-        <section className="alpha-auth-form-panel">
+        <section className="card glossy auth-card">
           {children}
         </section>
       </main>

@@ -109,17 +109,17 @@ function Panel({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-[1.2rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-card)] p-4 shadow-[var(--alpha-shadow)]">
+    <section className="rounded-[1.2rem] border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex min-w-0 items-start gap-3">
           {Icon ? (
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[0.9rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface-2)]">
-              <Icon className="h-5 w-5 text-[color:var(--alpha-accent)]" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[0.9rem] border border-[var(--border)] bg-[var(--surface-2)]">
+              <Icon className="h-5 w-5 text-[var(--accent)]" />
             </div>
           ) : null}
           <div className="min-w-0">
-            <h2 className="text-lg font-display font-bold alpha-text">{title}</h2>
-            {description ? <p className="mt-1 text-sm alpha-text-muted">{description}</p> : null}
+            <h2 className="text-lg font-display font-bold text-[var(--text)]">{title}</h2>
+            {description ? <p className="mt-1 text-sm text-[var(--muted)]">{description}</p> : null}
           </div>
         </div>
         {action ? <div className="flex shrink-0 flex-wrap gap-2">{action}</div> : null}
@@ -141,27 +141,27 @@ function MetricCard({
   tone?: "neutral" | "success" | "warning" | "danger" | "accent";
 }) {
   const toneClass = {
-    neutral: "border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)]",
-    success: "border-[color:var(--alpha-success-border)] bg-[color:var(--alpha-success-soft)]",
-    warning: "border-[color:var(--alpha-warning-border)] bg-[color:var(--alpha-warning-soft)]",
-    danger: "border-[color:var(--alpha-danger-border)] bg-[color:var(--alpha-danger-soft)]",
-    accent: "border-[color:var(--alpha-highlight-border)] bg-[color:var(--alpha-highlight-soft)]",
+    neutral: "border-[var(--border)] bg-[var(--surface)]",
+    success: "border-[color-mix(in_srgb,var(--success)_38%,var(--border)_62%)] bg-[color-mix(in_srgb,var(--success)_12%,transparent)]",
+    warning: "border-[color-mix(in_srgb,var(--warning)_38%,var(--border)_62%)] bg-[color-mix(in_srgb,var(--warning)_12%,transparent)]",
+    danger: "border-[color-mix(in_srgb,var(--danger)_42%,var(--border)_58%)] bg-[color-mix(in_srgb,var(--danger)_12%,transparent)]",
+    accent: "border-[color:color-mix(in_srgb,var(--accent)_42%,var(--border)_58%)] bg-[var(--accent-soft)]",
   }[tone];
 
   return (
     <div className={`rounded-[1.05rem] border p-4 ${toneClass}`}>
-      <p className="text-[11px] font-display font-bold uppercase tracking-[0.18em] alpha-text-muted">{label}</p>
-      <p className="mt-2 text-2xl font-display font-bold alpha-text">{value}</p>
-      {hint ? <p className="mt-1 text-xs alpha-text-muted">{hint}</p> : null}
+      <p className="text-[11px] font-display font-bold uppercase tracking-[0.18em] text-[var(--muted)]">{label}</p>
+      <p className="mt-2 text-2xl font-display font-bold text-[var(--text)]">{value}</p>
+      {hint ? <p className="mt-1 text-xs text-[var(--muted)]">{hint}</p> : null}
     </div>
   );
 }
 
 function EmptyState({ title, description }: { title: string; description: string }) {
   return (
-    <div className="rounded-[1rem] border border-dashed border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] p-6 text-center">
-      <p className="font-display font-semibold alpha-text">{title}</p>
-      <p className="mt-1 text-sm alpha-text-muted">{description}</p>
+    <div className="rounded-[1rem] border border-dashed border-[var(--border)] bg-[var(--surface)] p-6 text-center">
+      <p className="font-display font-semibold text-[var(--text)]">{title}</p>
+      <p className="mt-1 text-sm text-[var(--muted)]">{description}</p>
     </div>
   );
 }
@@ -170,7 +170,7 @@ function SkeletonGrid() {
   return (
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
       {Array.from({ length: 4 }).map((_, index) => (
-        <div key={index} className="h-28 animate-pulse rounded-[1.05rem] bg-[color:var(--alpha-surface)]" />
+        <div key={index} className="h-28 animate-pulse rounded-[1.05rem] bg-[var(--surface)]" />
       ))}
     </div>
   );
@@ -179,7 +179,7 @@ function SkeletonGrid() {
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="space-y-2">
-      <Label className="text-xs font-display font-bold uppercase tracking-[0.16em] alpha-text-muted">
+      <Label className="text-xs font-display font-bold uppercase tracking-[0.16em] text-[var(--muted)]">
         {label}
       </Label>
       {children}
@@ -652,9 +652,9 @@ function PortfolioManagerPage() {
   );
 
   const renderTransactionsTable = (items: PortfolioTransaction[]) => (
-    <div className="overflow-x-auto rounded-[1rem] border border-[color:var(--alpha-border)]">
+    <div className="overflow-x-auto rounded-[1rem] border border-[var(--border)]">
       <table className="w-full min-w-[760px] text-left text-sm">
-        <thead className="bg-[color:var(--alpha-surface-2)] text-xs uppercase tracking-[0.14em] alpha-text-muted">
+        <thead className="bg-[var(--surface-2)] text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
           <tr>
             <th className="px-3 py-3">{t("portfolio.field.date")}</th>
             <th className="px-3 py-3">{t("portfolio.field.type")}</th>
@@ -667,25 +667,25 @@ function PortfolioManagerPage() {
         </thead>
         <tbody>
           {items.map((transaction) => (
-            <tr key={transaction.id} className="border-t border-[color:var(--alpha-border)] hover:bg-[color:var(--alpha-hover-soft)]">
-              <td className="px-3 py-3 alpha-text-muted">{formatDate(transaction.transactionDate)}</td>
+            <tr key={transaction.id} className="border-t border-[var(--border)] hover:bg-[var(--surface-2)]">
+              <td className="px-3 py-3 text-[var(--muted)]">{formatDate(transaction.transactionDate)}</td>
               <td className="px-3 py-3">
                 <span
                   className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${
                     transaction.type === "income"
-                      ? "border-[color:var(--alpha-success-border)] bg-[color:var(--alpha-success-soft)] text-[color:var(--alpha-success)]"
-                      : "border-[color:var(--alpha-danger-border)] bg-[color:var(--alpha-danger-soft)] text-[color:var(--alpha-danger)]"
+                      ? "border-[color-mix(in_srgb,var(--success)_38%,var(--border)_62%)] bg-[color-mix(in_srgb,var(--success)_12%,transparent)] text-[var(--success)]"
+                      : "border-[color-mix(in_srgb,var(--danger)_42%,var(--border)_58%)] bg-[color-mix(in_srgb,var(--danger)_12%,transparent)] text-[var(--danger)]"
                   }`}
                 >
                   {t(`portfolio.type.${transaction.type}`)}
                 </span>
               </td>
-              <td className="px-3 py-3 alpha-text">{transaction.category}</td>
-              <td className="px-3 py-3 font-semibold alpha-text">
+              <td className="px-3 py-3 text-[var(--text)]">{transaction.category}</td>
+              <td className="px-3 py-3 font-semibold text-[var(--text)]">
                 {formatPortfolioCurrency(transaction.amount, transaction.currency)}
               </td>
-              <td className="px-3 py-3 alpha-text-muted">{transaction.wallet}</td>
-              <td className="max-w-[220px] truncate px-3 py-3 alpha-text-muted">{transaction.note || "--"}</td>
+              <td className="px-3 py-3 text-[var(--muted)]">{transaction.wallet}</td>
+              <td className="max-w-[220px] truncate px-3 py-3 text-[var(--muted)]">{transaction.note || "--"}</td>
               <td className="px-3 py-3">
                 <div className="flex justify-end gap-2">
                   <Button type="button" variant="ghost" size="icon-sm" onClick={() => editTransaction(transaction)} aria-label={t("common.edit")}>
@@ -722,15 +722,15 @@ function PortfolioManagerPage() {
                 return (
                   <div key={item.month} className="space-y-2">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-sm font-semibold alpha-text">{item.month}</span>
-                      <span className="text-sm alpha-text-muted">{formatPortfolioCurrency(item.net)}</span>
+                      <span className="text-sm font-semibold text-[var(--text)]">{item.month}</span>
+                      <span className="text-sm text-[var(--muted)]">{formatPortfolioCurrency(item.net)}</span>
                     </div>
                     <div className="grid gap-2">
-                      <div className="h-2 overflow-hidden rounded-full bg-[color:var(--alpha-surface)]">
-                        <div className="h-full rounded-full bg-[color:var(--alpha-success)]" style={{ width: `${(item.income / maxValue) * 100}%` }} />
+                      <div className="h-2 overflow-hidden rounded-full bg-[var(--surface)]">
+                        <div className="h-full rounded-full bg-[var(--success)]" style={{ width: `${(item.income / maxValue) * 100}%` }} />
                       </div>
-                      <div className="h-2 overflow-hidden rounded-full bg-[color:var(--alpha-surface)]">
-                        <div className="h-full rounded-full bg-[color:var(--alpha-danger)]" style={{ width: `${(item.expense / maxValue) * 100}%` }} />
+                      <div className="h-2 overflow-hidden rounded-full bg-[var(--surface)]">
+                        <div className="h-full rounded-full bg-[var(--danger)]" style={{ width: `${(item.expense / maxValue) * 100}%` }} />
                       </div>
                     </div>
                   </div>
@@ -748,17 +748,17 @@ function PortfolioManagerPage() {
             <MetricCard label={t("portfolio.type.expense")} value={formatPortfolioCurrency(totals.expense)} />
             <MetricCard label={t("portfolio.assets.title")} value={formatNumber(assets.length)} />
           </div>
-          <div className="mt-4 grid h-56 grid-cols-3 items-end gap-3 rounded-[1rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] p-4">
+          <div className="mt-4 grid h-56 grid-cols-3 items-end gap-3 rounded-[1rem] border border-[var(--border)] bg-[var(--surface)] p-4">
             {[
-              { key: "assets", value: totals.totalAssets, color: "var(--alpha-accent)" },
-              { key: "income", value: totals.income, color: "var(--alpha-success)" },
-              { key: "expense", value: totals.expense, color: "var(--alpha-danger)" },
+              { key: "assets", value: totals.totalAssets, color: "var(--accent)" },
+              { key: "income", value: totals.income, color: "var(--success)" },
+              { key: "expense", value: totals.expense, color: "var(--danger)" },
             ].map((item) => {
               const height = Math.max(8, (item.value / Math.max(totals.totalAssets, totals.income, totals.expense, 1)) * 100);
               return (
                 <div key={item.key} className="flex h-full flex-col justify-end gap-2">
                   <div className="rounded-t-[0.8rem]" style={{ height: `${height}%`, background: item.color }} />
-                  <p className="text-center text-xs alpha-text-muted">{t(`portfolio.chart.${item.key}`)}</p>
+                  <p className="text-center text-xs text-[var(--muted)]">{t(`portfolio.chart.${item.key}`)}</p>
                 </div>
               );
             })}
@@ -849,11 +849,11 @@ function PortfolioManagerPage() {
         {assets.length ? (
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {assets.map((asset) => (
-              <div key={asset.id} className="rounded-[1rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] p-4">
+              <div key={asset.id} className="rounded-[1rem] border border-[var(--border)] bg-[var(--surface)] p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-sm font-display font-bold alpha-text">{asset.label}</p>
-                    <p className="mt-1 text-xs alpha-text-muted">{t(`portfolio.assetType.${asset.assetType}`)}</p>
+                    <p className="text-sm font-display font-bold text-[var(--text)]">{asset.label}</p>
+                    <p className="mt-1 text-xs text-[var(--muted)]">{t(`portfolio.assetType.${asset.assetType}`)}</p>
                   </div>
                   <div className="flex gap-1">
                     <Button type="button" size="icon-sm" variant="ghost" onClick={() => { setEditingAsset(asset); setAssetForm({ assetType: asset.assetType, label: asset.label, currency: asset.currency, balance: asset.balance, note: asset.note ?? "" }); }}>
@@ -864,8 +864,8 @@ function PortfolioManagerPage() {
                     </Button>
                   </div>
                 </div>
-                <p className="mt-4 text-2xl font-display font-bold alpha-text">{formatPortfolioCurrency(asset.balance, asset.currency)}</p>
-                {asset.note ? <p className="mt-2 text-sm alpha-text-muted">{asset.note}</p> : null}
+                <p className="mt-4 text-2xl font-display font-bold text-[var(--text)]">{formatPortfolioCurrency(asset.balance, asset.currency)}</p>
+                {asset.note ? <p className="mt-2 text-sm text-[var(--muted)]">{asset.note}</p> : null}
               </div>
             ))}
           </div>
@@ -892,7 +892,7 @@ function PortfolioManagerPage() {
       >
         <div className="grid gap-3 lg:grid-cols-[1fr_160px_160px_160px_160px]">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 alpha-text-muted" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
             <Input className="pl-9" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder={t("portfolio.history.search")} />
           </div>
           <Select value={typeFilter} onValueChange={(value) => setTypeFilter(value as PortfolioTransactionType | "all")}>
@@ -932,7 +932,7 @@ function PortfolioManagerPage() {
         </div>
 
         <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm alpha-text-muted">{t("portfolio.history.page", { page, total: totalPages })}</p>
+          <p className="text-sm text-[var(--muted)]">{t("portfolio.history.page", { page, total: totalPages })}</p>
           <div className="flex gap-2">
             <Button type="button" variant="secondary" size="sm" onClick={() => setPage((value) => Math.max(1, value - 1))} disabled={page <= 1}>{t("portfolio.action.previous")}</Button>
             <Button type="button" variant="secondary" size="sm" onClick={() => setPage((value) => Math.min(totalPages, value + 1))} disabled={page >= totalPages}>{t("portfolio.action.next")}</Button>
@@ -944,10 +944,10 @@ function PortfolioManagerPage() {
         <Panel title={t("portfolio.history.deleted")} icon={RotateCcw}>
           <div className="grid gap-2">
             {deletedTransactions.slice(0, 5).map((transaction) => (
-              <div key={transaction.id} className="flex flex-col gap-2 rounded-[0.9rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] p-3 sm:flex-row sm:items-center sm:justify-between">
+              <div key={transaction.id} className="flex flex-col gap-2 rounded-[0.9rem] border border-[var(--border)] bg-[var(--surface)] p-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="font-semibold alpha-text">{transaction.category}</p>
-                  <p className="text-sm alpha-text-muted">{formatDate(transaction.transactionDate)} · {formatPortfolioCurrency(transaction.amount, transaction.currency)}</p>
+                  <p className="font-semibold text-[var(--text)]">{transaction.category}</p>
+                  <p className="text-sm text-[var(--muted)]">{formatDate(transaction.transactionDate)} · {formatPortfolioCurrency(transaction.amount, transaction.currency)}</p>
                 </div>
                 <Button type="button" variant="secondary" size="sm" onClick={() => void undoDelete(transaction)}><RotateCcw className="h-4 w-4" />{t("portfolio.action.undoDelete")}</Button>
               </div>
@@ -1118,11 +1118,11 @@ function PortfolioManagerPage() {
       <div className="space-y-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-[11px] font-display font-bold uppercase tracking-[0.22em] text-[color:var(--alpha-accent)]">
+            <p className="text-[11px] font-display font-bold uppercase tracking-[0.22em] text-[var(--accent)]">
               {t("portfolio.badge")}
             </p>
-            <h1 className="mt-2 text-3xl font-display font-bold alpha-text">{t("portfolio.title")}</h1>
-            <p className="mt-2 max-w-3xl text-sm alpha-text-muted">{t("portfolio.subtitle")}</p>
+            <h1 className="mt-2 text-3xl font-display font-bold text-[var(--text)]">{t("portfolio.title")}</h1>
+            <p className="mt-2 max-w-3xl text-sm text-[var(--muted)]">{t("portfolio.subtitle")}</p>
           </div>
           <Button type="button" onClick={() => syncTransactionType("income")}>
             <Plus className="h-4 w-4" />
@@ -1130,7 +1130,7 @@ function PortfolioManagerPage() {
           </Button>
         </div>
 
-        <div className="flex gap-2 overflow-x-auto rounded-[1rem] border border-[color:var(--alpha-border)] bg-[color:var(--alpha-surface)] p-1">
+        <div className="flex gap-2 overflow-x-auto rounded-[1rem] border border-[var(--border)] bg-[var(--surface)] p-1">
           {(["overview", "income", "expense", "assets", "history", "calculator"] as PortfolioTab[]).map((tab) => (
             <button
               key={tab}
@@ -1138,8 +1138,8 @@ function PortfolioManagerPage() {
               onClick={() => setActiveTab(tab)}
               className={`shrink-0 rounded-[0.8rem] px-3 py-2 text-sm font-display font-semibold transition-colors ${
                 activeTab === tab
-                  ? "bg-[color:var(--alpha-highlight)] text-[color:var(--alpha-accent-contrast)]"
-                  : "alpha-text-muted hover:bg-[color:var(--alpha-hover-soft)] hover:text-[color:var(--alpha-text)]"
+                  ? "bg-[var(--accent)] text-[var(--on-accent)]"
+                  : "text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
               }`}
             >
               {t(`portfolio.tab.${tab}`)}

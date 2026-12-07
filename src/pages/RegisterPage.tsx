@@ -2,10 +2,6 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AlertCircle, CheckCircle2, Eye, EyeOff, Loader2, Lock, Mail } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 
 export function RegisterPage() {
   const [email, setEmail] = useState('');
@@ -74,34 +70,35 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="alpha-auth-card">
-      <div className="alpha-auth-card-header">
+    <div>
+      <div className="auth-card-header">
         <p>Create workspace</p>
         <h2>Set up Alpha Tracker</h2>
         <span>Build a cleaner research flow for projects, wallets, timing, and opportunity review.</span>
       </div>
 
       {error && (
-        <Alert variant="destructive" className="alpha-auth-alert alpha-auth-alert--error">
+        <div className="auth-alert auth-alert--error" role="alert" style={{ marginBottom: '1rem' }}>
           <AlertCircle className="h-4 w-4" />
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
+          <span>{error}</span>
+        </div>
       )}
 
       {success && (
-        <Alert className="alpha-auth-alert alpha-auth-alert--success">
+        <div className="auth-alert auth-alert--success" role="status" style={{ marginBottom: '1rem' }}>
           <CheckCircle2 className="h-4 w-4" />
-          <AlertDescription>{success}</AlertDescription>
-        </Alert>
+          <span>{success}</span>
+        </div>
       )}
 
-      <form onSubmit={handleSubmit} className="alpha-auth-form">
-        <div className="alpha-auth-field-group">
-          <Label htmlFor="email">Email</Label>
-          <div className="alpha-auth-input-wrap">
+      <form onSubmit={handleSubmit} className="auth-form">
+        <div className="auth-field-group">
+          <label htmlFor="email">Email</label>
+          <div className="auth-input-wrap">
             <Mail className="h-4 w-4" />
-            <Input
+            <input
               id="email"
+              className="input"
               type="email"
               placeholder="you@domain.com"
               value={email}
@@ -112,13 +109,14 @@ export function RegisterPage() {
           </div>
         </div>
 
-        <div className="alpha-auth-field-grid">
-          <div className="alpha-auth-field-group">
-            <Label htmlFor="password">Password</Label>
-            <div className="alpha-auth-input-wrap">
+        <div className="auth-field-grid">
+          <div className="auth-field-group">
+            <label htmlFor="password">Password</label>
+            <div className="auth-input-wrap">
               <Lock className="h-4 w-4" />
-              <Input
+              <input
                 id="password"
+                className="input"
                 type={showPassword ? 'text' : 'password'}
                 placeholder="Create password"
                 value={password}
@@ -128,6 +126,7 @@ export function RegisterPage() {
               />
               <button
                 type="button"
+                className="auth-input-toggle"
                 onClick={() => setShowPassword((value) => !value)}
                 disabled={isBusy}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
@@ -137,12 +136,13 @@ export function RegisterPage() {
             </div>
           </div>
 
-          <div className="alpha-auth-field-group">
-            <Label htmlFor="confirmPassword">Confirm Password</Label>
-            <div className="alpha-auth-input-wrap">
+          <div className="auth-field-group">
+            <label htmlFor="confirmPassword">Confirm Password</label>
+            <div className="auth-input-wrap">
               <Lock className="h-4 w-4" />
-              <Input
+              <input
                 id="confirmPassword"
+                className="input"
                 type={showConfirmPassword ? 'text' : 'password'}
                 placeholder="Confirm password"
                 value={confirmPassword}
@@ -152,6 +152,7 @@ export function RegisterPage() {
               />
               <button
                 type="button"
+                className="auth-input-toggle"
                 onClick={() => setShowConfirmPassword((value) => !value)}
                 disabled={isBusy}
                 aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
@@ -162,7 +163,7 @@ export function RegisterPage() {
           </div>
         </div>
 
-        <Button type="submit" className="alpha-auth-submit" disabled={isBusy}>
+        <button type="submit" className="btn-primary auth-submit" disabled={isBusy}>
           {isLoading ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -171,10 +172,10 @@ export function RegisterPage() {
           ) : (
             'Create Account'
           )}
-        </Button>
+        </button>
       </form>
 
-      <p className="alpha-auth-footer-copy">
+      <p className="auth-footer-copy">
         Already have account?{' '}
         <Link to="/login" state={{ authTransition: 'right' }}>
           Sign In
