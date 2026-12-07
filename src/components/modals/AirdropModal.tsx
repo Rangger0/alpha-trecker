@@ -263,7 +263,7 @@ export function AirdropModal({ isOpen, onClose, onSubmit, mode, airdrop, scope =
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent
         showCloseButton={false}
-        className="max-h-[90vh] max-w-[min(1200px,94vw)] overflow-y-auto border-0 bg-transparent p-0 shadow-none sm:!max-w-[min(1200px,94vw)]"
+        className="max-h-[calc(100dvh-6rem)] max-w-[min(1200px,94vw)] overflow-y-auto border-0 bg-transparent p-0 shadow-none sm:!max-w-[min(1200px,94vw)]"
       >
         <div className="card glossy relative p-6 sm:p-8">
           <div className="flex items-start justify-between gap-3">
