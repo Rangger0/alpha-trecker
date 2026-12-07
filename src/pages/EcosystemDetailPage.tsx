@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useTheme } from '@/contexts/ThemeContext';
+import { isLightTheme, useTheme } from '@/contexts/ThemeContext';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -22,7 +22,7 @@ import { getPublicUrlFromBuckets } from '@/services/storage';
 
 export function EcosystemDetailPage() {
   const { theme } = useTheme();
-  const isDark = theme !== 'cream';
+  const isDark = !isLightTheme(theme);
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { airdrops, refetch } = useAirdrops();

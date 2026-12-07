@@ -1,4 +1,4 @@
-import { useTheme } from '@/contexts/ThemeContext';
+import { isLightTheme, useTheme } from '@/contexts/ThemeContext';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 
 const TikTokIcon = ({ className }: { className?: string }) => (
@@ -27,7 +27,7 @@ const GitHubIcon = ({ className }: { className?: string }) => (
 
 export function AboutPage() {
   const { theme } = useTheme();
-  const isDark = theme !== 'cream';
+  const isDark = !isLightTheme(theme);
 
   const mediaLinks = [
     { name: 'X', handle: '@rinz_xyz', url: 'https://x.com/rinz_xyz', Icon: XIcon },

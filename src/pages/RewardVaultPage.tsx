@@ -20,7 +20,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useI18n } from "@/contexts/LanguageContext";
-import { useTheme } from "@/contexts/ThemeContext";
+import { isLightTheme, useTheme } from "@/contexts/ThemeContext";
 import { useAirdrops } from "@/hooks/use-airdrops";
 import { useAirdropRewards } from "@/hooks/use-airdrop-rewards";
 import { supabase } from "@/lib/supabase";
@@ -96,7 +96,7 @@ function RewardPerformancePanelFallback() {
 export function RewardVaultPage() {
   const { theme } = useTheme();
   const { t, formatCompactCurrency, formatCurrency, formatDate, formatNumber, translateOption } = useI18n();
-  const isDark = theme !== "cream";
+  const isDark = !isLightTheme(theme);
   const { airdrops, loading: loadingAirdrops, refetch: refetchAirdrops } = useAirdrops();
   const {
     rewards,

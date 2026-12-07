@@ -1,7 +1,7 @@
 // components/modals/WalletConnectModal.tsx
 import React, { useState } from 'react';
 import { useWalletContext } from '@/contexts/WalletContext';
-import { useTheme } from '@/contexts/ThemeContext';
+import { isLightTheme, useTheme } from '@/contexts/ThemeContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { X, Wallet, Trash2 } from 'lucide-react';
@@ -19,7 +19,7 @@ export const WalletConnectModal: React.FC<WalletConnectModalProps> = ({ isOpen, 
   const [chain, setChain] = useState('eth');
   const [error, setError] = useState('');
 
-  const isDark = theme !== 'cream';
+  const isDark = !isLightTheme(theme);
 
   const validateAddress = (addr: string) => {
     return /^0x[a-fA-F0-9]{40}$/.test(addr);

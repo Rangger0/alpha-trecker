@@ -1,7 +1,7 @@
 // components/modals/EligibilityModal.tsx
 import React, { useState } from 'react';
 import { useWalletContext } from '@/contexts/WalletContext';
-import { useTheme } from '@/contexts/ThemeContext';
+import { isLightTheme, useTheme } from '@/contexts/ThemeContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -27,7 +27,7 @@ export const EligibilityModal: React.FC<EligibilityModalProps> = ({ isOpen, onCl
 
   const [activeTab, setActiveTab] = useState<'criteria' | 'results'>('criteria');
 
-  const isDark = theme !== 'cream';
+  const isDark = !isLightTheme(theme);
 
   const handleCheck = async () => {
     if (wallets.length === 0) return;

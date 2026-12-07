@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useI18n } from "@/contexts/LanguageContext";
-import { useTheme } from "@/contexts/ThemeContext";
+import { isLightTheme, useTheme } from "@/contexts/ThemeContext";
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import {
   ArrowDownRight,
@@ -812,7 +812,7 @@ function DashboardContent() {
   const { theme } = useTheme();
   const { rewards } = useAirdropRewards();
 
-  const isDark = theme !== 'cream';
+  const isDark = !isLightTheme(theme);
 
   // UI tokens - Updated to gold theme
   const bg      = 'bg-[var(--bg)]';

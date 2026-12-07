@@ -1,4 +1,4 @@
-import { useTheme } from "@/contexts/ThemeContext";
+import { isLightTheme, useTheme } from "@/contexts/ThemeContext";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { ArrowUpRight, Bot, Brain, Code, Sparkles, Terminal } from "lucide-react";
 import type { CSSProperties } from "react";
@@ -257,7 +257,7 @@ const aiSections = [
 
 export function AIToolsPage() {
   const { theme } = useTheme();
-  const isDark = theme !== "cream";
+  const isDark = !isLightTheme(theme);
   const totalTools = aiSections.reduce((sum, section) => sum + section.tools.length, 0);
 
   const renderToolCard = (tool: AITool, index: number) => (
