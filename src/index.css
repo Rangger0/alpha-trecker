@@ -129,7 +129,7 @@
 .page-enter {
   height: 100%;
   min-height: 0;
-  animation: page-enter 220ms ease-out both;
+  animation: page-enter 400ms ease-out both;
 }
 
 @keyframes dialog-overlay-in {
@@ -174,20 +174,20 @@
 
 [data-slot="dialog-overlay"][data-state="open"],
 [data-slot="alert-dialog-overlay"][data-state="open"] {
-  animation: dialog-overlay-in 220ms ease-out both;
+  animation: dialog-overlay-in 400ms ease-out both;
 }
 
 [data-slot="dialog-overlay"][data-state="closed"],
 [data-slot="alert-dialog-overlay"][data-state="closed"] {
-  animation: dialog-overlay-out 180ms ease-in both;
+  animation: dialog-overlay-out 300ms ease-in both;
 }
 
 [data-slot="dialog-content"][data-state="open"],
 [data-slot="alert-dialog-content"][data-state="open"] {
-  animation: dialog-content-in 220ms ease-out both;
+  animation: dialog-content-in 400ms ease-out both;
 }
 
 [data-slot="dialog-content"][data-state="closed"],
 [data-slot="alert-dialog-content"][data-state="closed"] {
-  animation: dialog-content-out 180ms ease-in both;
+  animation: dialog-content-out 300ms ease-in both;
 }
