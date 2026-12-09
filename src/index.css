@@ -104,3 +104,90 @@
     }
   }
 }
+
+/* ===============================
+   PAGE + DIALOG ENTER/EXIT ANIMATIONS
+   CSS-only, no new dependencies. PageTransition (App.tsx) keys its wrapper
+   by pathname so the animation re-runs on every navigation. Dialog
+   animations are driven by Radix data-state attributes on the shared
+   dialog/alert-dialog primitives, so every modal animates the same way.
+   The prefers-reduced-motion block above already forces animations to
+   0.01ms, so these respect reduced-motion automatically.
+   =============================== */
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  height: 100%;
+  min-height: 0;
+  animation: page-enter 400ms ease-out both;
+}
+
+@keyframes dialog-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes dialog-content-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes dialog-content-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.96);
+  }
+}
+
+[data-slot="dialog-overlay"][data-state="open"],
+[data-slot="alert-dialog-overlay"][data-state="open"] {
+  animation: dialog-overlay-in 400ms ease-out both;
+}
+
+[data-slot="dialog-overlay"][data-state="closed"],
+[data-slot="alert-dialog-overlay"][data-state="closed"] {
+  animation: dialog-overlay-out 300ms ease-in both;
+}
+
+[data-slot="dialog-content"][data-state="open"],
+[data-slot="alert-dialog-content"][data-state="open"] {
+  animation: dialog-content-in 400ms ease-out both;
+}
+
+[data-slot="dialog-content"][data-state="closed"],
+[data-slot="alert-dialog-content"][data-state="closed"] {
+  animation: dialog-content-out 300ms ease-in both;
+}
