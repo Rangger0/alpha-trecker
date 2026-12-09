@@ -1,8 +1,8 @@
 /* ==========================================================================
    ALPHA TRACKER — SINGLE TOKEN SYSTEM
    --------------------------------------------------------------------------
-   The only theme stylesheet. Six themes, selected via
-   html[data-theme="mocha" | "black" | "cream" | "matcha" | "matcha-dark" | "bloomberg"] (default: mocha).
+   The only theme stylesheet. Nine themes, selected via
+   html[data-theme="mocha" | "black" | "cream" | "matcha" | "matcha-dark" | "bloomberg" | "mono" | "pink" | "red"] (default: mocha).
    All theme colors come from the --* variables below — no hardcoded theme
    hex anywhere else. Flat design: 1px borders, small shadow, no
    backdrop-blur, no webfonts (system font stacks only).
@@ -266,6 +266,129 @@ html[data-theme="bloomberg"] {
   --accent-rgb: 255 158 0;
   --accent-strong-rgb: 255 179 64;
   --on-accent-rgb: 0 0 0;
+  --success-rgb: 127 182 133;
+  --warning-rgb: 217 164 65;
+  --danger-rgb: 217 106 95;
+  --info-rgb: 143 184 201;
+}
+
+html[data-theme="mono"] {
+  color-scheme: dark;
+
+  --bg: #0a0a0a;
+  --surface: #131313;
+  --surface-2: #1b1b1b;
+  --surface-3: #252525;
+  --border: #2b2b2b;
+  --border-strong: #404040;
+  --text: #fafafa;
+  --muted: #a8a8a8;
+  --accent: #e5e5e5;
+  --accent-strong: #ffffff;
+  --on-accent: #0a0a0a;
+  --accent-soft: rgba(229, 229, 229, 0.12);
+  --success: #7fb685;
+  --warning: #d9a441;
+  --danger: #d96a5f;
+  --info: #8fb8c9;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --radius: 10px;
+
+  --gloss: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 45%);
+  --overlay: rgba(0, 0, 0, 0.65);
+
+  --bg-rgb: 10 10 10;
+  --surface-rgb: 19 19 19;
+  --surface-2-rgb: 27 27 27;
+  --surface-3-rgb: 37 37 37;
+  --border-rgb: 43 43 43;
+  --text-rgb: 250 250 250;
+  --muted-rgb: 168 168 168;
+  --accent-rgb: 229 229 229;
+  --accent-strong-rgb: 255 255 255;
+  --on-accent-rgb: 10 10 10;
+  --success-rgb: 127 182 133;
+  --warning-rgb: 217 164 65;
+  --danger-rgb: 217 106 95;
+  --info-rgb: 143 184 201;
+}
+
+html[data-theme="pink"] {
+  color-scheme: dark;
+
+  --bg: #171014;
+  --surface: #1f151c;
+  --surface-2: #281b24;
+  --surface-3: #32222c;
+  --border: #3a2731;
+  --border-strong: #4d3642;
+  --text: #fff5f7;
+  --muted: #b39aa5;
+  --accent: #f472b6;
+  --accent-strong: #f9a8d4;
+  --on-accent: #2a0e1c;
+  --accent-soft: rgba(244, 114, 182, 0.14);
+  --success: #7fb685;
+  --warning: #d9a441;
+  --danger: #d96a5f;
+  --info: #8fb8c9;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --radius: 10px;
+
+  --gloss: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 45%);
+  --overlay: rgba(0, 0, 0, 0.65);
+
+  --bg-rgb: 23 16 20;
+  --surface-rgb: 31 21 28;
+  --surface-2-rgb: 40 27 36;
+  --surface-3-rgb: 50 34 44;
+  --border-rgb: 58 39 49;
+  --text-rgb: 255 245 247;
+  --muted-rgb: 179 154 165;
+  --accent-rgb: 244 114 182;
+  --accent-strong-rgb: 249 168 212;
+  --on-accent-rgb: 42 14 28;
+  --success-rgb: 127 182 133;
+  --warning-rgb: 217 164 65;
+  --danger-rgb: 217 106 95;
+  --info-rgb: 143 184 201;
+}
+
+html[data-theme="red"] {
+  color-scheme: dark;
+
+  --bg: #140a0a;
+  --surface: #1e1111;
+  --surface-2: #281717;
+  --surface-3: #331d1d;
+  --border: #3a2222;
+  --border-strong: #4d2f2f;
+  --text: #fff5f5;
+  --muted: #b39a9a;
+  --accent: #ef4444;
+  --accent-strong: #f87171;
+  --on-accent: #2a0a0a;
+  --accent-soft: rgba(239, 68, 68, 0.14);
+  --success: #7fb685;
+  --warning: #d9a441;
+  --danger: #d96a5f;
+  --info: #8fb8c9;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --radius: 10px;
+
+  --gloss: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 45%);
+  --overlay: rgba(0, 0, 0, 0.65);
+
+  --bg-rgb: 20 10 10;
+  --surface-rgb: 30 17 17;
+  --surface-2-rgb: 40 23 23;
+  --surface-3-rgb: 51 29 29;
+  --border-rgb: 58 34 34;
+  --text-rgb: 255 245 245;
+  --muted-rgb: 179 154 154;
+  --accent-rgb: 239 68 68;
+  --accent-strong-rgb: 248 113 113;
+  --on-accent-rgb: 42 10 10;
   --success-rgb: 127 182 133;
   --warning-rgb: 217 164 65;
   --danger-rgb: 217 106 95;
@@ -903,7 +1026,7 @@ select,
   text-decoration: underline;
 }
 
-/* Theme switcher (6 options) — used in the sidebar and on auth pages. */
+/* Theme switcher (9 options) — used in the sidebar and on auth pages. */
 .theme-switcher {
   display: inline-flex;
   gap: 0.35rem;
