@@ -83,7 +83,12 @@ function AppLoader() {
 }
 
 function PageTransition({ children }: { children: ReactNode }) {
-  return <>{children}</>;
+  const location = useLocation();
+  return (
+    <div key={location.pathname} className="page-enter">
+      {children}
+    </div>
+  );
 }
 
 function RouteViewportManager() {
