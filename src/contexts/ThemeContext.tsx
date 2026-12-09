@@ -1,8 +1,8 @@
-// ALPHA TRACKER - Theme Context (6 themes: mocha / black / cream / matcha / matcha-dark / bloomberg)
+// ALPHA TRACKER - Theme Context (9 themes: mocha / black / cream / matcha / matcha-dark / bloomberg / mono / pink / red)
 
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
-export type Theme = 'mocha' | 'black' | 'cream' | 'matcha' | 'matcha-dark' | 'bloomberg';
+export type Theme = 'mocha' | 'black' | 'cream' | 'matcha' | 'matcha-dark' | 'bloomberg' | 'mono' | 'pink' | 'red';
 
 interface ThemeContextType {
   theme: Theme;
@@ -17,9 +17,9 @@ const THEME_KEY_NEW = 'alpha-theme';
 const LEGACY_THEME_KEYS = ['alpha_tracker_theme', 'alpha_trecker_theme'];
 const DEFAULT_THEME: Theme = 'mocha';
 
-export const THEMES: Theme[] = ['mocha', 'black', 'cream', 'matcha', 'matcha-dark', 'bloomberg'];
+export const THEMES: Theme[] = ['mocha', 'black', 'cream', 'matcha', 'matcha-dark', 'bloomberg', 'mono', 'pink', 'red'];
 
-/** Map legacy theme names (pre-redesign) onto the 6 current themes. */
+/** Map legacy theme names (pre-redesign) onto the 9 current themes. */
 const themeAliases: Record<string, Theme> = {
   mocha: 'mocha',
   black: 'black',
@@ -29,6 +29,9 @@ const themeAliases: Record<string, Theme> = {
   matchaDark: 'matcha-dark',
   matcha_dark: 'matcha-dark',
   bloomberg: 'bloomberg',
+  mono: 'mono',
+  pink: 'pink',
+  red: 'red',
   obsidian: 'mocha',
   graphite: 'mocha',
   'deep-navy': 'mocha',
@@ -70,7 +73,7 @@ const applyThemeToDocument = (theme: Theme) => {
   root.classList.remove(
     'dark', 'light', 'ocean', 'sunset',
     'obsidian', 'slate', 'graphite', 'deep-navy', 'telegram',
-    'deepNavy', 'ivory', 'sage', 'matcha', 'matcha-dark', 'bloomberg',
+    'deepNavy', 'ivory', 'sage', 'matcha', 'matcha-dark', 'bloomberg', 'mono', 'pink', 'red',
   );
   root.classList.add(canonical);
   root.classList.toggle('dark', !isLight);
